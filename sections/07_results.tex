@@ -43,11 +43,13 @@ The initial rollout closely follows the reference trajectory but violates the lo
 \label{subsec:ablation-studies}
 \label{subsec:architecture-ablation}
 
-The Knowledge/Skill ablation reveals complementary contributions from accumulated physical understanding and investigative know-how (Table~\ref{tab:resource-ablation}). Enabling either resource individually increases task completion from 45.5\% to 72.7\%, while their combination achieves 100\% completion. The combined configuration also reduces mathematical operations by 62\% and physical evaluations by 40\% relative to the configuration without either resource.
+The Knowledge/Skill ablation reveals complementary contributions from accumulated physical understanding and investigative know-how (Table~\ref{tab:resource-ablation}). Enabling either resource individually increases task completion from 45.5\% to 72.7\%, while their combination achieves 100\% completion. The combined configuration uses 73 mathematical operations and 81 physical evaluations, compared with 194 and 134, respectively, when neither resource is enabled.
 
 \input{tables/table_resource_ablation}
 
-Reporter-assisted interpretation improves the mean decision-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero across six matched checkpoints (Fig.~\ref{fig:research-continuity}(A)). Hierarchical context retrieval reduces input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). At the parameter-tradeoff checkpoint, flat context incorporates all five decision-critical evidence groups, whereas the hierarchical-context decision incorporates three. This comparison illustrates the complementary roles of concise research summaries and access to their underlying evidence.
+Reporter-assisted interpretation improves the mean decision-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero across six matched checkpoints (Fig.~\ref{fig:research-continuity}(A)).
+
+Hierarchical context retrieval reduces input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). At the parameter-tradeoff checkpoint, flat context incorporates all five decision-critical evidence groups, whereas hierarchical context surfaces three.
 
 \input{figures/fig05_research_continuity}
 
