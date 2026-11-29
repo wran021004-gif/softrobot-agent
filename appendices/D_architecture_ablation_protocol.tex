@@ -1,9 +1,11 @@
 \section{Research-Continuity Protocols}
 \label{app:architecture-ablations}
 
+\input{tables/table_context_evidence}
+
 \subsection{Evidence-to-Action Audit}
 \label{app:evidence-action-audit}
-An evidence-linked proposal is a structured research action linked to a recorded scientific artifact; execution requires a matched successful receipt and an inspectable output. The audit aggregates unique actions by agents serving the Main Agent research-decision role.
+An evidence-linked research proposal is counted as executed when its corresponding action has a matched successful execution record and an inspectable output. The audit aggregates unique actions by agents serving the Main Agent research-decision role.
 
 \subsection{Knowledge/Skill Comparison}
 Independently enabling Knowledge and Skill gives four configurations and 44 task--configuration cells. Each cell uses ten runs under the common budgets. Task completion and resource aggregation follow Appendix~\ref{app:abc-protocol}; Table~\ref{tab:resource-ablation} reports the outcomes and summed workload.
@@ -12,7 +14,4 @@ Independently enabling Knowledge and Skill gives four configurations and 44 task
 Six matched checkpoints are replayed with the saved Reporter interpretation withheld or included, giving twelve sessions. Each pair fixes the task, candidate, and evidence snapshot. An independent model reviews anonymized decisions on five equally weighted dimensions, scored from 0 to 4: physical interpretation, evidence consistency, limitation recognition, research actionability, and decision quality. We report the mean score and the number of conclusions unsupported by the checkpoint evidence.
 
 \subsection{Hierarchical Context Replay}
-Flat delivery supplies the checkpoint corpus; hierarchical delivery supplies a concise brief and access to the same supporting records. We compare decision scores and provider-reported input tokens, using accepted-inference accounting at load diagnosis and cumulative accepted-request accounting at parameter tradeoff. At parameter tradeoff, evidence coverage is the fraction of five factual groups in Table~\ref{tab:context-evidence-checklist}, frozen before scoring, whose substance is correctly used in the final decision. A partial reference counts when its physical interpretation is accurate; a bare citation or incorrect interpretation does not. Coverage is assessed separately from retrieval counts and decision scores.
-
-
-Flat access covers all five groups; hierarchical access covers G2, G4, and G5, yielding the reported 5/5 and 3/5 coverage.
+Flat delivery supplies the checkpoint corpus; hierarchical delivery supplies a concise brief and access to the same supporting records. We compare decision scores and provider-reported input tokens, using accepted-inference accounting at load diagnosis and cumulative accepted-request accounting at parameter tradeoff. At parameter tradeoff, evidence coverage measures the fraction of the five pre-specified factual groups in Table~\ref{tab:context-evidence-checklist} correctly incorporated into the final research decision.

@@ -3,7 +3,7 @@
 
 \subsection{Parameterized Design Space}
 \label{app:design-space}
-The implemented base-only serial family parameterizes topology, geometry, material, tendon routing, and assembly. Each study freezes its admissible subset and task configuration; the compiler enforces geometric and actuator consistency. Continuous derivatives act on $d_{\mathrm{cont}}$ with $d_{\mathrm{disc}}$ and the local parameterization fixed, and perturbation directions have zero discrete components.
+The design space studied in PRIME-Soft parameterizes robot topology, geometry, material distribution, tendon routing, and assembly. Each study freezes its admissible subset and task configuration; the compiler enforces geometric and actuator consistency. Continuous derivatives act on $d_{\mathrm{cont}}$ with $d_{\mathrm{disc}}$ and the local parameterization fixed, and perturbation directions have zero discrete components.
 
 \subsection{Passive Equilibrium and Stability}
 \label{app:passive-stability}
@@ -25,14 +25,14 @@ v^\top K_t v>0\quad\text{for all }v=Z_+\eta\ne0.
 \end{equation}
 This condition implies positive curvature on the critical cone and hence a strict constrained local minimum of potential energy. It also covers weakly active constraints, whose first-order feasible directions form a subset of this null space. Under strict complementarity with tendon constraints only, $Z_+$ reduces to $Z_{\mathcal A}$, and the condition becomes $Z_{\mathcal A}^\top K_tZ_{\mathcal A}\succ0$.
 
-The passive equilibrium solver qualifies a local solution using primal feasibility, stationarity, complementarity, and the minimum reduced-stiffness eigenvalue, together with tendon-force limits and geometric checks. Its initialization selects the local solution; sensitivities refer to that same branch. The resulting equilibrium enters the passive task residuals in~\eqref{eq:passive-constraints}; condition-wise and shared-morphology feasibility follow~\eqref{eq:condition-violation} and~\eqref{eq:multi-capability}.
+The passive equilibrium solver qualifies a local solution using primal feasibility, stationarity, complementarity, and the minimum reduced-stiffness eigenvalue, together with tendon-force limits and geometric checks. Its initialization selects the local solution; sensitivities refer to that same branch.
 
 \subsection{Mechanism Indicators and Loaded Response}
 For the local reduced-compliance calculation, $\mathcal A$ denotes the set of taut constraints maintained along the selected response branch; under strict complementarity, this set coincides with $\mathcal A_+$.
 
 For the indicators in~\eqref{eq:m0-indicator}, choose $Z_{\mathcal A}$ orthonormal in a fixed, dimensionally scaled generalized-coordinate system. All constraint and point Jacobians, the stiffness matrix, and the null-space basis use this same coordinate representation. The indicators are invariant to orthogonal changes of null-space basis. The investigation fixes the coordinate scaling and the lower bound $r_{\min}$ on loaded-point motion freedom.
 
-The actual displacement under load also depends on mechanical response. For a stable equilibrium with maintained fixed-payout constraints, let $K_t$ be the tangent stiffness of the constrained Lagrangian. Under a small applied load increment $\delta f$ at the loaded point, define $K_r=Z_{\mathcal A}^\top K_tZ_{\mathcal A}$. Projecting the linearized equilibrium onto $Z_{\mathcal A}$ gives $K_r\eta=Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f$. Under strict complementarity and~\eqref{eq:passive-stability}, $K_r\succ0$ on the maintained constraint tangent space, and the reduced linear response is
+For a stable equilibrium with maintained fixed-payout constraints, let $K_t$ be the tangent stiffness of the constrained Lagrangian. Under a small applied load increment $\delta f$ at the loaded point, define $K_r=Z_{\mathcal A}^\top K_tZ_{\mathcal A}$. Projecting the linearized equilibrium onto $Z_{\mathcal A}$ gives $K_r\eta=Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f$. Under strict complementarity and~\eqref{eq:passive-stability}, $K_r\succ0$ on the maintained constraint tangent space, and the reduced linear response is
 \begin{equation}
 \begin{aligned}
 \delta q&=Z_{\mathcal A}K_r^{-1}Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f,\\
@@ -41,7 +41,7 @@ Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f.
 \end{aligned}
 \label{eq:reduced-compliance}
 \end{equation}
-Thus routing-dependent directions, stiffness along those directions, and load coupling jointly determine motion transfer. This relation connects a kinematic mechanism indicator to the passive task response. The investigation specifies whether the reference configuration is fixed or follows a re-solved equilibrium branch. The active set and rank are locally maintained; derivatives refer to continuous parameters within the selected morphology.
+The investigation specifies whether the reference configuration is fixed or follows a re-solved equilibrium branch. The active set and rank are locally maintained; derivatives refer to continuous parameters within the selected morphology.
 
 \subsection{Passive Equilibrium Sensitivity}
 For a fixed active set $\mathcal A$, let $w_{\mathcal A}=(q,\mu_{\mathcal A})$ and $F=(\nabla_q\mathcal L,c_{\mathcal A})=0$. Its state Jacobian is the bordered KKT matrix
