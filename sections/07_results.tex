@@ -4,26 +4,22 @@
 \subsection{Feasibility Discovery Across Eleven Tasks}
 \label{subsec:portfolio-results}
 
-PRIME-Soft identifies feasible structure--control solutions across all eleven tasks, compared with 2/11 for Direct Mathematical Tools and 0/11 for LLM-only design (Table~\ref{tab:abc-comparison}).
+PRIME-Soft identifies feasible structure--control solutions across all eleven tasks, compared with 2/11 for Direct Mathematical Tools and 0/11 for LLM-only design (Table~\ref{tab:abc-comparison}). The selected candidates satisfy all thirty required operating conditions across motion control, tool operation, adaptability, and passive mechanics (Table~\ref{tab:physical-portfolio}). The following studies reveal how task-conditioned physical investigations guide the design decisions behind these results.
 
 \input{tables/table2_abc_comparison}
 
-The selected candidates satisfy all thirty required operating conditions (Table~\ref{tab:physical-portfolio}), establishing the cross-task reach of the research-directed co-design process.
-
-The following studies reveal how the selection of physical investigations guides the design decisions behind these results.
-
-\subsection{Mechanism-Guided Physical Co-Design}
+\subsection{Research-Directed Physical Co-Design}
 \label{subsec:process-dissection}
 
 \input{figures/fig03_agent_directed_research}
 
 \paragraph{Passive Tip Suppression: shaping spatial compliance}
 
-Because Passive Tip Suppression requires substantial deformation near the applied load while suppressing distal motion, the Main Agent first investigated the deformation directions admissible under tendon constraints. Using the point Jacobians underlying $m_h$ and $r_{\mathrm{load}}$, the local analysis computed the displacement ratio as $\|P_{xy}J_{\mathrm{tip}}\delta q\|_2/|e_x^\top J_{\mathrm{load}}\delta q|$, where $P_{xy}$ projects onto the horizontal plane, $e_x$ selects the loading direction, and $\delta q$ is the response obtained from tangent stiffness under unilateral tendon constraints. For an intermediate three-segment candidate, this analysis predicted a maximum ratio of 0.0448, whereas nonlinear loading yielded 0.5297 across the geometrically admissible cases. This discrepancy led the Main Agent to expand its hypothesis to include the coupled effects of tendon routing, backbone stiffness, and load-induced deformation.
+Because Passive Tip Suppression requires substantial deformation near the applied load while suppressing distal motion, the Main Agent first investigated the deformation directions admissible under tendon constraints. Using the point Jacobians and tangent-stiffness response, the local analysis predicted a maximum tip-to-loaded-point displacement ratio of 0.0448 for an intermediate three-segment candidate. Nonlinear loading, however, produced a ratio of 0.5297 across the geometrically admissible cases. This discrepancy led the Main Agent to expand its hypothesis to include the coupled effects of tendon routing, backbone stiffness, and load-induced deformation.
 
-Guided by this evidence, the Main Agent refined tendon-guide placement, backbone segmentation, and cross-sectional properties. The resulting nine-segment morphology uses four tendons and eight physical guide plates under a common fixed payout. Independent physical evaluation across ten signed-load conditions, including four held-out cases, confirms more than 11~mm of loaded-point displacement and a maximum tip-to-loaded-point ratio of 0.1093, satisfying the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}).
+Guided by the resulting evidence, the Main Agent refined tendon-guide placement, backbone segmentation, and cross-sectional properties. The resulting nine-segment morphology uses four tendons and eight physical guide plates under a common fixed payout. Independent physical evaluation across ten signed-load conditions, including four held-out cases, shows that the design retains more than 11~mm of loaded-point displacement while reducing the maximum tip-to-loaded-point ratio to 0.1093, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}).
 
-A subsequent implicit sensitivity analysis of the final nine-segment morphology quantifies the material-dependent compliance trade-off (Fig.~\ref{fig:mathematical-research}(A)). Under a common normalized Young's-modulus perturbation across the nine segments, increasing the modulus reduces loaded-point displacement, projected tip displacement, and their ratio. Central finite differences from re-solved equilibria confirm all derivative signs across six signed-load branches and three observables, with a maximum relative discrepancy of 0.1191\%. This additional mathematical evidence explains how greater material stiffness improves distal-tip suppression while reducing the local compliance retained by the final design.
+A subsequent implicit sensitivity analysis of the final morphology quantifies the material-dependent compliance trade-off (Fig.~\ref{fig:mathematical-research}(A)). Increasing Young's modulus reduces loaded-point displacement, projected tip displacement, and their ratio. Central finite differences from re-solved equilibria reproduce the derivative signs across six signed-load branches and three observables, with a maximum relative discrepancy of 0.1191\%. The sensitivity profile characterizes how backbone stiffness shapes the balance between local compliance and distal-tip suppression.
 
 \begin{figure}[!htbp]
 \centering
@@ -52,13 +48,13 @@ The resulting schedule completed the full 22-s, two-cycle tracking evaluation on
 
 Impact Recovery provides a complementary closed-loop response study. On the fixed morphology, equilibrium references and tangent dynamics support discrete LQR feedback with bounded tendon-tension allocation. One common controller passes all three required conditions, with a maximum final holding error of 4.131~mm; both frozen-input controls fail the complete acceptance criteria. This comparison links feedback-dependent actuation to disturbance recovery on the same physical structure.
 
-\subsection{Evidence-Grounded Research Continuity}
+\subsection{Harness-Supported Research Continuity}
 \label{subsec:ablation-studies}
 \label{subsec:architecture-ablation}
 
-An archive-level audit of the Main Agent research workflow links 220 evidence-grounded proposals to 160 executions with inspectable outputs (Appendix~\ref{app:evidence-action-audit}).
+The harness connects research decisions to inspectable execution records. An archive-level audit of the Main Agent research workflow links 220 evidence-grounded proposals to 160 executions with inspectable outputs (Appendix~\ref{app:evidence-action-audit}).
 
-Disabling both resources yields completion of 5/11 tasks. Enabling either resource individually increases completion to 8/11, while their combination achieves 11/11 (Table~\ref{tab:resource-ablation}).
+Cross-task ablations assess the contribution of retained Knowledge and Skill. Disabling both resources yields completion of 5/11 tasks. Enabling either resource individually increases completion to 8/11, while their combination achieves 11/11 (Table~\ref{tab:resource-ablation}).
 
 \input{tables/table_resource_ablation}
 
@@ -66,10 +62,13 @@ Relative to K$-$S$-$, the combined configuration reduces mathematical operations
 
 Reporter interpretation further supports the Main Agent's use of accumulated evidence. Across six matched decision replays, blind-review scores improve at two checkpoints and remain unchanged at the other four, while unsupported conclusions decrease from two to zero (Fig.~\ref{fig:research-continuity}A). The improvements occur in decisions requiring interpretation of prior evidence, suggesting that source-linked summaries help translate stored findings into grounded and actionable research choices.
 
-Hierarchical access reduces input-token consumption by more than 80\%. Decision scores change only slightly, while critical-evidence coverage decreases from 5/5 under flat access to 3/5 under hierarchical access (Fig.~\ref{fig:research-continuity}B). These results distinguish aggregate decision quality from decision-critical evidence coverage.
+Hierarchical access makes the supporting research records available with reduced context input. It reduces input-token consumption by more than 80\%. Decision scores change only slightly, while critical-evidence coverage decreases from 5/5 under flat access to 3/5 under hierarchical access (Fig.~\ref{fig:research-continuity}B). These results distinguish aggregate decision quality from decision-critical evidence coverage.
 
 \input{figures/fig05_research_continuity}
 
-Both GPT-5.6 Sol and GPT-6 Astra complete all eleven tasks under the full Knowledge--Skill configuration. Astra uses 43 mathematical operations, 47 physical evaluations, 179 agent requests, and 0.11M tokens, compared with 73, 81, 305, and 0.29M for Sol, respectively (Table~\ref{tab:model-comparison}).
+\subsection{Model-Dependent Research Efficiency}
+\label{subsec:model-efficiency}
+
+Both GPT-5.6 Sol and GPT-6 Astra complete all eleven tasks under the full Knowledge--Skill configuration. Astra uses 43 mathematical operations, 47 physical evaluations, 179 agent requests, and 0.11M tokens, compared with 73, 81, 305, and 0.29M for Sol, respectively (Table~\ref{tab:model-comparison}). Under the same harness configuration, full task coverage is retained with a shorter recorded research trajectory in the Astra evaluation.
 
 \input{tables/table_model_comparison}
