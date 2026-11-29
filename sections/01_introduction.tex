@@ -3,11 +3,11 @@
 
 Tendon-driven continuum robots achieve task-dependent behavior through distributed deformation. Geometry, material distribution, tendon routing, and assembly shape feasible deformation and actuation authority by determining where deformation can occur, which motions remain available under tendon constraints, and how tendon forces are transmitted~\cite{rucker2011computing,stella2023stiffness}.
 
-A robot may need to yield near an external load while keeping its tip stable. This calls for shaping the spatial distribution of deformation: routing can alter admissible deformation directions, while material distribution changes their response to load. A trajectory-tracking robot may reproduce the desired motion while exceeding tendon-tension limits, directing attention toward feasible force generation. These cases call for task-conditioned selection of the physical mechanism and mathematical question: deformation transfer under tendon constraints in the first case, and structure-dependent actuation capability in the second.
+A robot may need to yield near an external load while keeping its tip stable. This requires shaping the spatial distribution of deformation: tendon routing determines admissible deformation directions, while material distribution governs their response to load. Similarly, a trajectory-tracking robot may reproduce the desired motion while exceeding tendon-tension limits, revealing a bottleneck in force generation.
 
-Existing co-design methods typically optimize within a prescribed formulation, with design variables, physical responses, and task objectives specified in advance. Autonomous co-design introduces a further decision: determining which physical relationship should be investigated to explain the current task bottleneck and guide the next design change. This decision is consequential because structural effects depend on how actuation and control are treated: a modification that degrades performance under fixed inputs may improve the achievable task capability after control adaptation.
+Existing co-design methods typically optimize within a prescribed formulation, with design variables, physical responses, and task objectives specified in advance. Autonomous co-design must also determine which physical relationship to investigate to explain the current task bottleneck and guide the next design change. This choice matters because a structural modification that degrades performance under fixed inputs may improve attainable task capability after control adaptation.
 
-We present \softrobotagent{}, a research-directed framework for autonomous structure--control co-design (Fig.~\ref{fig:research-framework}). At each iteration, the Main Agent identifies a task-limiting physical mechanism and constructs a candidate-specific research intent. \PPRP{} projects this intent into an executable mathematical problem with explicit physical and control semantics. The resulting evidence guides structural refinement, control adaptation, and subsequent research decisions, forming a coupled search over design and investigation spaces.
+We present \softrobotagent{}, a research-directed framework for autonomous structure--control co-design (Fig.~\ref{fig:research-framework}). At each iteration, the Main Agent identifies a task-limiting physical mechanism and constructs a candidate-specific research intent. \PPRP{} projects this intent into an executable mathematical problem with explicit physical and control semantics. The resulting evidence guides structural refinement, control adaptation, and subsequent research decisions.
 
 \input{figures/fig01_framework_float}
 
@@ -15,7 +15,7 @@ Our contributions are threefold:\par\nopagebreak[4]
 
 \par\smallskip\noindent
 \textbf{C1: Research-directed co-design.}\enspace
-We formulate autonomous structure--control co-design as a coupled search over design and investigation spaces, in which the agent constructs and selects task-conditioned physical research questions.
+We make the selection of task-conditioned physical investigations an explicit decision in autonomous structure--control co-design.
 
 \par\smallskip\noindent
 \textbf{C2: Intent-to-analysis projection.}\enspace
@@ -23,6 +23,6 @@ We introduce \PPRP{}, which translates candidate-specific physical hypotheses, d
 
 \par\smallskip\noindent
 \textbf{C3: Persistent research harness for cumulative co-design.}\enspace
-We develop a persistent research harness that links physical hypotheses, candidate designs, mathematical investigations, design decisions, and physical outcomes. It accumulates reusable physical knowledge and transferable investigative experience, enabling research to build across design iterations and tasks.
+We develop a persistent research harness that links physical hypotheses, candidate designs, mathematical investigations, design decisions, and physical outcomes. It accumulates reusable physical knowledge and transferable investigative know-how, enabling research to build across design iterations and tasks.
 
-We evaluate these contributions through cross-task feasibility studies, representative physical investigations, mathematical sensitivity analyses, and research-continuity experiments.
+We evaluate PRIME-Soft across an eleven-task portfolio, representative physical investigations, mathematical sensitivity studies, and research-continuity experiments.
