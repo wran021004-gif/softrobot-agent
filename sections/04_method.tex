@@ -3,9 +3,11 @@
 \subsection{From Task Behavior to a Physical Hypothesis}
 \label{subsec:overall-framework}
 
-Figure~\ref{fig:research-framework} places the Main Agent at the center of PRIME-Soft's research decisions. Given the task contract, current candidate, and accumulated evidence, it identifies task-limiting physical mechanisms and formulates working hypotheses using the system's registered capabilities $\Gamma$.
+The Main Agent makes two coupled research decisions from the state $s_k$ in~\eqref{eq:researchstate}. First, it selects the next action: Research, Refine/Control, Evaluate, or Select/Stop. This determines whether the available evidence calls for further investigation, a design or control intervention, direct physical evaluation, or termination.
 
-Based on the research state $s_k$ defined in~\eqref{eq:researchstate}, the Main Agent selects among four actions: Research, Refine/Control, Evaluate, and Select/Stop. Algorithm~\ref{alg:agent-research} details the resulting research loop.
+If it selects Research, it constructs $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$: the physical mechanism to investigate, the structural or control factors to vary, the physical quantities to observe, and the state and control treatment under which their influence is assessed. The resulting action is $a_k=\operatorname{Research}(R_k)$, with $R_k\in\mathcal R_\Gamma(\tau,x_k)$. Thus, the Agent selects a candidate-specific physical question as part of its action, rather than invoking an unspecified analysis.
+
+PPRP resolves that question into explicit mathematical semantics and checks compatibility with the registered model. The Differentiation Router then selects an applicable numerical implementation, which executes deterministically and returns evidence for the next Agent decision. Algorithm~\ref{alg:agent-research} expresses this separation between research decisions, problem formulation, and mathematical execution.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed research and structure--control co-design}
@@ -19,8 +21,8 @@ Based on the research state $s_k$ defined in~\eqref{eq:researchstate}, the Main 
   \State $a_k\gets\operatorname{MainAgent}(s_k)$
   \State \textbf{if} $a_k$ is Select/Stop \textbf{then} record decision; \textbf{break}
   \State $x_{k+1}\gets x_k,\quad e_k^{\mathrm{math}},e_k^{\mathrm{phys}}\gets\varnothing$
-  \If{$a_k$ is Research}
-    \State $\mathcal P_k\gets\operatorname{PPRP}(\tau,x_k,\operatorname{Intent}(a_k),\Gamma)$
+  \If{$a_k=\operatorname{Research}(R_k)$}
+    \State $\mathcal P_k\gets\operatorname{PPRP}(\tau,x_k,R_k,\Gamma)$
     \State $e_k^{\mathrm{math}}\gets\operatorname{Analyze}(\mathcal P_k;\mathcal B_k)$
   \ElsIf{$a_k$ is Refine/Control}
     \State $x_{k+1}\gets\operatorname{Refine}(x_k,a_k)$
@@ -40,13 +42,11 @@ Based on the research state $s_k$ defined in~\eqref{eq:researchstate}, the Main 
 \subsection{Projecting Research Intent into a Task-Specific Mathematical Problem}
 \label{subsec:pprp}
 
-The Main Agent selects the research intent $R_k$ defined in~\eqref{eq:research-intent} to investigate a physical relationship in the current candidate.
-
-\PPRP{} makes the research intent executable by grounding its physical hypothesis, design factors, and analysis semantics in the current candidate and registered model.
+A physical hypothesis alone does not specify a solvable mathematical problem. The solver needs the candidate and physical model, admissible variables, observables, operating point and conditions, and a rule for treating inputs and equilibrium states as parameters change. PPRP makes these choices explicit through three bindings of the research intent $R_k$.
 
 The \emph{hypothesis-to-observable binding} resolves the physical quantities selected by the Main Agent to observables defined by the candidate's physical model and operating context.
 
-The \emph{parameter-to-model binding} maps the selected design factors to candidate-specific model parameters and their admissible domains, specifying how each research variable changes the physical model.
+The \emph{parameter-to-model binding} maps the selected structural or control factors to candidate-specific model or controller parameters and their admissible domains.
 
 The \emph{semantics-to-problem binding} specifies the mathematical response and the treatment of state and control variables as the design changes. M0--M3 provide the analysis semantics detailed in Section~\ref{subsec:mathematical-research}.
 
@@ -67,18 +67,32 @@ The harness validates the candidate--model--semantics compatibility, dispatches 
 
 \subsection{Connecting Mechanism Sensitivity to Task Capability}
 \label{subsec:mathematical-research}
-The $\operatorname{Analyze}$ step evaluates the physical consequences of a research intent under its selected state and control treatment. The four analysis semantics address distinct questions about a structural change. M0 examines whether the change favors the hypothesized physical mechanism; M1 isolates its direct task-response effect under fixed inputs; M2 evaluates achievable task capability after control adaptation or equilibrium re-solution; and M3 evaluates the joint closed-loop effect of morphology and feedback parameters. The distinction between mechanism-level response and control-adapted task capability is central to structure--control co-design.
+The $\operatorname{Analyze}$ step answers the research question selected by the Main Agent under an explicit state and control treatment:
+\begin{center}
+\small
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
+\toprule
+Semantics & Research question \\
+\midrule
+M0 & Which structural changes favor the hypothesized mechanism? \\
+M1 & How does a structural change affect the task response under fixed input? \\
+M2 & What task capability is attainable after control adaptation or equilibrium re-solution? \\
+M3 & How do morphology and feedback parameters jointly affect closed-loop performance? \\
+\bottomrule
+\end{tabularx}
+\end{center}
+The effect of a structural change on an existing control sequence is distinct from the best task capability attainable after control adaptation. M1 and M2 separate these questions, while M0 connects structural directions to the proposed mechanism.
 
 \paragraph{M0: Mechanism-indicator sensitivity}
-M0 asks which structural changes favor the intended physical mechanism. It evaluates a hypothesis-specific indicator $m_h(d;\chi)$ and its local sensitivity:
+M0 evaluates a hypothesis-specific indicator $m_h(d;\chi)$ and its local sensitivity:
 \begin{equation}
 S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}.
 \label{eq:m0-sensitivity}
 \end{equation}
-For tendon-constrained tip suppression, this sensitivity identifies routing or geometric directions that reduce tip-motion freedom, with $r_{\mathrm{load}}(d;\chi)\geq r_{\min}$ preserving deformation freedom near the load. These indicators guide structural refinement toward the hypothesized spatial deformation pattern. Appendix~\ref{app:mathematical-details} relates the mechanism indicators to the loaded response through reduced compliance.
+For tendon-constrained tip suppression, this sensitivity identifies routing or geometric directions that reduce tip-motion freedom, with $r_{\mathrm{load}}(d;\chi)\geq r_{\min}$ preserving deformation freedom near the load. These local kinematic indicators characterize admissible motion directions. The actual loaded response also depends on reduced tangent stiffness and the coupling of the applied load to those directions. Appendix~\ref{app:mathematical-details} relates the mechanism indicators to the loaded response through reduced compliance.
 
 \paragraph{M1: Fixed-input task-residual sensitivity}
-M1 asks how a structural change affects the physical response when the input is fixed. Holding $U_0$ fixed, it evaluates the task-residual sensitivity
+Holding $U_0$ fixed, M1 evaluates the task-residual sensitivity
 \begin{equation}
 S^{\mathrm{M1}}_{\tau,ij}=\left.\frac{\partial g_{\tau,i}(d,U)}{\partial d_j}\right|_{U=U_0}.
 \label{eq:m1}
@@ -86,7 +100,7 @@ S^{\mathrm{M1}}_{\tau,ij}=\left.\frac{\partial g_{\tau,i}(d,U)}{\partial d_j}\ri
 This sensitivity isolates the direct structural effect and provides a reference for comparison with the task-capability sensitivity with control adaptation or equilibrium re-solution in M2.
 
 \paragraph{M2: Task-capability sensitivity with control adaptation or equilibrium re-solution}
-M2 asks whether a structure can satisfy the task after control adaptation or equilibrium re-solution. It evaluates $V_{\mathcal Q_\tau}$ in~\eqref{eq:multi-capability}, with admissible control adapted for each active condition and equilibrium re-solved for each passive condition. The corresponding local sensitivity is
+M2 evaluates $V_{\mathcal Q_\tau}$ in~\eqref{eq:multi-capability}, with admissible control adapted for each active condition and equilibrium re-solved for each passive condition. The corresponding local sensitivity is
 \begin{equation}
 S_j^{\mathrm{M2}}=\frac{\dd V_{\mathcal Q_\tau}(d)}{\dd d_j}.
 \label{eq:m2-sensitivity}
@@ -98,7 +112,7 @@ The maximum condition-wise violation identifies the task-limiting conditions on 
 \input{tables/table1_family_summary}
 
 \paragraph{M3: Closed-loop performance sensitivity}
-M3 asks how structural and feedback-control parameters influence closed-loop performance. With joint variables $z_{\mathrm{cl}}=(d,\theta)$, it evaluates
+M3 provides the supported semantics for closed-loop investigation. With joint variables $z_{\mathrm{cl}}=(d,\theta)$, it evaluates
 \begin{equation}
 \begin{aligned}
 J_\tau^{\mathrm{cl}}(d,\theta;\mathcal M_{\mathrm{hi}})
@@ -114,15 +128,13 @@ The Differentiation Router in Fig.~\ref{fig:research-framework} selects a compat
 \subsection{Updating Structure and Control}
 \label{subsec:structure-control-refinement}
 
-The Main Agent selects structural and control updates according to the available research evidence. A deterministic compiler instantiates discrete morphology changes, while a numerical optimizer updates continuous design parameters and adapts the corresponding control variables.
+The Main Agent uses the research evidence to choose which structural variables to modify, which to retain, and whether the next intervention should instead adapt control. It can revise a discrete structure or its parameterization when the current design space does not expose the relevant physical change, or continue investigating before committing to an update. These decisions determine the variables, constraints, and control treatment of the ensuing refinement.
 
-Independent physical evaluation checks the revised candidate against the frozen task contract. Its evidence determines whether the candidate is retained or further research is required.
+A deterministic compiler instantiates the selected discrete morphology changes, and numerical optimizers update the chosen continuous parameters and control variables within their admissible domains. Independent physical evaluation then checks the revised candidate against the frozen task contract. The Main Agent uses the returned evidence to retain the candidate, revise its hypothesis, or select further research.
 
 \subsection{Persistent Research Harness}
 \label{subsec:research-continuity-method}
 
-Each research record links a task and candidate to its physical hypothesis, PPRP, analysis results, and independent evaluation, preserving evidence provenance and applicability conditions.
+Each research record links the physical hypothesis and candidate-specific PPRP to its mathematical evidence, subsequent design decision, and independent physical evaluation. These links preserve the provenance and applicability conditions of the investigation.
 
-Knowledge stores established physical relationships and design rationales, whereas Skill stores reusable procedures for investigating and validating them. Hierarchical retrieval provides access to the supporting records when needed.
-
-The Reporter summarizes saved evidence with source-linked findings and unresolved questions to inform subsequent Main Agent decisions.
+Knowledge retains reusable physical relationships and design rationales; Skill retains reusable research and validation methods. Source-linked interpretation and retrieval make the supporting records available to subsequent investigations, with their evaluation protocols given in Appendix~\ref{app:architecture-ablations}.

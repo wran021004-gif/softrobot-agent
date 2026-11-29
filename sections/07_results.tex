@@ -53,6 +53,8 @@ For Passive Tip Suppression, implicit equilibrium sensitivities quantify how You
 
 For Shared Morphology, Fig.~\ref{fig:mathematical-research}(B) quantifies the negative-reach response across three candidates: the original morphology with its original tendon-tension sequence $(d_0,U_0)$, the modified morphology under the same input $(d_1,U_0)$, and the modified morphology after control re-optimization $(d_1,U_1)$. Under fixed input, the maximum signed normalized task residual increases from 1.997 to 2.117, while the limiting constraint shifts from tendon speed to position holding. Re-optimizing tendon tensions on the modified morphology reduces the residual to $-0.010$, satisfying the negative-reach condition. This comparison separates the direct structural response represented by M1 from the task capability recovered through control adaptation in M2.
 
+Impact Recovery provides a complementary closed-loop response study. On the fixed morphology, equilibrium references and tangent dynamics support discrete LQR feedback with bounded tendon-tension allocation. One common controller passes all three required conditions, with a maximum final holding error of 4.131~mm; both frozen-input controls fail the complete acceptance criteria. This comparison links feedback-dependent actuation to disturbance recovery on the same physical structure.
+
 \subsection{Evidence-Grounded Research Continuity}
 \label{subsec:ablation-studies}
 \label{subsec:architecture-ablation}
