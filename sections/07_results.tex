@@ -4,9 +4,13 @@
 \subsection{Feasibility Discovery Across Eleven Tasks}
 \label{subsec:portfolio-results}
 
-PRIME-Soft identifies feasible structure--control solutions across the full eleven-task portfolio, whereas Direct Mathematical Tools reaches only two tasks and LLM-only design reaches none (Table~\ref{tab:abc-comparison}). These solutions satisfy all thirty required operating conditions across motion control, tool operation, adaptability, and passive mechanics (Table~\ref{tab:physical-portfolio}). The following studies reveal how task-conditioned physical investigations guide the design decisions behind these results.
+PRIME-Soft identifies feasible structure--control solutions across the full eleven-task portfolio, whereas Direct Mathematical Tools reaches only two tasks and LLM-only design reaches none (Table~\ref{tab:abc-comparison}). These solutions satisfy all thirty required operating conditions across motion control, tool operation, adaptability, and passive mechanics (Table~\ref{tab:physical-portfolio}).
 
 \input{tables/table2_abc_comparison}
+
+The adaptability portfolio also includes closed-loop disturbance rejection through Impact Recovery. An equilibrium-referenced discrete LQR controller with bounded tendon-tension allocation achieves recovery across all three required impact conditions, with a maximum final holding error of 4.131~mm. The two frozen-input controls do not satisfy the complete task requirements (Table~\ref{tab:physical-portfolio}).
+
+The following three episodes trace how agent-selected physical investigations shape successive structure--control decisions.
 
 \subsection{Research-Directed Physical Co-Design}
 \label{subsec:process-dissection}
@@ -39,8 +43,6 @@ Figure~\ref{fig:mathematical-research}(B) compares the original morphology with 
 The initial Figure-eight Tracking rollout reproduced the reference trajectory closely, but its normalized lower-tension measure reached 1.0005. Since trajectory tracking was already satisfactory, the Main Agent redirected the investigation toward force feasibility and selected an interior-tension initialization from the time-zero equilibrium.
 
 Starting from this initialization, the numerical solver generated a bank of equilibrium configurations, each paired with its corresponding tendon-force solution. Interpolating these solutions produced a continuous feedforward tension schedule and reduced the normalized lower-tension measure to 0.9529 (Fig.~\ref{fig:agent-directed-research}). The resulting schedule completed the full 22-s, two-cycle tracking evaluation on the same morphology, achieving an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm.
-
-Impact Recovery complements these studies with closed-loop disturbance rejection. Equilibrium references and tangent dynamics support a discrete LQR controller with bounded tendon-tension allocation, which achieves recovery across all three required impact conditions with a maximum final holding error of 4.131~mm. The frozen-input controls do not satisfy the complete task requirements.
 
 \subsection{Harness-Supported Research Continuity}
 \label{subsec:ablation-studies}
