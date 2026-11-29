@@ -15,12 +15,7 @@ where $\Dspace$ specifies admissible topology, geometry, material distribution, 
 Q_{\mathrm{tendon}}=-J_\ell(q,d)^\top T,\qquad T\in\mathcal T(q,d),
 \label{eq:tendon-force}
 \end{equation}
-where $\mathcal T$ encodes tension-only actuation and force limits. The corresponding instantaneous actuation set is
-\begin{equation}
-\mathcal W(q,d)=\{-J_\ell(q,d)^\top T:T\in\mathcal T(q,d)\}.
-\label{eq:actuation-set}
-\end{equation}
-This set characterizes the generalized forces attainable through the tendon arrangement at a given configuration.
+where $\mathcal T$ encodes tension-only actuation and force limits.
 
 The same morphology also determines the deformation modes available under tendon constraints. For a locally fixed active set $\mathcal A$ of taut, fixed-payout tendon constraints, admissible first-order deformations satisfy
 \begin{equation}
@@ -86,7 +81,7 @@ V_{\mathcal Q_\tau}(d)=\max_{c\in\mathcal Q_\tau}v_c(d).
 \end{equation}
 This worst-condition measure evaluates one morphology across the required conditions of task $\tau$, accounting for condition-specific control adaptation and passive equilibrium responses.
 
-Structural influence depends on how the physical state and control variables are treated as the design changes. Let $\theta$ denote feedback-controller parameters and $z_{\mathrm{cl}}=(d,\theta)$ the combined design and controller parameter vector. The differentiated variables are $z=d$ for M0--M2 and $z=z_{\mathrm{cl}}$ for M3. The analysis semantics $\sigma$ specify the state and control treatment associated with a selected research question. For a selected mathematical quantity $\Psi_\sigma$ and continuous parameter $z_j$, define the local task-conditioned sensitivity
+Structural influence is evaluated under the state and control treatment specified by the research intent. Let $\theta$ denote feedback-controller parameters and $z_{\mathrm{cl}}=(d,\theta)$ the combined design and controller parameter vector. The differentiated variables are $z=d$ for M0--M2 and $z=z_{\mathrm{cl}}$ for M3. The analysis semantics $\sigma$ specify the state and control treatment associated with a selected research question. For a selected mathematical quantity $\Psi_\sigma$ and continuous parameter $z_j$, define the local task-conditioned sensitivity
 \begin{equation}
 \mathsf S_j^{(\sigma)}(\tau,z,\chi)
 =\frac{\mathrm d}{\mathrm d z_j}\Psi_\sigma(\tau,z;\chi).
@@ -123,6 +118,4 @@ When selecting a research action, the Main Agent chooses
 R_k=\pi_{\mathrm{research}}(s_k)\in\mathcal R_\Gamma(\tau,x_k),
 \label{eq:research-selection}
 \end{equation}
-where $\pi_{\mathrm{research}}$ denotes the Agent's research decision process under the registered capabilities $\Gamma$. The choice depends on the current candidate, working hypotheses, accumulated evidence, and remaining budget. Research intent is thus a decision made during co-design, rather than a mathematical problem fixed before the design search.
-
-The process alternates between decisions in the admissible research-intent space and updates in the structure--control design space. Executing a selected investigation adds evidence to $s_k$; that evidence informs subsequent research choices and structural or control updates toward~\eqref{eq:feasibility-target}. Section~\ref{sec:method} specifies how these intents are compiled and executed within the research loop.
+where $\pi_{\mathrm{research}}$ denotes the Agent's research decision process under the registered capabilities $\Gamma$. The research intent is an explicit decision within co-design. At each research step, the Main Agent selects an investigation $R_k\in\mathcal R_\Gamma(\tau,x_k)$, and the resulting evidence informs the next structure--control update. The process therefore alternates between decisions in the investigation space and updates in the design space, forming a coupled search over both.
