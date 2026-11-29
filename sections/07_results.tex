@@ -48,17 +48,17 @@ Impact Recovery further extends the evaluation to closed-loop disturbance reject
 \label{subsec:ablation-studies}
 \label{subsec:architecture-ablation}
 
-The harness connects research decisions to inspectable execution records. An archive-level audit of the Main Agent research workflow links 220 evidence-grounded proposals to 160 executions with inspectable outputs (Appendix~\ref{app:evidence-action-audit}).
+An archive-level audit identifies 220 evidence-linked research proposals, of which 160 lead to executions with inspectable outputs, establishing a traceable record of research decisions and their resulting evidence (Appendix~\ref{app:evidence-action-audit}).
 
-Cross-task ablations assess the contribution of retained Knowledge and Skill. Disabling both resources yields completion of 5/11 tasks. Enabling either resource individually increases completion to 8/11, while their combination achieves 11/11 (Table~\ref{tab:resource-ablation}).
+The Knowledge/Skill ablation reveals complementary contributions from accumulated physical findings and investigative know-how. Without either resource, the framework completes 5/11 tasks. Enabling Knowledge alone or Skill alone increases completion to 8/11, while their combination reaches 11/11 (Table~\ref{tab:resource-ablation}). The combined configuration also reduces mathematical operations by 62\% and physical evaluations by 40\% relative to the configuration without either resource, while reducing agent requests from 513 to 305 and token consumption from 0.56M to 0.29M.
 
 \input{tables/table_resource_ablation}
 
-Relative to K$-$S$-$, the combined configuration reduces mathematical operations by 62\% and physical evaluations by 40\%, while also lowering agent requests and token consumption.
+These results show that accumulated physical knowledge and experience in conducting research jointly support broader and more efficient co-design across tasks.
 
-Reporter interpretation further supports the Main Agent's use of accumulated evidence. Across six matched decision replays, blind-review scores improve at two checkpoints and remain unchanged at the other four, while unsupported conclusions decrease from two to zero (Fig.~\ref{fig:research-continuity}A). The improvements occur in decisions requiring interpretation of prior evidence, suggesting that source-linked summaries help translate stored findings into grounded and actionable research choices.
+Source-linked evidence interpretation further improves subsequent research decisions. Across six matched decision replays, enabling Reporter increases the mean blind-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero (Fig.~\ref{fig:research-continuity}(A)).
 
-Hierarchical access makes the supporting research records available with reduced context input. It reduces input-token consumption by more than 80\%. Decision scores change only slightly, while critical-evidence coverage decreases from 5/5 under flat access to 3/5 under hierarchical access (Fig.~\ref{fig:research-continuity}B). These results distinguish aggregate decision quality from decision-critical evidence coverage.
+Hierarchical context substantially reduces the information required for subsequent research decisions. Input-token consumption decreases by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). At the parameter-tradeoff checkpoint, the final decision under hierarchical access incorporates three of the five decision-critical evidence groups, compared with all five under flat access. This motivates further refinement of evidence-aware context construction for efficient reuse of accumulated research.
 
 \input{figures/fig05_research_continuity}
 
