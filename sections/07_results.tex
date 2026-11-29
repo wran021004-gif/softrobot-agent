@@ -14,6 +14,7 @@ The following three episodes trace how agent-selected physical investigations sh
 
 \subsection{Research-Directed Physical Co-Design}
 \label{subsec:process-dissection}
+\input{figures/fig03_agent_directed_research}
 
 \paragraph{Passive Tip Suppression: shaping spatial compliance}
 
@@ -28,9 +29,9 @@ Because Passive Tip Suppression requires substantial deformation near the applie
 
 \input{figures/fig04_mathematical_research}
 
-Guided by this expanded investigation, the Main Agent refined tendon-guide placement and backbone segmentation, forming a nine-segment candidate for material tuning. It then examined how Young's modulus shapes loaded-point displacement, projected tip displacement, and their ratio (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus along a common normalized perturbation direction across the nine segments reduces all three responses. The decreasing tip-to-loaded-point ratio indicates stronger distal suppression relative to the motion retained near the load, while the reduction in loaded-point displacement reveals the accompanying loss of local compliance. Central finite differences from re-solved equilibria reproduce the implicit sensitivity trends across six signed-load branches and three observables, with a maximum relative discrepancy of 0.1191\%.
+Guided by this expanded investigation, the Main Agent refined tendon-guide placement and backbone segmentation, forming a nine-segment candidate for material tuning. Before selecting the material setting, the Main Agent evaluated the sensitivity of loaded-point displacement, projected tip displacement, and their ratio to Young's modulus (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus along a common normalized perturbation direction across the nine segments reduces all three responses. The decreasing tip-to-loaded-point ratio indicates stronger distal suppression relative to the motion retained near the load, while the reduction in loaded-point displacement reveals the accompanying loss of local compliance. Central finite differences from re-solved equilibria reproduce the implicit sensitivity trends across six signed-load branches and three observables, with a maximum relative discrepancy of 0.1191\%.
 
-The Main Agent used this sensitivity relationship to select the material setting, balancing stronger tip suppression against the required loaded-point displacement. Combined with the revised tendon routing and segmentation, the selected material parameters yielded the final nine-segment morphology, comprising four tendons and eight physical guide plates under a common fixed payout. Independent physical evaluation across ten signed-load conditions, including four held-out cases, shows that the design retains more than 11~mm of loaded-point displacement while reducing the maximum tip-to-loaded-point ratio to 0.1093, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}).
+The Main Agent used this sensitivity relationship to select the material setting, balancing stronger tip suppression against the required loaded-point displacement. Together with the revised tendon routing and segmentation, the selected material parameters completed the final nine-segment morphology, comprising four tendons and eight physical guide plates under a common fixed payout. Independent physical evaluation across ten signed-load conditions, including four held-out cases, shows that the design retains more than 11~mm of loaded-point displacement while reducing the maximum tip-to-loaded-point ratio to 0.1093, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}).
 
 \paragraph{Shared Morphology: resolving the structure--control trade-off}
 
@@ -56,13 +57,13 @@ The Knowledge/Skill ablation reveals complementary contributions from accumulate
 
 Across six matched decision replays, Reporter-assisted interpretation of source-linked evidence raises the mean blind-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero (Fig.~\ref{fig:research-continuity}(A)).
 
-Hierarchical context provides a compact entry point to accumulated research, reducing input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). The comparison also reveals a trade-off between context compactness and evidence breadth. At the parameter-tradeoff checkpoint, flat access incorporates all five decision-critical evidence groups, whereas hierarchical access incorporates three. These results point to a layered retrieval strategy: concise summaries support navigation through accumulated research, while access to source records preserves the physical evidence needed for detailed design decisions.
+Hierarchical context provides a compact entry point to accumulated research, reducing input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). The comparison also reveals a trade-off between context compactness and evidence breadth. At the parameter-tradeoff checkpoint, the final decision under flat access incorporates all five decision-critical evidence groups, whereas the decision under hierarchical access incorporates three. These results point to a layered retrieval strategy: concise summaries support navigation through accumulated research, while access to source records preserves the physical evidence needed for detailed design decisions.
 
 \input{figures/fig05_research_continuity}
 
 \subsection{Research Efficiency Across Agent Models}
 \label{subsec:model-efficiency}
 
-The model comparison highlights the potential for stronger agent reasoning to further improve research efficiency within the same harness. Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio. Astra reaches the same coverage with 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol, while also using fewer agent requests and tokens (Table~\ref{tab:model-comparison}). The reduced workload suggests that advances in agent reasoning can support more efficient use of accumulated research context and the available physical investigation space.
+The model comparison shows how stronger agent reasoning can make more efficient use of the same research harness. Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio. Astra reaches the same coverage with 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol, while also using fewer agent requests and tokens (Table~\ref{tab:model-comparison}). This illustrates how stronger reasoning can use accumulated research context to navigate the investigation space with fewer analytical and physical steps.
 
 \input{tables/table_model_comparison}
