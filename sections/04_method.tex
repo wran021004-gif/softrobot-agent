@@ -7,7 +7,7 @@ The Main Agent makes two coupled research decisions from the state $s_k$ in~\eqr
 
 If it selects Research, it constructs $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$: the physical mechanism to investigate, the structural or control factors to vary, the physical quantities to observe, and the state and control treatment under which their influence is assessed. The resulting action is $a_k=\operatorname{Research}(R_k)$, with $R_k\in\mathcal R_\Gamma(\tau,x_k)$.
 
-PPRP projects the selected intent into an executable mathematical problem, after which the Differentiation Router selects the corresponding numerical implementation. The resulting evidence is returned to the Main Agent to inform the next research or design decision.
+The selected intent is passed to PPRP for mathematical formulation, and the resulting evidence returns to the Main Agent for the next decision.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed research and structure--control co-design}
@@ -78,7 +78,7 @@ Task-level & M2 & What task capability is attainable after control adaptation or
 \bottomrule
 \end{tabularx}
 \end{center}
-The effect of a structural change on an existing control sequence is distinct from the best task capability attainable after control adaptation. M1 and M2 separate these questions, while M0 connects structural directions to the proposed mechanism.
+M0 characterizes the hypothesized mechanism, while M1 and M2 examine its task-level consequences under fixed and adapted control, respectively.
 
 \paragraph{M0: Mechanism-indicator sensitivity}
 M0 evaluates a hypothesis-specific indicator $m_h(d;\chi)$ and its local sensitivity:
@@ -124,7 +124,7 @@ The Differentiation Router in Fig.~\ref{fig:research-framework} selects a compat
 \subsection{Updating Structure and Control}
 \label{subsec:structure-control-refinement}
 
-The Main Agent uses the research evidence to choose which structural variables to modify, which to retain, and whether the next intervention should instead adapt control. It can revise a discrete structure or its parameterization when the current design space does not expose the relevant physical change, or continue investigating before committing to an update. These decisions determine the variables, constraints, and control treatment of the ensuing refinement.
+The Main Agent uses the research evidence to choose which structural variables to modify, which to retain, and whether the next intervention should instead adapt control. It can revise a discrete structure or its parameterization when the current design space does not expose the relevant physical change, or continue investigating before committing to an update.
 
 A deterministic compiler instantiates discrete structural changes, while numerical optimizers update the selected continuous design and control variables. Independent physical evaluation then provides the evidence for retaining the candidate or initiating the next research iteration.
 
@@ -133,6 +133,6 @@ A deterministic compiler instantiates discrete structural changes, while numeric
 
 Each research record links the task and candidate to the physical hypothesis, candidate-specific \PPRP{}, mathematical evidence, subsequent design decision, and independent physical evaluation. The persistent research harness maintains these associations across design iterations and tasks, providing a continuous and traceable research context.
 
-Knowledge captures reusable physical findings and design rationales. Skill captures transferable investigative know-how developed through prior research, including how to frame physical questions, organize relevant analyses, and use their findings to advance design decisions.
+Knowledge records what prior investigations have established about physical mechanisms and design choices. Skill captures transferable investigative know-how---the experience of recognizing promising questions, framing physical hypotheses, interpreting evidence, and deciding how an investigation should proceed.
 
-Hierarchical context makes accumulated research available at different levels of detail, while the Reporter provides source-linked interpretations of completed investigations. Together, these capabilities allow the Main Agent to draw on prior findings and research experience when selecting subsequent investigations and design actions.
+Hierarchical context makes accumulated research available at different levels of detail, while the Reporter provides source-linked interpretations of completed investigations. These capabilities allow the Main Agent to draw on prior findings and their evidential context when selecting subsequent research and design actions.
