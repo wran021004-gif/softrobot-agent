@@ -10,7 +10,7 @@ At each iteration, the Main Agent considers the current candidate, physical hypo
 
 Research investigates a physical relationship that can influence the next design decision. Refine/Control updates morphology or controller parameters using the available evidence. Evaluate obtains an independent physical response, while Select/Stop determines whether to retain a candidate or conclude the search.
 
-The Main Agent selects its next action according to what the current evidence leaves unresolved. A mismatch between the observed response and the physical hypothesis leads to a candidate-specific investigation; sensitivity evidence identifying a promising structural factor leads to refinement; and a change in the actuator-to-motion mapping leads to a comparison between inherited and re-optimized control. Independent physical evaluation then determines whether the updated candidate satisfies the task contract.
+At each iteration, the Main Agent selects an action according to the current candidate, accumulated evidence, and unresolved research questions. Research invokes PPRP to obtain candidate-specific mathematical evidence; Refine/Control updates the candidate; Evaluate tests its physical response; and Select/Stop retains a verified solution. Section~\ref{subsec:structure-control-refinement} explains how the resulting evidence guides subsequent design decisions.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed coupled search over design and investigation spaces.}
