@@ -35,7 +35,7 @@ The control-adapted task capability of a morphology is defined as
 V_\tau(d)=\inf_{U\in\mathcal U(d)}\max_i g_{\tau,i}(d,U),
 \label{eq:capability}
 \end{equation}
-where $\mathcal U(d)$ is the admissible actuator-input set. A nonpositive optimum indicates that an admissible input sequence can satisfy all task constraints. This quantity evaluates the capability available to a structure after control adaptation.
+where $\mathcal U(d)$ is the admissible actuator-input set. A negative value guarantees a feasible admissible input sequence; at zero, feasibility additionally requires attainment. This quantity evaluates the capability available to a structure after control adaptation.
 
 For a task containing multiple required operating conditions $\mathcal Q_\tau=\mathcal Q_{\mathrm{act}}\cup\mathcal Q_{\mathrm{pass}}$, one morphology must support the entire condition set. Each active condition may use its own admissible control sequence. For an active condition $c$, the condition-wise value $v_c(d)$ is its control-adapted capability $V_c(d)$. For a passive condition, it is the largest task residual at the selected constrained equilibrium $q_c^\star(d,f_c)$ under the prescribed load $f_c$. This passive response measures how the structure deforms under loading. Appendix~\ref{app:condition-wise-capability} gives the complete condition-wise definition. The shared-morphology capability is
 \begin{equation}
@@ -49,10 +49,13 @@ This formulation captures the trade-off between structural properties and condit
 
 For a current candidate $x=(d,\theta)$, the investigation space contains the physical questions that can be formulated using the registered model and observable definitions:
 \begin{equation}
-\mathcal R_\Gamma(\tau,x)=\{R=(h,\mathcal I,\mathcal O,\sigma)\}.
+\begin{aligned}
+\mathcal R_\Gamma(\tau,x)=\Bigl\{&(h,\mathcal I,\mathcal O,\sigma)\;\Bigm|\\
+&\text{valid bindings under }\Gamma\text{ for }(\tau,x)\Bigr\}.
+\end{aligned}
 \label{eq:research-intent}
 \end{equation}
-Here, $h$ denotes a physical mechanism hypothesis, $\mathcal I$ selects the design or control parameters to investigate, $\mathcal O$ specifies the physical observables, and $\sigma$ selects the mathematical response and control treatment. The registry $\Gamma$ provides the corresponding parameter definitions, observable implementations, physical models, and supported analysis capabilities. Membership in $\mathcal R_\Gamma(\tau,x)$ requires compatible bindings to the candidate and its operating context.
+Here, $h$ denotes a physical mechanism hypothesis, $\mathcal I$ selects the design or control parameters to investigate, $\mathcal O$ specifies the physical observables, and $\sigma$ selects the mathematical response and control treatment. The registry $\Gamma$ provides the corresponding parameter definitions, observable implementations, physical models, and supported analysis capabilities.
 
 An investigation produces mathematical evidence
 \begin{equation}
