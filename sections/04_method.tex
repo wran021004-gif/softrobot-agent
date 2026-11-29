@@ -86,7 +86,7 @@ How do morphology and controller parameters jointly affect closed-loop task perf
 \paragraph{M0: Mechanism sensitivity} M0 evaluates the sensitivity of a hypothesis-specific physical indicator:
 
 \begin{equation}
-\boxed{S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}}.
+S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}.
 \label{eq:m0-sensitivity}
 \end{equation}
 
@@ -97,7 +97,7 @@ It identifies structural directions that favor the hypothesized mechanism. For e
 \paragraph{M2: Re-optimized task capability} For active tasks, M2 evaluates how structural changes affect the task capability available after admissible control re-optimization:
 
 \begin{equation}
-\boxed{S_j^{\mathrm{M2}}=\frac{\mathrm d V_\tau(d)}{\mathrm d d_j}}.
+S_j^{\mathrm{M2}}=\frac{\mathrm d V_\tau(d)}{\mathrm d d_j}.
 \label{eq:m2-sensitivity}
 \end{equation}
 
@@ -114,11 +114,9 @@ The Differentiation Router selects the mathematical implementation appropriate t
 \subsection{Evidence-Guided Design and Physical Evaluation}
 \label{subsec:structure-control-refinement}
 
-The Main Agent uses mathematical and physical evidence to determine which design factors should change and which should be retained.
+Mathematical evidence guides the next design decision by revealing which physical relationships improve, which task constraints remain limiting, and whether a structural change should be retained or accompanied by control adaptation.
 
-M0 can identify promising structural directions, while M2 can assess their effect on attainable task capability. If the mechanism indicator improves without a corresponding improvement in task capability, the Main Agent revisits the physical hypothesis or investigates additional task constraints. This connects mechanism-level reasoning to task-level design decisions.
-
-The distinction between M1 and M2 further guides the allocation of structural and control modifications. When a structural change produces an unfavorable response under inherited inputs but improves task capability after control re-optimization, the evidence supports retaining the modified structure and adapting its control. When task capability remains constrained after control adaptation, further structural investigation becomes relevant.
+If a mechanism indicator improves without a corresponding improvement in task capability, the Main Agent revisits the physical hypothesis or investigates the remaining task constraints. A structural change that improves attainable capability despite an unfavorable response under inherited inputs can be retained with adapted control. If task constraints remain limiting after control adaptation, the agent investigates additional structural factors.
 
 Independent physical evaluation then tests the resulting candidate against the task contract and supplies complementary Physical Evidence. The Reporter interprets the numerical records in terms of their physical meaning and relationships to the proposed mechanism. The Main Agent uses this interpretation together with the underlying evidence to select subsequent research and design actions.
 
