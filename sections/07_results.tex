@@ -48,19 +48,19 @@ Impact Recovery complements these studies with closed-loop disturbance rejection
 
 The harness archive contains 220 evidence-linked research proposals, 160 of which lead to executions with inspectable outputs (Appendix~\ref{app:evidence-action-audit}).
 
-The Knowledge/Skill ablation reveals complementary contributions from accumulated physical knowledge and investigative know-how. Enabling either resource individually raises task completion from 45.5\% to 72.7\%, while their combination reaches 100\% (Table~\ref{tab:resource-ablation}). The combined configuration achieves this broader coverage with 62\% fewer mathematical operations and 40\% fewer physical evaluations than the configuration without either resource; agent requests and token consumption also decline.
+The Knowledge/Skill ablation reveals complementary contributions from accumulated physical knowledge and investigative know-how. Enabling either resource individually raises the completion rate from 45.5\% to 72.7\%, while their combination reaches 100\% (Table~\ref{tab:resource-ablation}). The combined configuration achieves this broader task coverage with 62\% fewer mathematical operations and 40\% fewer physical evaluations than the configuration without either resource, accompanied by reductions in agent requests and token consumption.
 
 \input{tables/table_resource_ablation}
 
-Across six matched decision replays, source-linked Reporter interpretation raises the mean blind-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero (Fig.~\ref{fig:research-continuity}(A)).
+Across six matched decision replays, Reporter-assisted interpretation of source-linked evidence raises the mean blind-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero (Fig.~\ref{fig:research-continuity}(A)).
 
-Hierarchical context offers a more compact way to access accumulated research. Input-token consumption decreases by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). The comparison also reveals a trade-off between context compactness and evidence breadth: at the parameter-tradeoff checkpoint, decisions under flat access incorporate all five decision-critical evidence groups, while those under hierarchical access incorporate three. This suggests a layered retrieval strategy in which concise summaries support research navigation, complemented by access to source records when decisions depend on specific physical findings.
+Hierarchical context provides a compact entry point to accumulated research, reducing input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). The comparison also reveals a trade-off between context compactness and evidence breadth. At the parameter-tradeoff checkpoint, flat access incorporates all five decision-critical evidence groups, whereas hierarchical access incorporates three. These results point to a layered retrieval strategy: concise summaries support navigation through accumulated research, while access to source records preserves the physical evidence needed for detailed design decisions.
 
 \input{figures/fig05_research_continuity}
 
 \subsection{Research Efficiency Across Agent Models}
 \label{subsec:model-efficiency}
 
-Research efficiency also varies with the agent model operating within the harness. Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio. Astra reaches the same coverage with 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol, while also using fewer agent requests and tokens (Table~\ref{tab:model-comparison}). The comparison shows that Astra navigates the same physical investigation space with fewer analytical, physical, and interaction steps in these evaluated runs.
+The model comparison highlights the potential for stronger agent reasoning to further improve research efficiency within the same harness. Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio. Astra reaches the same coverage with 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol, while also using fewer agent requests and tokens (Table~\ref{tab:model-comparison}). The reduced workload suggests that advances in agent reasoning can support more efficient use of accumulated research context and the available physical investigation space.
 
 \input{tables/table_model_comparison}
