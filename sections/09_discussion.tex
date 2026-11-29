@@ -1,28 +1,18 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Task Performance Is Not a Physical Diagnosis}
+\subsection{Interpretation}
 
-The results highlight an important distinction between evaluating task performance and understanding the physical causes governing it. Task-level residuals characterize the outcome of a design under specified conditions, while their underlying causes may involve different combinations of deformation, force transmission, actuation feasibility, and control behavior. Consequently, similar task-level deficiencies can require different design interventions.
+Across the evaluated tasks, a consistent pattern emerges: task-level performance describes the outcome of a physical system, but does not uniquely identify the mechanism governing that outcome. Structural changes can alter the available control response, satisfactory motion can coexist with actuation violations, and local predictions can differ from finite-load behavior. Understanding design performance therefore requires interpreting task observations in relation to the physical mechanisms and operating conditions that produce them.
 
-This distinction also makes the control treatment essential when evaluating structural changes. Fixed-input response characterizes the effect of morphology under inherited actuation, whereas control-adapted capability characterizes what the modified structure can achieve after input re-optimization. These perspectives provide complementary information for deciding whether a design change should be retained, accompanied by control adaptation, or followed by further structural investigation.
+\subsection{Scientific Implications}
 
-\subsection{Coupled Search Changes the Role of Analysis in Co-Design}
+These findings highlight the close coupling between morphology and control in soft-robot design. Geometry, materials, and actuation layout determine not only deformation and force transmission, but also the set of control actions available to realize a task. Consequently, structural quality is better understood through the task capability attainable under adapted control and relevant operating conditions. This perspective connects physical mechanism analysis with task-oriented structure--control co-design.
 
-An important implication of this work is that physical analysis can participate in determining the direction of design search. In conventional optimization formulations, the design variables, objective functions, and constraints define the problem to be solved. Sensitivity analysis then characterizes how the selected response changes with those variables. In research-directed co-design, the choice of which physical relationship to analyze also becomes part of the decision process.
+\subsection{Methodological Implications}
 
-This leads to coupled search over design and investigation spaces. The current candidate determines which physical hypotheses and observables are relevant, while mathematical and physical evidence guides subsequent structural and control changes as well as the selection of further investigations. PPRP provides the connection between these spaces by translating candidate-specific research intents into executable mathematical problems.
-
-The M0--M3 semantics further distinguish mechanism-level responses, inherited-input effects, control-adapted task capability, and closed-loop behavior. Their complementary roles connect physical mechanism reasoning with task-oriented design decisions. This perspective extends the role of mathematical analysis from evaluating a predefined design objective to informing what should be investigated and changed next.
-
-\subsection{Research Assets Enable Cumulative Design Reasoning}
-
-Autonomous design benefits from retaining both the physical understanding obtained from previous investigations and the experience required to conduct new ones. Knowledge captures established relationships between design factors and physical responses, while Skill captures reusable procedures for formulating hypotheses, selecting analyses, and interpreting evidence. Their complementary roles allow previous findings and investigative experience to inform subsequent design decisions.
-
-Evidence interpretation and context organization further connect these research assets to ongoing investigations. The Reporter links numerical results to their physical meaning, while hierarchical context provides access to accumulated findings at different levels of detail. The agent model comparison also indicates that reasoning capability influences how efficiently these assets are used. Together, persistent research assets and agent reasoning support cumulative physical research across design iterations and tasks.
+The results motivate a broader view of autonomous co-design as coupled search over design and investigation spaces. The agent must determine both what should change in the robot and which physical relationships should guide that change. Candidate-specific mathematical investigations make this connection actionable, while persistent Knowledge and Skill allow physical findings and investigative experience to inform subsequent design decisions. Physical investigation thus becomes an active part of autonomous design reasoning.
 
 \subsection{Scope and Outlook}
 
-This study instantiates coupled search over design and investigation spaces using tendon-driven continuum robots, where geometry, material distribution, tendon routing, and tension-only actuation create closely coupled structural and control decisions. The ongoing hardware experiments will connect simulation-based physical investigations and design decisions to manufactured structures and measured task responses.
-
-A natural direction is to extend this research framework to additional compliant morphologies, actuation architectures, and task environments. Incorporating richer dynamic and contact models, together with physical measurements from hardware, will further expand the physical relationships available for investigation. These developments can broaden the design and investigation spaces while retaining the central principle of evidence-guided structure--control co-design.
+Tendon-driven continuum robots provide a rich setting for studying this coupling through the interaction of geometry, material distribution, tendon routing, and tension-only actuation. Ongoing hardware experiments will connect simulation-derived investigations and design decisions with measured physical responses. Future work can extend the framework to additional compliant morphologies, actuation architectures, dynamic and contact-rich environments, and broader cross-task research assets, further expanding the design and investigation spaces.
