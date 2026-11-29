@@ -11,15 +11,11 @@ PRIME-Soft identifies feasible structure--control solutions across the full elev
 \subsection{Research-Directed Physical Co-Design}
 \label{subsec:process-dissection}
 
-\input{figures/fig03_agent_directed_research}
-
 \paragraph{Passive Tip Suppression: shaping spatial compliance}
 
 Because Passive Tip Suppression requires substantial deformation near the applied load while suppressing distal motion, the Main Agent first investigated the deformation directions admissible under tendon constraints. Using the point Jacobians and tangent-stiffness response, the local analysis predicted a maximum tip-to-loaded-point displacement ratio of 0.0448 for an intermediate three-segment candidate. The nonlinear loaded response, however, yielded a maximum ratio of 0.5297. This discrepancy led the Main Agent to expand its hypothesis to include the coupled effects of tendon routing, backbone stiffness, and load-induced deformation.
 
-Guided by the resulting evidence, the Main Agent refined tendon-guide placement, backbone segmentation, and cross-sectional properties. The resulting nine-segment morphology uses four tendons and eight physical guide plates under a common fixed payout. Independent physical evaluation across ten signed-load conditions, including four held-out cases, shows that the design retains more than 11~mm of loaded-point displacement while reducing the maximum tip-to-loaded-point ratio to 0.1093, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}).
-
-To characterize the material-tuning trade-off in the refined morphology, a subsequent implicit sensitivity analysis examines how Young's modulus shapes loaded-point displacement, projected tip displacement, and their ratio (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus along a common normalized perturbation direction across the nine segments reduces all three responses: distal motion decreases relative to the motion retained near the load, while the backbone becomes less compliant. This sensitivity provides a quantitative basis for subsequent material tuning toward stronger tip suppression while preserving the required loaded-point displacement. Central finite differences from re-solved equilibria reproduce the implicit derivative signs across six signed-load branches and three observables, with a maximum relative discrepancy of 0.1191\%.
+Guided by the resulting evidence, the Main Agent refined tendon-guide placement, backbone segmentation, and cross-sectional properties. The resulting nine-segment morphology uses four tendons and eight physical guide plates under a common fixed payout.
 
 \begin{figure}[!htbp]
 \centering
@@ -28,45 +24,45 @@ To characterize the material-tuning trade-off in the refined morphology, a subse
 \label{fig:phs2d-mechanism}
 \end{figure}
 
+\input{figures/fig04_mathematical_research}
+
+To guide material selection, the Main Agent examined how Young's modulus shapes loaded-point displacement, projected tip displacement, and their ratio in the candidate morphology (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus along a common normalized perturbation direction across the nine segments reduces all three responses: distal motion decreases relative to the motion retained near the load, while the backbone becomes less compliant. This sensitivity informed the choice of material parameters to strengthen tip suppression while preserving the required loaded-point displacement. Central finite differences from re-solved equilibria reproduce the implicit derivative signs across six signed-load branches and three observables, with a maximum relative discrepancy of 0.1191\%.
+
+Independent physical evaluation across ten signed-load conditions, including four held-out cases, shows that the design retains more than 11~mm of loaded-point displacement while reducing the maximum tip-to-loaded-point ratio to 0.1093, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}).
+
 \paragraph{Shared Morphology: resolving the structure--control trade-off}
 
 In Shared Morphology, the Main Agent investigated whether root geometry was responsible for the tendon-speed bottleneck across multiple operating conditions. It replaced the elliptical root with a circular section and refined the tendon-routing radius, modifying both the root's bending response and the tendon moment arms. The revised morphology shifted the limiting constraint from tendon speed to position holding. The Main Agent retained the modified morphology and redirected the investigation toward condition-specific control adaptation, rather than continuing structural refinement.
 
 Figure~\ref{fig:mathematical-research}(B) quantifies this transition through three candidates: the original morphology with its original input $(d_0,U_0)$, the modified morphology under the same input $(d_1,U_0)$, and the modified morphology after control re-optimization $(d_1,U_1)$. Under fixed input, the maximum signed normalized task residual increases from 1.997 to 2.117. After control adaptation, it decreases to $-0.010$, satisfying the negative-reach condition. The re-optimized tendon-tension sequences bring the modified morphology into feasibility across all four operating conditions.
 
-\input{figures/fig04_mathematical_research}
-
 \paragraph{Figure-eight Tracking: constructing tension-feasible trajectories}
 
-The initial Figure-eight Tracking rollout closely followed the reference trajectory, but its normalized lower-tension measure reached 1.0005. Since trajectory tracking was already accurate, the Main Agent directed the investigation toward force feasibility and selected an interior-tension initialization from the time-zero equilibrium.
+The initial Figure-eight Tracking rollout reproduced the reference trajectory closely, but its normalized lower-tension measure reached 1.0005. With trajectory tracking already established, the Main Agent redirected the investigation toward force feasibility and selected an interior-tension initialization from the time-zero equilibrium.
 
 Starting from this initialization, the numerical solver generated a bank of equilibrium configurations, each paired with its corresponding tendon-force solution. Interpolating these solutions produced a continuous feedforward tension schedule and reduced the normalized lower-tension measure to 0.9529 (Fig.~\ref{fig:agent-directed-research}). The resulting schedule completed the full 22-s, two-cycle tracking evaluation on the same morphology, achieving an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm.
 
-Impact Recovery further extends the evaluation to closed-loop disturbance rejection. Using equilibrium references and tangent dynamics, a discrete LQR controller with bounded tendon-tension allocation achieves recovery across all three required impact conditions, with a maximum final holding error of 4.131~mm. The two frozen-input controls do not satisfy the complete task requirements.
+Impact Recovery complements these studies with closed-loop disturbance rejection. Equilibrium references and tangent dynamics support a discrete LQR controller with bounded tendon-tension allocation, which achieves recovery across all three required impact conditions with a maximum final holding error of 4.131~mm. The frozen-input controls do not satisfy the complete task requirements.
 
 \subsection{Harness-Supported Research Continuity}
 \label{subsec:ablation-studies}
 \label{subsec:architecture-ablation}
 
-An archive-level audit identifies 220 evidence-linked research proposals, of which 160 lead to executions with inspectable outputs, establishing a traceable record of research decisions and their resulting evidence (Appendix~\ref{app:evidence-action-audit}).
+The harness archive contains 220 evidence-linked research proposals, 160 of which lead to executions with inspectable outputs (Appendix~\ref{app:evidence-action-audit}).
 
-The Knowledge/Skill ablation reveals complementary contributions from accumulated physical findings and investigative know-how. Without either resource, the framework completes 5/11 tasks. Enabling Knowledge alone or Skill alone increases completion to 8/11, while their combination reaches 11/11 (Table~\ref{tab:resource-ablation}). The combined configuration also reduces mathematical operations by 62\% and physical evaluations by 40\% relative to the configuration without either resource, while reducing agent requests from 513 to 305 and token consumption from 0.56M to 0.29M.
+The Knowledge/Skill ablation reveals complementary contributions from accumulated physical knowledge and investigative know-how. Enabling either resource individually raises task completion from 45.5\% to 72.7\%, while their combination reaches 100\% (Table~\ref{tab:resource-ablation}). The combined configuration achieves this broader coverage with 62\% fewer mathematical operations and 40\% fewer physical evaluations than the configuration without either resource; agent requests and token consumption also decline.
 
 \input{tables/table_resource_ablation}
 
-These results show that accumulated physical knowledge and experience in conducting research jointly support broader and more efficient co-design across tasks.
+Across six matched decision replays, source-linked Reporter interpretation raises the mean blind-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero (Fig.~\ref{fig:research-continuity}(A)).
 
-Source-linked evidence interpretation further improves subsequent research decisions. Across six matched decision replays, enabling Reporter increases the mean blind-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero (Fig.~\ref{fig:research-continuity}(A)).
-
-Hierarchical context substantially reduces the information required for subsequent research decisions. Input-token consumption decreases by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). At the parameter-tradeoff checkpoint, the final decision under hierarchical access incorporates three of the five decision-critical evidence groups, compared with all five under flat access. This motivates further refinement of evidence-aware context construction for efficient reuse of accumulated research.
+Hierarchical context offers a more compact way to access accumulated research. Input-token consumption decreases by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). The comparison also reveals a trade-off between context compactness and evidence breadth: at the parameter-tradeoff checkpoint, decisions under flat access incorporate all five decision-critical evidence groups, while those under hierarchical access incorporate three. This suggests a layered retrieval strategy in which concise summaries support research navigation, complemented by access to source records when decisions depend on specific physical findings.
 
 \input{figures/fig05_research_continuity}
 
-\subsection{Model-Dependent Research Efficiency}
+\subsection{Research Efficiency Across Agent Models}
 \label{subsec:model-efficiency}
 
-The model comparison further reveals opportunities to improve research efficiency. Under the same full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra complete all eleven tasks. Astra, however, uses 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol. It also reduces agent requests from 305 to 179 and token consumption from 0.29M to 0.11M (Table~\ref{tab:model-comparison}).
-
-The reduced analytical and physical workload indicates that model choice can improve the efficiency of the research process while maintaining the same task coverage.
+Research efficiency also varies with the agent model operating within the harness. Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio. Astra reaches the same coverage with 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol, while also using fewer agent requests and tokens (Table~\ref{tab:model-comparison}). The comparison shows that Astra navigates the same physical investigation space with fewer analytical, physical, and interaction steps in these evaluated runs.
 
 \input{tables/table_model_comparison}
