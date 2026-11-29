@@ -64,21 +64,30 @@ where $h_k$ retains the physical hypothesis associated with the investigation an
 
 \subsection{Connecting Mechanism Sensitivity to Task Capability}
 \label{subsec:mathematical-research}
-The $\operatorname{Analyze}$ step addresses one of four physical research questions selected by the Main Agent. Each semantics specifies what is held fixed, what may adapt, and which design decision the evidence supports.
-\begin{center}
+The four semantics distinguish the physical questions that guide a design decision (Table~\ref{tab:analysis-semantics}).
+
+\begin{table}[t]
+\centering
+\caption{Research questions addressed by the M0--M3 analysis semantics.}
+\label{tab:analysis-semantics}
 \papertablestyle
-\begin{tabularx}{\columnwidth}{@{}lYY@{}}
+\begin{tabularx}{\columnwidth}{@{}lY@{}}
 \toprule
-Semantics & Research question & Design decision \\
+Analysis semantics & Research question \\
 \midrule
-M0: Mechanism & Does a structural change favor the hypothesized mechanism? & Which structural parameters merit investigation? \\
-M1: Fixed-input & What happens if the structure changes while the control input remains unchanged? & What physical change does the structure produce under inherited inputs? \\
-M2: Capability & What can the modified structure achieve after control re-optimization? & Does morphology limit task feasibility under admissible control? \\
-M3: Closed-loop & How do morphology and controller parameters jointly affect closed-loop performance? & Should refinement target morphology, the controller, or both? \\
+M0: Mechanism &
+Which structural factors favor the hypothesized physical mechanism? \\
+M1: Fixed-input &
+How does a structural change affect task response under inherited inputs? \\
+M2: Capability &
+What task capability can the modified morphology achieve after control re-optimization? \\
+M3: Closed-loop &
+How do morphology and controller parameters jointly affect closed-loop task performance? \\
 \bottomrule
 \end{tabularx}
-\end{center}
-For passive conditions, M2 evaluates task capability through equilibrium re-solution under the prescribed loading and tendon constraints. M1 and M2 answer different questions: the former isolates a structural change under inherited inputs, while the latter evaluates the capability attainable after admissible control adaptation. In the Shared Morphology study (Section~\ref{subsec:process-dissection}), a modified structure worsens task performance under inherited tendon inputs, but control re-optimization restores feasibility. The choice of semantics therefore determines how mathematical evidence informs the next design intervention.
+\end{table}
+
+For passive conditions, M2 evaluates task capability by re-solving equilibrium under the prescribed loading and tendon constraints. M1 isolates the structural effect under inherited inputs, whereas M2 evaluates the capability attainable after admissible control adaptation.
 
 \paragraph{M0: Mechanism-indicator sensitivity}
 M0 evaluates a hypothesis-specific indicator $m_h(d;\chi)$ and its local sensitivity:
