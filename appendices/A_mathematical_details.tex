@@ -32,7 +32,7 @@ For the local reduced-compliance calculation, $\mathcal A$ denotes the set of ta
 
 For the indicators in~\eqref{eq:m0-indicator}, choose $Z_{\mathcal A}$ orthonormal in a fixed, dimensionally scaled generalized-coordinate system. All constraint and point Jacobians, the stiffness matrix, and the null-space basis use this same coordinate representation. The indicators are invariant to orthogonal changes of null-space basis. The investigation fixes the coordinate scaling and the lower bound $r_{\min}$ on loaded-point motion freedom.
 
-The actual displacement under load also depends on mechanical response. For a stable equilibrium with maintained fixed-payout constraints, let $K_t$ be the tangent stiffness of the constrained Lagrangian. Under a small applied load increment $\delta f$ at the loaded point, define $K_r=Z_{\mathcal A}^\top K_tZ_{\mathcal A}$. Projecting the linearized equilibrium onto $Z_{\mathcal A}$ gives $K_r\eta=Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f$. When $K_r$ is positive definite, the reduced linear response is
+The actual displacement under load also depends on mechanical response. For a stable equilibrium with maintained fixed-payout constraints, let $K_t$ be the tangent stiffness of the constrained Lagrangian. Under a small applied load increment $\delta f$ at the loaded point, define $K_r=Z_{\mathcal A}^\top K_tZ_{\mathcal A}$. Projecting the linearized equilibrium onto $Z_{\mathcal A}$ gives $K_r\eta=Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f$. Under strict complementarity and~\eqref{eq:passive-stability}, $K_r\succ0$ on the maintained constraint tangent space, and the reduced linear response is
 \begin{equation}
 \begin{aligned}
 \delta q&=Z_{\mathcal A}K_r^{-1}Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f,\\
@@ -44,7 +44,16 @@ Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f.
 Thus routing-dependent directions, stiffness along those directions, and load coupling jointly determine motion transfer. This relation connects a kinematic mechanism indicator to the passive task response. The investigation specifies whether the reference configuration is fixed or follows a re-solved equilibrium branch. The active set and rank are locally maintained; derivatives refer to continuous parameters within the selected morphology.
 
 \subsection{Passive Equilibrium Sensitivity}
-For active set $\mathcal A$, let $w_{\mathcal A}=(q,\mu_{\mathcal A})$ satisfy $F(w_{\mathcal A},d;f)=0$. For the fixed active set, $F_w$ is the bordered KKT matrix with blocks $K_t$, $J_{c,\mathcal A}^{\top}$, $J_{c,\mathcal A}$, and zero. Linear independence of the active constraint gradients and positive definiteness of $K_t$ on their null space ensure that this matrix is nonsingular. Strict complementarity maintains the active set locally. With these conditions and unchanged material-point bindings, the implicit-function theorem gives $\partial w^\star/\partial d=-F_w^{-1}F_d$. The implementation additionally requires a qualified equilibrium and a KKT condition number below $10^{12}$ before returning an implicit gradient. A task metric follows by the chain rule. Loaded and unloaded equilibria are both differentiated for a response relative to an unloaded reference. Active-set transitions require directional or mode-specific analysis.
+For a fixed active set $\mathcal A$, let $w_{\mathcal A}=(q,\mu_{\mathcal A})$ and $F=(\nabla_q\mathcal L,c_{\mathcal A})=0$. Its state Jacobian is the bordered KKT matrix
+\begin{equation}
+F_w=\begin{bmatrix}K_t&J_{c,\mathcal A}^{\top}\\J_{c,\mathcal A}&0\end{bmatrix}.
+\label{eq:passive-kkt-matrix}
+\end{equation}
+Linear independence of the active constraint gradients and positive definiteness of $K_t$ on their null space make $F_w$ nonsingular. With smooth model data, strict complementarity and strictly negative inactive-constraint residuals preserve the active set along the local solution branch. For fixed topology and unchanged material-point bindings, the implicit-function theorem then gives $\partial w^\star/\partial d=-F_w^{-1}F_d$. Task-metric sensitivities follow by the chain rule; displacement relative to an unloaded reference requires differentiation of both loaded and unloaded equilibria.
+
+The numerical gate uses the singular-value ratio $\kappa_2(F_w)$ of the native KKT matrix. Joint angles are in radians, tendon constraints in metres, and multipliers in newtons; no additional row or column equilibration is applied. Equilibrium optimization scales the objective and constraints uniformly by $10^3$ for stopping tolerances; physical KKT diagnostics are assembled from the unscaled model. In this fixed unit convention, $\kappa_2(F_w)<10^{12}$ is an implementation-level rejection criterion for poorly conditioned sensitivity solves, used together with equilibrium qualification and re-solved finite-difference checks.
+
+The design perturbation uses a dimensionless parameter coordinate. For a selected direction $p$, the central difference $[y(d+\epsilon p)-y(d-\epsilon p)]/(2\epsilon)$ checks the local implicit prediction when both perturbed equilibria are qualified and remain on the same active-set branch with unchanged material-point bindings. The reported Young's-modulus study uses one shared normalized perturbation across the nine segments. Agreement concerns that direction and the tested load branches. At active-set or equilibrium transitions, re-solved perturbations characterize finite-step response changes; derivative analysis uses the appropriate one-sided or mode-specific branch.
 
 \subsection{Condition-Wise and Aggregated Task Sensitivity}
 The epigraph form of~\eqref{eq:capability} is
@@ -52,7 +61,7 @@ The epigraph form of~\eqref{eq:capability} is
 \min_{U,\rho}\ \rho\quad\text{s.t.}\quad g_{\tau,i}(d,U)\leq\rho\ (\forall i),\quad U\in\mathcal U(d).
 \label{eq:epigraph}
 \end{equation}
-Let $\lambda_i^\star$, $\alpha_j^\star$, and $\beta_j^\star$ denote the optimal multipliers for the task, lower-input, and upper-input constraints, respectively. The actuator bounds are $\ell_j(d)\leq U_j\leq h_j(d)$, represented as $\ell_j(d)-U_j\leq0$ and $U_j-h_j(d)\leq0$, respectively. Under the relevant local optimality, differentiability, constraint-qualification, and regularity conditions, the envelope relation gives
+Let $\lambda_i^\star$, $\alpha_j^\star$, and $\beta_j^\star$ denote the optimal multipliers for the task, lower-input, and upper-input constraints, respectively. The actuator bounds are $\ell_j(d)\leq U_j\leq h_j(d)$, represented as $\ell_j(d)-U_j\leq0$ and $U_j-h_j(d)\leq0$, respectively. For a differentiable local solution branch satisfying linear independence of the active constraint gradients, strict complementarity, and second-order sufficiency, the envelope relation gives
 \begin{equation}
 \begin{aligned}
 \frac{\partial V_\tau}{\partial d_j}

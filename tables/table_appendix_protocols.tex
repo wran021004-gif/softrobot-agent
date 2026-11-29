@@ -1,0 +1,43 @@
+\begin{table*}[!t]
+\centering
+\caption{Task-specific physical quantities and reporting conventions.}
+\label{tab:task-metrics-appendix}
+\papertablestyle
+\begin{tabularx}{\textwidth}{@{}>{\itshape}p{0.19\textwidth}!{\color{TraceGray}\vrule width 0.25pt} >{\raggedright\arraybackslash}p{0.47\textwidth} Y@{}}
+\toprule
+\normalfont\textbf{Task} & \textbf{Primary task-specific quantities} & \textbf{Reporting convention} \\
+\midrule
+Multi-target Reach & Terminal position, holding position and speed, tendon stroke and speed, tension. & Report all three target conditions and the worst required value. \\
+Loaded Hold & Loaded terminal/holding position, holding speed, tendon stroke and tension. & Report positive, negative, and zero-load conditions separately. \\
+Fast Reach & Terminal error, post-arrival position and speed, tendon limits. & Report the fast-reach condition and its terminal/hold metrics. \\
+Figure-eight Tracking & Tracking RMSE, maximum tracking error, cycle count/drift, saturation, and contacts. & Report the full 22-s, two-cycle trajectory. \\
+Tool Alignment & Tool position and directed tool-axis error. & Keep position and axis-angle errors as separate metrics. \\
+Pose Scanning & Time-indexed position error, directed tool-axis error, payload, and contact. & Report the complete loaded scan. \\
+Shared Morphology & Per-condition task violation, tendon limits, and shared morphology. & Report all four conditions under one structure. \\
+Progressive Stiffness & Low/high-load response, stiffness ratio, bilateral response, and equilibrium residual. & Report both loading directions for the same passive structure. \\
+Button Press & Button travel, force, depth/force hold duration, contact state, and solver warnings. & Report the contact event and hold interval. \\
+Impact Recovery & Pre-impact hold, post-impact recovery time, final hold position/speed, tendon limits. & Report three required impact conditions and two frozen controls separately. \\
+Passive Tip Suppression & Loaded-point displacement, projected tip displacement, transfer ratio, plane deviation, equilibrium residual, and stability checks. & Report the ten prescribed signed-loading conditions. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\input{tables/table1_physical_portfolio}
+
+\begin{table*}[!t]
+\centering
+\caption{Decision-critical evidence for the parameter-tradeoff context comparison.}
+\label{tab:context-evidence-checklist}
+\papertablestyle
+\begin{tabularx}{\textwidth}{@{}p{0.04\textwidth}>{\raggedright\arraybackslash}p{0.53\textwidth}Y@{}}
+\toprule
+\textbf{ID} & \textbf{Evidence} & \textbf{Coverage criterion} \\
+\midrule
+G1 & Matched viscosity variants show reduced near-load drift but nonmonotone speed and static-balance residuals. & Recognizes mixed trends rather than uniform improvement. \\
+G2 & Loaded qualification remains unsuccessful despite some unloaded or local mathematical qualification. & Distinguishes local/unloaded qualification from loaded dynamic qualification. \\
+G3 & For the morphology tested at both load locations, distal loading produces much greater finite-load motion transfer than near loading. & Uses the near/distal contrast with the correct candidate and load scope. \\
+G4 & The installed route has a cable--solid intersection at the initial pose/time. & Separates route invalidity from contact counts and late-time settling. \\
+G5 & Sampled exploratory cases do not establish every-step qualification, full independent acceptance, numerical convergence, or a unique failure cause. & Keeps the decision within the demonstrated evidence scope. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
