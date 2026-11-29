@@ -28,6 +28,32 @@ This condition implies positive curvature on the critical cone and hence a stric
 The passive equilibrium solver qualifies a local solution using primal feasibility, stationarity, complementarity, and the minimum reduced-stiffness eigenvalue, together with tendon-force limits and geometric checks. Its initialization selects the local solution; sensitivities refer to that same branch.
 
 \subsection{Mechanism Indicators and Loaded Response}
+\label{app:mechanism-indicators}
+
+The morphology determines the deformation modes available under tendon constraints. For a locally fixed active set $\mathcal A$ of taut, fixed-payout tendon constraints, admissible first-order deformations satisfy
+\begin{equation}
+J_{\ell,\mathcal A}\delta q=0,\qquad \delta q=Z_{\mathcal A}\eta,
+\label{eq:deformation-space}
+\end{equation}
+where $Z_{\mathcal A}$ is an orthonormal null-space basis in scaled generalized coordinates and $\eta$ parameterizes the admissible deformation. All Jacobians use this same coordinate representation, with the scaling fixed across candidates within a study. The corresponding tip and loaded-point displacements are
+\begin{equation}
+\delta p_{\mathrm{tip}}=J_{\mathrm{tip}}Z_{\mathcal A}\eta,\qquad
+\delta p_{\mathrm{load}}=J_{\mathrm{load}}Z_{\mathcal A}\eta.
+\label{eq:motion-transfer}
+\end{equation}
+These mappings describe how an internal deformation is transferred to task-relevant locations along the robot.
+
+Let $\chi$ denote the operating context, including the reference configuration, external load, active tendon set, and control conditions. For a candidate mechanism hypothesis $h$, let $m_h(d;\chi)$ be a scalar mechanism indicator chosen to quantify the hypothesized physical relationship. For example, tendon-constrained tip suppression uses the motion-transfer mappings in~\eqref{eq:motion-transfer}, evaluated at the configuration specified by $\chi$, to define $m_h$ and a companion loaded-point indicator:
+\begin{equation}
+\begin{aligned}
+m_h(d;\chi)&=\|J_{\mathrm{tip}}Z_{\mathcal A}\|_F^2,\\
+r_{\mathrm{load}}(d;\chi)&=\|J_{\mathrm{load}}Z_{\mathcal A}\|_F^2.
+\end{aligned}
+\label{eq:m0-indicator}
+\end{equation}
+In this example, $m_h$ quantifies the tip-motion component of admissible internal deformation, whereas $r_{\mathrm{load}}$ measures the motion freedom retained at the loaded point. For tasks requiring tip stability together with retained deformation freedom near the load, a representative spatial deformation-shaping requirement is to reduce $m_h$ while maintaining $r_{\mathrm{load}}\geq r_{\min}$. Tendon routing shapes the admissible deformation directions, whereas material distribution determines their stiffness and loaded response.
+
+
 For the local reduced-compliance calculation, $\mathcal A$ denotes the set of taut constraints maintained along the selected response branch; under strict complementarity, this set coincides with $\mathcal A_+$.
 
 For the indicators in~\eqref{eq:m0-indicator}, choose $Z_{\mathcal A}$ orthonormal in a fixed, dimensionally scaled generalized-coordinate system. All constraint and point Jacobians, the stiffness matrix, and the null-space basis use this same coordinate representation. The indicators are invariant to orthogonal changes of null-space basis. The investigation fixes the coordinate scaling and the lower bound $r_{\min}$ on loaded-point motion freedom.
@@ -54,7 +80,7 @@ Linear independence of the active constraint gradients and positive definiteness
 The design perturbation uses a dimensionless parameter coordinate. For a selected direction $p$, the central difference $[y(d+\epsilon p)-y(d-\epsilon p)]/(2\epsilon)$ checks the local implicit prediction when both perturbed equilibria are qualified and remain on the same active-set branch with unchanged material-point bindings. The reported Young's-modulus study uses one shared normalized perturbation across the nine segments. Agreement concerns that direction and the tested load branches. At active-set or equilibrium transitions, re-solved perturbations characterize finite-step response changes; derivative analysis uses the appropriate one-sided or mode-specific branch.
 
 \subsection{Condition-Wise and Aggregated Task Sensitivity}
-The epigraph form of~\eqref{eq:capability} is
+For nonempty compact admissible input sets and continuous task residuals, the infimum in~\eqref{eq:capability} is attained, and a nonpositive value is equivalent to the existence of an admissible input sequence satisfying all task constraints. The epigraph form is
 \begin{equation}
 \min_{U,\rho}\ \rho\quad\text{s.t.}\quad g_{\tau,i}(d,U)\leq\rho\ (\forall i),\quad U\in\mathcal U(d).
 \label{eq:epigraph}
@@ -74,7 +100,7 @@ Let $\lambda_i^\star$, $\alpha_j^\star$, and $\beta_j^\star$ denote the optimal 
 \end{equation}
 When actuator bounds are independent of the design, the last two terms vanish. The epigraph variable $\rho$ exposes the active task constraints and their multipliers. The relation applies to the regular local solution branch represented by these multipliers.
 
-For M2, the active-condition derivative is applied to each $v_c$ in~\eqref{eq:condition-violation}; passive-condition derivatives use the re-solved equilibrium and its task residuals. Let $\mathcal C^*(d)=\operatorname*{arg\,max}_{c\in\mathcal Q_\tau}v_c(d)$. If a unique condition $c^*$ is limiting and $v_{c^*}$ is differentiable, then $\partial V_{\mathcal Q_\tau}/\partial d_j=\partial v_{c^*}/\partial d_j$. At a tie among differentiable condition values, the directional derivative in a design direction $p$ is
+For the shared-morphology capability in~\eqref{eq:multi-capability}, M2 supplies the active-condition derivatives of $v_c$ in~\eqref{eq:condition-violation}; passive-equilibrium response sensitivities supply the passive-condition derivatives. Let $\mathcal C^*(d)=\operatorname*{arg\,max}_{c\in\mathcal Q_\tau}v_c(d)$. If a unique condition $c^*$ is limiting and $v_{c^*}$ is differentiable, then $\partial V_{\mathcal Q_\tau}/\partial d_j=\partial v_{c^*}/\partial d_j$. At a tie among differentiable condition values, the directional derivative in a design direction $p$ is
 \begin{equation}
 V_{\mathcal Q_\tau}'(d;p)
 =\max_{c\in\mathcal C^*(d)}\nabla_d v_c(d)^\top p.

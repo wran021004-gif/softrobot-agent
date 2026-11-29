@@ -1,32 +1,57 @@
 \section{Experimental Setup}
 \label{sec:experimental-setup}
-We evaluate PRIME-Soft through cross-task feasibility discovery, targeted physical investigations, and research-continuity experiments.
+
+We evaluate PRIME-Soft through three complementary aspects of coupled search: feasibility discovery across diverse robot tasks, evidence-driven design decisions in representative physical investigations, and the accumulation of research assets across tasks.
 
 \subsection{Task Portfolio and Physical Evaluation}
 \label{subsec:setup-portfolio}
 \input{figures/fig02_task_portfolio}
 \input{tables/table1_family_summary}
 
-We use tendon-driven continuum robots as a physically rich testbed for studying autonomous structure--control co-design. Their geometric configuration, material distribution, tendon routing, and assembly jointly determine the available deformation modes, force transmission, stiffness distribution, and responses to external loading. In particular, tension-only actuation and tendon constraints couple the structural design directly to the admissible control inputs. Consequently, task performance emerges from interacting structural and control effects, providing a demanding setting for investigating physical bottlenecks and evaluating research-directed design decisions.
+We instantiate the design space using a base-only serial family of tendon-driven continuum robots. The parameterized design space includes morphology, segment geometry, material distribution, tendon routing, assembly, and control variables. These factors jointly determine the deformation modes, force transmission, and task responses available to each candidate.
 
-The task portfolio is instantiated on a base-only serial family of tendon-driven continuum robots, with morphology, tendon routing, material distribution, and control variables defining the shared design space.
-The portfolio contains eleven tasks with thirty required operating conditions (Table~\ref{tab:family-portfolio}). Each task uses a frozen contract and admissible design space. Within each task, one morphology must satisfy all required operating conditions, while different active conditions may use different admissible control sequences. This evaluates the cross-condition capability of a shared structure.
+The benchmark contains eleven tasks and thirty required operating conditions, organized into four groups (Table~\ref{tab:family-portfolio}):
+\begin{itemize}
+\item \textbf{Motion Control:} Multi-target Reach, Loaded Hold, Fast Reach, and Figure-eight Tracking.
+\item \textbf{Tool Operation:} Tool Alignment, Pose Scanning, and Button Press.
+\item \textbf{Adaptability:} Shared Morphology and Impact Recovery.
+\item \textbf{Passive Mechanics:} Progressive Stiffness and Passive Tip Suppression.
+\end{itemize}
 
-The mathematical backends include a generalized variable strain (GVS) model with CasADi expressions for active dynamics and a constrained quasi-static equilibrium formulation for passive fixed-payout systems. Candidate structures and controls are independently evaluated in \MuJoCo{} against the frozen task contracts.
+Each task is governed by a frozen task contract and its associated design space. A shared morphology must satisfy all required conditions within a task, while active conditions may use condition-specific admissible control sequences. This portfolio evaluates structural and control decisions across reaching, loading, tracking, tool constraints, disturbance response, and passive deformation.
+
+The mathematical backends comprise a generalized variable strain (GVS) model with CasADi expressions for active dynamics and a constrained quasi-static equilibrium formulation for passive fixed-payout systems. Candidate designs and controls are independently evaluated in \MuJoCo{} using the corresponding frozen task contracts.
 
 \subsection{Compared Methods and Research Budgets}
 \label{subsec:setup-comparisons}
 
-We compare LLM-only, Direct Mathematical Tools, and PRIME-Soft under shared task contracts, design spaces, physical models, and independent evaluation procedures. Appendix~\ref{app:abc-protocol} specifies their interfaces.
+We compare three approaches under shared task contracts, design spaces, physical models, and independent evaluation procedures:
+\begin{itemize}
+\item \textbf{LLM-only:} The agent generates and refines robot designs and controls using task descriptions and physical-evaluation feedback.
+\item \textbf{Direct Mathematical Tools:} The agent additionally accesses low-level mathematical operations, including Jacobian analysis, equilibrium/KKT calculations, finite differences, and supported optimization procedures, and constructs the mathematical problems directly.
+\item \textbf{PRIME-Soft:} The agent formulates Research Intents, compiles them through PPRP, selects M0--M3 analysis semantics, and uses structured mathematical evidence and persistent research assets to guide design and control decisions.
+\end{itemize}
 
-Task runs use common per-run ceilings of 30 mathematical operations, 30 physical evaluations, and 60 agent requests. The primary comparisons and continuity studies use GPT-5.6 Sol. We additionally evaluate the complete framework with Knowledge and Skill enabled using GPT-6 Astra under the same task budgets.
+Each task--method configuration uses ten runs under common per-run ceilings of 30 mathematical operations, 30 physical evaluations, and 60 agent requests. The primary comparisons and research-continuity studies use GPT-5.6 Sol. We additionally evaluate the complete framework with Knowledge and Skill enabled using GPT-6 Astra under the same task budgets. Further interface and resource-accounting details are provided in Appendix~\ref{app:abc-protocol}.
 
-\subsection{Representative Research Episodes}
+\subsection{Representative Physical Research Episodes}
 \label{subsec:setup-mechanisms}
 
-Three representative episodes---Passive Tip Suppression, Shared Morphology, and Figure-eight Tracking---are selected for closer examination of how agent-selected physical investigations shape structural and control decisions.
+Three episodes are selected to examine complementary relationships between physical investigation and design decisions.
+
+\textbf{Passive Tip Suppression} examines how tendon-constrained deformation, tendon routing, and material properties shape spatial compliance under external loading. It highlights the relationship between mechanism-level sensitivity and the resulting passive task response.
+
+\textbf{Shared Morphology} examines how structural modifications interact with control adaptation across multiple operating conditions. Comparing inherited-input responses with re-optimized task capability reveals how the same structural change can lead to different design conclusions under different control treatments.
+
+\textbf{Figure-eight Tracking} examines the relationship between trajectory accuracy and actuator feasibility. It connects task-level tracking performance to the physical constraints governing tendon tensions and feedforward control.
+
+Together, these episodes illustrate mechanism-directed structural refinement, control-adapted task capability, and task-conditioned actuation analysis.
 
 \subsection{Research Continuity Studies}
 \label{subsec:setup-continuity}
 
-Research continuity is evaluated through resource ablations, matched research-decision replays, and comparisons of flat and hierarchical evidence retrieval. Appendix~\ref{app:architecture-ablations} specifies the evaluation protocols.
+We evaluate the contribution of accumulated research assets through Knowledge/Skill ablations, matched Reporter-decision replays, and comparisons of flat and hierarchical evidence retrieval.
+
+Knowledge captures previously established physical findings, while Skill captures reusable investigative procedures. Their individual and combined configurations are compared to evaluate how accumulated physical understanding and research experience affect subsequent design decisions. Reporter replays assess the interpretation of source-linked mathematical and physical evidence, while context comparisons examine how accumulated research is presented to the Main Agent.
+
+The corresponding protocols and resource-accounting procedures are provided in Appendix~\ref{app:architecture-ablations}.

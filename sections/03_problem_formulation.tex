@@ -1,70 +1,43 @@
-\section{Problem Formulation}
+\section{Problem Formulation: Coupled Search over Design and Investigation Spaces}
 \label{sec:formulation}
 
-Task-conditioned structure--control co-design is difficult because the physical response to a task depends jointly on morphology, admissible actuator inputs, and operating conditions. A task violation alone does not reveal which of these factors is limiting. We therefore distinguish the physical mechanism being investigated from the task response under a specified control treatment, and formulate feasibility in terms of the best response attainable by each morphology under its admissible input set.
+Autonomous structure--control co-design involves two coupled spaces. The \textbf{design space} specifies what can change in the robot, including morphology, materials, actuation layout, assembly, and controller parameters. The \textbf{investigation space} specifies what physical relationships should be examined, including mechanism hypotheses, parameter groups, observables, and the mathematical responses under different control treatments. Mathematical and physical evidence connects these spaces: investigations explain how a candidate behaves, and their findings guide subsequent design decisions.
 
-\subsection{Morphology, Deformation, and Actuation}
+\subsection{Design Space and Task Capability}
+\label{subsec:design-capability}
 
-We represent a tendon-driven continuum-robot morphology by the design vector
+We represent a tendon-driven continuum-robot design by
 \begin{equation}
 d=(d_{\mathrm{top}},d_{\mathrm{geom}},d_{\mathrm{mat}},d_{\mathrm{route}},d_{\mathrm{assembly}})\in\Dspace,
 \label{eq:design}
 \end{equation}
-where $\Dspace$ specifies admissible topology, geometry, material distribution, tendon routing, and assembly configurations. We partition $d=(d_{\mathrm{disc}},d_{\mathrm{cont}})$ into discrete structural choices and continuous design parameters. Continuous sensitivities are computed at fixed $d_{\mathrm{disc}}$ within a smooth local parameterization; topology changes are assessed by comparing candidate structures. Let $q$ denote scaled generalized coordinates and $\ell(q,d)$ the tendon lengths, with Jacobian $J_\ell=\partial\ell/\partial q$. Through virtual work, tendon tensions generate the generalized force
+where $\Dspace$ contains admissible topology, geometry, material distribution, tendon routing, and assembly configurations. Control parameters, including feedback-controller parameters where applicable, are denoted by $\theta\in\Theta$, giving the combined design space
+\begin{equation}
+\mathcal X=\Dspace\times\Theta.
+\label{eq:combined-design-space}
+\end{equation}
+We distinguish discrete structural choices from continuous parameters, with local sensitivities evaluated within a fixed structural configuration.
+
+For tendon-driven robots, the design determines both deformation and force transmission. Let $q$ denote scaled generalized coordinates and $J_\ell=\partial\ell/\partial q$ the tendon-length Jacobian. Tendon tensions generate generalized forces through
 \begin{equation}
 Q_{\mathrm{tendon}}=-J_\ell(q,d)^\top T,\qquad T\in\mathcal T(q,d),
 \label{eq:tendon-force}
 \end{equation}
-where $\mathcal T$ encodes tension-only actuation and force limits.
+where $\mathcal T$ represents the admissible tension set. Thus, changing geometry or tendon routing changes both the physical response and the actuator inputs available to realize a task.
 
-The same morphology also determines the deformation modes available under tendon constraints. For a locally fixed active set $\mathcal A$ of taut, fixed-payout tendon constraints, admissible first-order deformations satisfy
-\begin{equation}
-J_{\ell,\mathcal A}\delta q=0,\qquad \delta q=Z_{\mathcal A}\eta,
-\label{eq:deformation-space}
-\end{equation}
-where $Z_{\mathcal A}$ is an orthonormal null-space basis in scaled generalized coordinates and $\eta$ parameterizes the admissible deformation. All Jacobians use this same coordinate representation, with the scaling fixed across candidates within a study. The corresponding tip and loaded-point displacements are
-\begin{equation}
-\delta p_{\mathrm{tip}}=J_{\mathrm{tip}}Z_{\mathcal A}\eta,\qquad
-\delta p_{\mathrm{load}}=J_{\mathrm{load}}Z_{\mathcal A}\eta.
-\label{eq:motion-transfer}
-\end{equation}
-These mappings describe how an internal deformation is transferred to task-relevant locations along the robot.
-
-Let $\chi$ denote the operating context, including the reference configuration, external load, active tendon set, and control conditions. For a candidate mechanism hypothesis $h$, let $m_h(d;\chi)$ be a scalar mechanism indicator chosen to quantify the hypothesized physical relationship. For example, tendon-constrained tip suppression uses the motion-transfer mappings in~\eqref{eq:motion-transfer}, evaluated at the configuration specified by $\chi$, to define $m_h$ and a companion loaded-point indicator:
-\begin{equation}
-\begin{aligned}
-m_h(d;\chi)&=\|J_{\mathrm{tip}}Z_{\mathcal A}\|_F^2,\\
-r_{\mathrm{load}}(d;\chi)&=\|J_{\mathrm{load}}Z_{\mathcal A}\|_F^2.
-\end{aligned}
-\label{eq:m0-indicator}
-\end{equation}
-In this example, $m_h$ quantifies the tip-motion component of admissible internal deformation, whereas $r_{\mathrm{load}}$ measures the motion freedom retained at the loaded point. For tasks requiring tip stability together with retained deformation freedom near the load, a representative spatial deformation-shaping requirement is to reduce $m_h$ while maintaining $r_{\mathrm{load}}\geq r_{\min}$. Tendon routing shapes the admissible deformation directions, whereas material distribution determines their stiffness and loaded response.
-
-\subsection{Task Capability and Structural Influence}
-
-A task-and-environment contract $\tau$ specifies task goals and constraints, initial conditions, targets or reference trajectories, external loads, contact conditions, task horizon, and acceptance criteria. Task-level observables define the quantities used for independent task evaluation. The Main Agent separately selects research observables to investigate hypothesized physical mechanisms; these observables are resolved from the registered physical-model definitions and need not coincide with the task-level metrics.
-
-Let $\mathcal Q_\tau$ denote the required operating conditions, partitioned into active and passive conditions as $\mathcal Q_\tau=\mathcal Q_{\mathrm{act}}\cup\mathcal Q_{\mathrm{pass}}$. Let $\chi_c$ denote the condition-specific operating context instantiated from the task contract and current candidate.
-
-For an active task, the physical model maps the morphology and an admissible input sequence $U=(u_0,\ldots,u_{N-1})$ to a task trajectory, from which signed normalized task residuals are evaluated:
+A task-and-environment contract $\tau$ specifies the required behavior, operating conditions, and acceptance criteria. For an active task, the physical model maps a morphology $d$ and an admissible input sequence $U$ to signed normalized task residuals:
 \begin{equation}
 g_{\tau,i}(d,U)\leq0,\qquad \forall i.
 \label{eq:taskconstraints}
 \end{equation}
-A nonpositive residual indicates satisfaction of the corresponding task constraint. For a single active task, feasibility requires a morphology $d^*\in\Dspace$ and an admissible input sequence $U^*\in\mathcal U(d^*)$ satisfying all task constraints. The control-adapted task-violation value is
+The control-adapted task capability of a morphology is defined as
 \begin{equation}
 V_\tau(d)=\inf_{U\in\mathcal U(d)}\max_i g_{\tau,i}(d,U),
 \label{eq:capability}
 \end{equation}
-where $\mathcal U(d)$ is the admissible input set determined by the design-dependent actuator limits. Accordingly, $V_\tau(d)$ characterizes the task capability of a morphology after admissible control adaptation, rather than the performance of a particular controller or inherited input sequence. It provides a basis for evaluating whether a structural modification changes the task capability available to the robot independently of a specific control implementation. For nonempty compact admissible input sets and continuous task residuals, the infimum is attained, and $V_\tau(d)\leq0$ is equivalent to the existence of a satisfying input sequence.
+where $\mathcal U(d)$ is the admissible actuator-input set. A nonpositive optimum indicates that an admissible input sequence can satisfy all task constraints. This quantity evaluates the capability available to a structure after control adaptation.
 
-Passive fixed-payout robots exhibit a different task response: their configurations are determined by morphology, unilateral tendon constraints, and applied loads. For a passive condition $c$, let $q_c^\star(d,f_c)$ denote the selected stable equilibrium branch under load $f_c$, with the local stability condition specified in Appendix~\ref{app:passive-stability}. The corresponding task requirements are expressed as
-\begin{equation}
-g^{\mathrm{pass}}_{c,i}\bigl(d,q_c^\star(d,f_c)\bigr)\leq0.
-\label{eq:passive-constraints}
-\end{equation}
-
-For tasks involving multiple required conditions, one morphology must support the entire condition set, while each active condition may use its own admissible control sequence. We define the condition-wise task violation as
+For a task containing multiple required operating conditions $\mathcal Q_\tau=\mathcal Q_{\mathrm{act}}\cup\mathcal Q_{\mathrm{pass}}$, one morphology must support the entire condition set. Each active condition may use its own admissible control sequence, while passive conditions are evaluated through their corresponding equilibrium responses. Let
 \begin{equation}
 v_c(d)=
 \begin{cases}
@@ -74,48 +47,72 @@ V_c(d), & c\in\mathcal Q_{\mathrm{act}},\\[0.6em]
 \end{cases}
 \label{eq:condition-violation}
 \end{equation}
-where $V_c$ is the condition-specific counterpart of the active-task value in~\eqref{eq:capability}. The capability of a shared morphology across all required conditions is then
+where $V_c$ is the condition-specific active-task capability and $q_c^\star$ is the selected equilibrium under the prescribed load $f_c$. The shared-morphology capability is
 \begin{equation}
 V_{\mathcal Q_\tau}(d)=\max_{c\in\mathcal Q_\tau}v_c(d).
 \label{eq:multi-capability}
 \end{equation}
-This worst-condition measure evaluates one morphology across the required conditions of task $\tau$, accounting for condition-specific control adaptation and passive equilibrium responses.
+This formulation captures the trade-off between structural properties and condition-dependent control or equilibrium responses. Feasibility discovery seeks a shared morphology with $V_{\mathcal Q_\tau}(d)\leq0$.
 
-Structural influence is evaluated under the state and control treatment specified by the research intent. Let $\theta$ denote feedback-controller parameters and $z_{\mathrm{cl}}=(d,\theta)$ the combined design and controller parameter vector. The differentiated variables are $z=d$ for M0--M2 and $z=z_{\mathrm{cl}}$ for M3. The analysis semantics $\sigma$ specify the state and control treatment associated with a selected research question. For a selected mathematical quantity $\Psi_\sigma$ and continuous parameter $z_j$, define the local task-conditioned sensitivity
+\subsection{Investigation Space and Physical Evidence}
+\label{subsec:investigation-space}
+
+For a current candidate $x=(d,\theta)$, the investigation space contains the physical questions that can be formulated using the registered model and observable definitions:
 \begin{equation}
-\mathsf S_j^{(\sigma)}(\tau,z,\chi)
-=\frac{\mathrm d}{\mathrm d z_j}\Psi_\sigma(\tau,z;\chi).
+\mathcal R_\Gamma(\tau,x)=\{R=(h,\mathcal I,\mathcal O,\sigma)\}.
+\label{eq:research-intent}
+\end{equation}
+Here, $h$ denotes a physical mechanism hypothesis, $\mathcal I$ selects the design or control parameters to investigate, $\mathcal O$ specifies the physical observables, and $\sigma$ selects the mathematical response and control treatment. The registry $\Gamma$ provides the corresponding parameter definitions, observable implementations, physical models, and supported analysis capabilities. Membership in $\mathcal R_\Gamma(\tau,x)$ requires compatible bindings to the candidate and its operating context.
+
+An investigation produces mathematical evidence
+\begin{equation}
+e^{\mathrm{math}}=\operatorname{Analyze}\bigl(\operatorname{PPRP}(\tau,x,R;\Gamma)\bigr),
+\label{eq:mathematical-evidence}
+\end{equation}
+which may include physical sensitivities, equilibrium responses, optimal task capability, and solver diagnostics. Independent physical evaluation produces complementary evidence
+\begin{equation}
+e^{\mathrm{phys}}=\operatorname{Evaluate}(\tau,x).
+\label{eq:physical-evidence}
+\end{equation}
+Together, the accumulated evidence $\mathcal E$ connects the investigated physical relationships to the observed task behavior.
+
+For a selected mathematical response $\Psi_\sigma$, its local sensitivity to a continuous parameter $z_j$ is
+\begin{equation}
+\mathsf S_j^{(\sigma)}=\frac{\mathrm d\Psi_\sigma}{\mathrm dz_j}.
 \label{eq:conditioned-sensitivity}
 \end{equation}
-Appendix~\ref{app:mathematical-details} specifies the local regularity and branch conditions for these derivatives.
+The differentiated variable depends on the investigation: structural parameters for mechanism and task-capability analysis, or combined structural and controller parameters for closed-loop analysis. The physical meaning of each sensitivity is determined by its selected response and control treatment.
 
-Given the frozen task contract $\tau$ and required condition set $\mathcal Q_\tau$, feasibility discovery seeks a morphology $d^*\in\Dspace$ satisfying
-\begin{equation}
-V_{\mathcal Q_\tau}(d^*)\leq0,
-\label{eq:feasibility-target}
-\end{equation}
-with admissible controls for active conditions and equilibrium responses for passive conditions. This defines the physical feasibility target of the research-directed co-design process.
-
-\subsection{Research-Directed Co-Design}
+\subsection{Coupled Search Formulation}
 \label{subsec:research-directed-formulation}
 
-At research step $k$, the state is
+At research step $k$, the system maintains the state
 \begin{equation}
 s_k=(\tau,x_k,\mathcal H_k,\mathcal E_k,\mathcal C_k,\mathcal B_k),
 \label{eq:researchstate}
 \end{equation}
-where $\tau$ is the frozen task contract and $x_k=(d_k,U_k,\theta_k)$ is the current structure--control candidate, with actuation and feedback variables included as applicable. The set $\mathcal H_k$ contains working physical hypotheses, $\mathcal E_k$ contains the mathematical and physical evidence accumulated in the current investigation, and $\mathcal C_k$ denotes task-relevant research context supplied by the persistent research harness. The remaining research budget is denoted by $\mathcal B_k$.
+where $x_k$ is the current design candidate, $\mathcal H_k$ contains physical hypotheses, $\mathcal E_k$ stores accumulated evidence, $\mathcal C_k$ provides persistent research context, and $\mathcal B_k$ denotes the remaining research budget.
 
-Let $\Gamma$ denote the registered definitions of admissible design parameters, research observables, physical models, and analysis capabilities. For task $\tau$ and candidate $x_k$, let $\mathcal R_\Gamma(\tau,x_k)$ be the set of research intents whose selected parameters, observables, and analysis semantics admit compatible bindings to the candidate's registered model and operating context. Each intent is
+The Main Agent selects a research or design action based on this state:
 \begin{equation}
-R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k),
-\label{eq:research-intent}
-\end{equation}
-where $h_k$ states the physical hypothesis, $\mathcal I_k$ identifies the structural or control factors to investigate, $\mathcal O_k$ specifies the relevant physical quantities, and $\sigma_k$ selects the analysis semantics.
-
-The Main Agent selects
-\begin{equation}
-R_k=\pi_{\mathrm{research}}(s_k)\in\mathcal R_\Gamma(\tau,x_k),
+\begin{aligned}
+a_k\in\{&\operatorname{Research}(R_k),\operatorname{Refine/Control},\\
+&\operatorname{Evaluate},\operatorname{Select/Stop}\},
+\end{aligned}
 \label{eq:research-selection}
 \end{equation}
-where $\pi_{\mathrm{research}}$ maps the current research state to an intent in the candidate-specific investigation space. The selected intent defines the mathematical investigation, and its evidence guides the subsequent update in design space.
+with $R_k\in\mathcal R_\Gamma(\tau,x_k)$ when an investigation is selected. A research action is compiled into a candidate-specific mathematical problem and produces evidence:
+\begin{equation}
+\begin{aligned}
+\mathcal P_k&=\operatorname{PPRP}(\tau,x_k,R_k;\Gamma),\\
+e_k^{\mathrm{math}}&=\operatorname{Analyze}(\mathcal P_k).
+\end{aligned}
+\label{eq:research-transition}
+\end{equation}
+After this evidence is incorporated into the research state, a subsequent design or control action uses the accumulated evidence to update the candidate:
+\begin{equation}
+x_{k+1}=\operatorname{Refine}(x_k,a_k,\mathcal E_k).
+\label{eq:design-transition}
+\end{equation}
+
+The coupling is bidirectional. The current candidate determines which physical investigations are relevant, while the resulting evidence determines which design variables, control parameters, or physical hypotheses should be reconsidered. Consequently, autonomous structure--control co-design is formulated as a coupled search over design and investigation spaces, with mathematical and physical evidence connecting research decisions to design evolution.
