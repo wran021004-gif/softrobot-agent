@@ -1,49 +1,20 @@
-\section{Mathematical Details}
+\section{Key Mathematical Relations}
 \label{app:mathematical-details}
 
-\subsection{Parameterized Design Space}
-\label{app:design-space}
-The design space studied in PRIME-Soft parameterizes robot topology, geometry, material distribution, tendon routing, and assembly. Each study freezes its admissible subset and task configuration; the compiler enforces geometric and actuator consistency. Continuous derivatives act on $d_{\mathrm{cont}}$ with $d_{\mathrm{disc}}$ and the local parameterization fixed, and perturbation directions have zero discrete components.
-
-\subsection{Passive Equilibrium and Stability}
-\label{app:passive-stability}
-For a passive fixed-payout robot, the response is determined by its structure, unilateral tendon constraints, and applied load. A quasi-static equilibrium $q^\star_\tau(d,f)$ satisfies
-\begin{equation}
-\begin{aligned}
-\nabla_q\Pi(q^\star_\tau;d,f)
-+\sum_j\mu^\star_j\nabla_q c_j(q^\star_\tau,d)&=0,\\
-c_j(q^\star_\tau,d)\leq0,\quad
-\mu^\star_j&\geq0,\quad
-\mu^\star_jc_j(q^\star_\tau,d)=0,
-\end{aligned}
-\label{eq:passive-problem}
-\end{equation}
-where $\Pi$ is the potential energy and $c_j$ denotes a unilateral tendon or assembly constraint. Define the constrained Lagrangian $\mathcal L=\Pi+\sum_j\mu_jc_j$ and its tangent stiffness $K_t=\nabla_{qq}^2\mathcal L(q^\star_\tau,\mu^\star;d,f)$. Let $\mathcal A_+$ contain the active constraints with positive multipliers, and let $Z_+$ span the null space of their Jacobian. For twice continuously differentiable potential and constraints, a sufficient local stability condition at a KKT equilibrium is
-\begin{equation}
-v^\top K_t v>0\quad\text{for all }v=Z_+\eta\ne0.
-\label{eq:passive-stability}
-\end{equation}
-This condition implies positive curvature on the critical cone and hence a strict constrained local minimum of potential energy. It also covers weakly active constraints, whose first-order feasible directions form a subset of this null space. Under strict complementarity with tendon constraints only, $Z_+$ reduces to $Z_{\mathcal A}$, and the condition becomes $Z_{\mathcal A}^\top K_tZ_{\mathcal A}\succ0$.
-
-The passive equilibrium solver qualifies a local solution using primal feasibility, stationarity, complementarity, and the minimum reduced-stiffness eigenvalue, together with tendon-force limits and geometric checks. Its initialization selects the local solution; sensitivities refer to that same branch.
-
-\subsection{Mechanism Indicators and Loaded Response}
+\subsection{Passive Mechanism and Equilibrium Analysis}
 \label{app:mechanism-indicators}
-
-The morphology determines the deformation modes available under tendon constraints. For a locally fixed active set $\mathcal A$ of taut, fixed-payout tendon constraints, admissible first-order deformations satisfy
+For a locally fixed active set $\mathcal A$ of taut, fixed-payout tendons, admissible infinitesimal deformations satisfy
 \begin{equation}
 J_{\ell,\mathcal A}\delta q=0,\qquad \delta q=Z_{\mathcal A}\eta,
 \label{eq:deformation-space}
 \end{equation}
-where $Z_{\mathcal A}$ is an orthonormal null-space basis in scaled generalized coordinates and $\eta$ parameterizes the admissible deformation. All Jacobians use this same coordinate representation, with the scaling fixed across candidates within a study. The corresponding tip and loaded-point displacements are
+where $Z_{\mathcal A}$ is an orthonormal basis for the admissible deformation space in fixed scaled coordinates. The corresponding task-relevant displacement mappings are
 \begin{equation}
 \delta p_{\mathrm{tip}}=J_{\mathrm{tip}}Z_{\mathcal A}\eta,\qquad
 \delta p_{\mathrm{load}}=J_{\mathrm{load}}Z_{\mathcal A}\eta.
 \label{eq:motion-transfer}
 \end{equation}
-These mappings describe how an internal deformation is transferred to task-relevant locations along the robot.
-
-Let $\chi$ denote the operating context, including the reference configuration, external load, active tendon set, and control conditions. For a candidate mechanism hypothesis $h$, let $m_h(d;\chi)$ be a scalar mechanism indicator chosen to quantify the hypothesized physical relationship. For example, tendon-constrained tip suppression uses the motion-transfer mappings in~\eqref{eq:motion-transfer}, evaluated at the configuration specified by $\chi$, to define $m_h$ and a companion loaded-point indicator:
+For tendon-constrained tip suppression, the mechanism indicators are
 \begin{equation}
 \begin{aligned}
 m_h(d;\chi)&=\|J_{\mathrm{tip}}Z_{\mathcal A}\|_F^2,\\
@@ -51,97 +22,83 @@ r_{\mathrm{load}}(d;\chi)&=\|J_{\mathrm{load}}Z_{\mathcal A}\|_F^2.
 \end{aligned}
 \label{eq:m0-indicator}
 \end{equation}
-In this example, $m_h$ quantifies the tip-motion component of admissible internal deformation, whereas $r_{\mathrm{load}}$ measures the motion freedom retained at the loaded point. For tasks requiring tip stability together with retained deformation freedom near the load, a representative spatial deformation-shaping requirement is to reduce $m_h$ while maintaining $r_{\mathrm{load}}\geq r_{\min}$. Tendon routing shapes the admissible deformation directions, whereas material distribution determines their stiffness and loaded response.
+The first measures admissible tip motion, while the second measures the deformation freedom retained near the applied load.
 
-
-For the local reduced-compliance calculation, $\mathcal A$ denotes the set of taut constraints maintained along the selected response branch; under strict complementarity, this set coincides with $\mathcal A_+$.
-
-For the indicators in~\eqref{eq:m0-indicator}, choose $Z_{\mathcal A}$ orthonormal in a fixed, dimensionally scaled generalized-coordinate system. All constraint and point Jacobians, the stiffness matrix, and the null-space basis use this same coordinate representation. The indicators are invariant to orthogonal changes of null-space basis. The investigation fixes the coordinate scaling and the lower bound $r_{\min}$ on loaded-point motion freedom.
-
-For a stable equilibrium with maintained fixed-payout constraints, let $K_t$ be the tangent stiffness of the constrained Lagrangian. Under a small applied load increment $\delta f$ at the loaded point, define $K_r=Z_{\mathcal A}^\top K_tZ_{\mathcal A}$. Projecting the linearized equilibrium onto $Z_{\mathcal A}$ gives $K_r\eta=Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f$. Under strict complementarity and~\eqref{eq:passive-stability}, $K_r\succ0$ on the maintained constraint tangent space, and the reduced linear response is
+A passive equilibrium satisfies the constrained potential-energy conditions
 \begin{equation}
 \begin{aligned}
-\delta q&=Z_{\mathcal A}K_r^{-1}Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f,\\
-\delta p_{\mathrm{tip}}&=J_{\mathrm{tip}}Z_{\mathcal A}K_r^{-1}
-Z_{\mathcal A}^\top J_{\mathrm{load}}^\top\delta f.
+\nabla_q\Pi+J_c^\top\mu&=0,\\
+c(q,d)\leq0,\quad \mu\geq0,\quad \mu_jc_j&=0,
 \end{aligned}
+\label{eq:passive-problem}
+\end{equation}
+where $\Pi(q;d,f)$ is the potential energy and $c$ contains unilateral tendon and assembly constraints. Let $K_t=\nabla_{qq}^2\mathcal L$ for $\mathcal L=\Pi+\mu^\top c$. On a stable branch with maintained tendon constraints and $K_r=Z_{\mathcal A}^\top K_tZ_{\mathcal A}\succ0$, the local loaded response is
+\begin{equation}
+\delta p_{\mathrm{tip}}=J_{\mathrm{tip}}Z_{\mathcal A}K_r^{-1}
+Z_{\mathcal A}^{\top}J_{\mathrm{load}}^{\top}\delta f.
 \label{eq:reduced-compliance}
 \end{equation}
-The investigation specifies whether the reference configuration is fixed or follows a re-solved equilibrium branch. The active set and rank are locally maintained; derivatives refer to continuous parameters within the selected morphology.
-
-\subsection{Passive Equilibrium Sensitivity}
-For a fixed active set $\mathcal A$, let $w_{\mathcal A}=(q,\mu_{\mathcal A})$ and $F=(\nabla_q\mathcal L,c_{\mathcal A})=0$. Its state Jacobian is the bordered KKT matrix
+For $w=(q,\mu_{\mathcal A})$ and the active-set equilibrium system $F=(\nabla_q\mathcal L,c_{\mathcal A})=0$, implicit differentiation gives
 \begin{equation}
-F_w=\begin{bmatrix}K_t&J_{c,\mathcal A}^{\top}\\J_{c,\mathcal A}&0\end{bmatrix}.
+\begin{aligned}
+F_w&=\begin{bmatrix}K_t&J_{c,\mathcal A}^{\top}\\J_{c,\mathcal A}&0\end{bmatrix},\\
+\frac{\partial w^\star}{\partial d_j}&=-F_w^{-1}F_{d_j}.
+\end{aligned}
 \label{eq:passive-kkt-matrix}
 \end{equation}
-Linear independence of the active constraint gradients and positive definiteness of $K_t$ on their null space make $F_w$ nonsingular. With smooth model data, strict complementarity and strictly negative inactive-constraint residuals preserve the active set along the local solution branch. For fixed topology and unchanged material-point bindings, the implicit-function theorem then gives $\partial w^\star/\partial d=-F_w^{-1}F_d$. Task-metric sensitivities follow by the chain rule; displacement relative to an unloaded reference requires differentiation of both loaded and unloaded equilibria.
+The sensitivity follows a differentiable branch with nonsingular $F_w$; task responses follow by the chain rule.
 
-The design perturbation uses a dimensionless parameter coordinate. For a selected direction $p$, the central difference $[y(d+\epsilon p)-y(d-\epsilon p)]/(2\epsilon)$ checks the local implicit prediction when both perturbed equilibria are qualified and remain on the same active-set branch with unchanged material-point bindings. The reported Young's-modulus study uses one shared normalized perturbation across the nine segments. Agreement concerns that direction and the tested load branches. At active-set or equilibrium transitions, re-solved perturbations characterize finite-step response changes; derivative analysis uses the appropriate one-sided or mode-specific branch.
-
-\subsection{Condition-Wise and Aggregated Task Sensitivity}
+\subsection{Active Task-Capability Sensitivity}
 \label{app:condition-wise-capability}
-
-For each required operating condition, define
+The control-adapted task capability in Section~\ref{sec:formulation} can be expressed in epigraph form:
 \begin{equation}
-v_c(d)=
-\begin{cases}
-V_c(d), & c\in\mathcal Q_{\mathrm{act}},\\[0.6em]
-\displaystyle\max_i g^{\mathrm{pass}}_{c,i}\bigl(d,q_c^\star(d,f_c)\bigr),
-& c\in\mathcal Q_{\mathrm{pass}},
-\end{cases}
-\label{eq:condition-violation}
-\end{equation}
-where $V_c$ is the condition-specific active-task value and $q_c^\star(d,f_c)$ is the selected stable equilibrium under the prescribed loading. Active conditions adapt their admissible control inputs independently, while passive conditions use the constrained equilibrium response. Taking the maximum over conditions yields the shared-morphology capability in~\eqref{eq:multi-capability}.
-
-
-For nonempty compact admissible input sets and continuous task residuals, the infimum in~\eqref{eq:capability} is attained, and a nonpositive value is equivalent to the existence of an admissible input sequence satisfying all task constraints. The epigraph form is
-\begin{equation}
-\min_{U,\rho}\ \rho\quad\text{s.t.}\quad g_{\tau,i}(d,U)\leq\rho\ (\forall i),\quad U\in\mathcal U(d).
+\begin{aligned}
+V_\tau(d)=\min_{U,\rho}\quad &\rho\\
+\text{s.t.}\quad &g_{\tau,i}(d,U)\leq\rho,\quad\forall i,\\
+&U\in\mathcal U(d).
+\end{aligned}
 \label{eq:epigraph}
 \end{equation}
-Let $\lambda_i^\star$, $\alpha_j^\star$, and $\beta_j^\star$ denote the optimal multipliers for the task, lower-input, and upper-input constraints, respectively. The actuator bounds are $\ell_j(d)\leq U_j\leq h_j(d)$, represented as $\ell_j(d)-U_j\leq0$ and $U_j-h_j(d)\leq0$, respectively. For a differentiable local solution branch satisfying linear independence of the active constraint gradients, strict complementarity, and second-order sufficiency, the envelope relation gives
+For a differentiable local solution branch, the envelope relation gives
 \begin{equation}
 \begin{aligned}
 \frac{\partial V_\tau}{\partial d_j}
-={}&\sum_i\lambda_i^\star
-\frac{\partial g_{\tau,i}}{\partial d_j}\\
-&+\sum_\ell\alpha_\ell^\star
-\frac{\partial \ell_\ell}{\partial d_j}
--\sum_\ell\beta_\ell^\star
-\frac{\partial h_\ell}{\partial d_j}.
+={}&\sum_i\lambda_i^\star\frac{\partial g_{\tau,i}}{\partial d_j}\\
+&+\sum_\ell\alpha_\ell^\star\frac{\partial\ell_\ell}{\partial d_j}
+-\sum_\ell\beta_\ell^\star\frac{\partial h_\ell}{\partial d_j},
 \end{aligned}
 \label{eq:envelope-general}
 \end{equation}
-When actuator bounds are independent of the design, the last two terms vanish. The epigraph variable $\rho$ exposes the active task constraints and their multipliers. The relation applies to the regular local solution branch represented by these multipliers.
+where $\lambda^\star$, $\alpha^\star$, and $\beta^\star$ are the multipliers for task constraints and actuator bounds $\ell_\ell(d)\leq U_\ell\leq h_\ell(d)$.
 
-For the shared-morphology capability in~\eqref{eq:multi-capability}, M2 supplies the active-condition derivatives of $v_c$ in~\eqref{eq:condition-violation}; passive-equilibrium response sensitivities supply the passive-condition derivatives. Let $\mathcal C^*(d)=\operatorname*{arg\,max}_{c\in\mathcal Q_\tau}v_c(d)$. If a unique condition $c^*$ is limiting and $v_{c^*}$ is differentiable, then $\partial V_{\mathcal Q_\tau}/\partial d_j=\partial v_{c^*}/\partial d_j$. At a tie among differentiable condition values, the directional derivative in a design direction $p$ is
+For shared morphology, the condition-wise values are
 \begin{equation}
-V_{\mathcal Q_\tau}'(d;p)
-=\max_{c\in\mathcal C^*(d)}\nabla_d v_c(d)^\top p.
+v_c(d)=\begin{cases}
+V_c(d),&c\in\mathcal Q_{\mathrm{act}},\\[0.4em]
+\displaystyle\max_i g^{\mathrm{pass}}_{c,i}\bigl(d,q_c^\star(d,f_c)\bigr),
+&c\in\mathcal Q_{\mathrm{pass}},
+\end{cases}
+\label{eq:condition-violation}
+\end{equation}
+where $q_c^\star$ is the selected constrained equilibrium. Let $\mathcal C^\star(d)=\operatorname*{arg\,max}_{c\in\mathcal Q_\tau}v_c(d)$. For differentiable condition values, the directional derivative is
+\begin{equation}
+V_{\mathcal Q_\tau}'(d;p)=\max_{c\in\mathcal C^\star(d)}\nabla_d v_c(d)^\top p.
 \label{eq:condition-directional-sensitivity}
 \end{equation}
-The same maximum rule applies to tied passive residuals. Smooth sensitivities refer to the selected regular branches; active-set or equilibrium transitions use the corresponding directional or mode-specific analysis.
+Active conditions contribute control-adapted task sensitivities, while passive conditions contribute equilibrium-response sensitivities.
 
-\subsection{Fixed-Input and Closed-Loop Sensitivities}
+\subsection{Fixed-Input and Closed-Loop Responses}
 \label{app:fixed-closed-sensitivities}
-
-M1 holds the inherited input sequence $U_0$ fixed and evaluates the task-residual sensitivity
+M1 holds the inherited input sequence $U_0$ fixed:
 \begin{equation}
-S_{\tau,ij}^{\mathrm{M1}}=
-\left.\frac{\partial g_{\tau,i}(d,U)}{\partial d_j}\right|_{U=U_0}.
+S_{\tau,ij}^{\mathrm{M1}}=\left.\frac{\partial g_{\tau,i}(d,U)}{\partial d_j}\right|_{U=U_0}.
 \label{eq:m1}
 \end{equation}
-
-M3 evaluates the trajectory generated by the closed-loop physical model $\mathcal M_{\mathrm{hi}}$ under joint morphology and feedback-controller parameters $z_{\mathrm{cl}}=(d,\theta)$:
+M3 evaluates closed-loop performance under joint morphology and controller parameters $z_{\mathrm{cl}}=(d,\theta)$:
 \begin{equation}
 \begin{aligned}
-J_\tau^{\mathrm{cl}}
-&=\mathcal J_\tau\bigl(y_{0:N}(d,\theta;\mathcal M_{\mathrm{hi}})\bigr),\\
-S_j^{\mathrm{M3}}
-&=\frac{\partial J_\tau^{\mathrm{cl}}}{\partial(z_{\mathrm{cl}})_j},
-\qquad z_{\mathrm{cl}}=(d,\theta).
+J_\tau^{\mathrm{cl}}&=\mathcal J_\tau\bigl(y_{0:N}(d,\theta;\mathcal M_{\mathrm{hi}})\bigr),\\
+S_j^{\mathrm{M3}}&=\frac{\partial J_\tau^{\mathrm{cl}}}{\partial(z_{\mathrm{cl}})_j}.
 \end{aligned}
 \label{eq:m3}
 \end{equation}
-Here $\mathcal J_\tau$ is the task performance functional, and the parameter derivative follows the trajectory generated by the corresponding closed-loop system.

@@ -1,24 +1,24 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{Feasibility Discovery Across Eleven Tasks}
+\subsection{Portfolio-Level Feasibility Discovery}
 \label{subsec:portfolio-results}
 
-PRIME-Soft identifies feasible structure--control solutions across the full eleven-task portfolio, whereas Direct Mathematical Tools reaches only two tasks and LLM-only design reaches none (Table~\ref{tab:abc-comparison}). These solutions satisfy all thirty required operating conditions across motion control, tool operation, adaptability, and passive mechanics (Table~\ref{tab:physical-portfolio}).
+PRIME-Soft identifies feasible structure--control solutions across all eleven tasks, compared with two tasks for Direct Mathematical Tools and none for LLM-only design (Table~\ref{tab:abc-comparison}). The resulting candidates satisfy all thirty required operating conditions across motion control, tool operation, adaptability, and passive mechanics (Fig.~\ref{fig:task-portfolio} and Table~\ref{tab:family-portfolio}).
 
 \input{tables/table2_abc_comparison}
 
-The adaptability portfolio also includes closed-loop disturbance rejection through Impact Recovery. An equilibrium-referenced discrete LQR controller with bounded tendon-tension allocation achieves recovery across all three required impact conditions, with a maximum final holding error of 4.131~mm. The two frozen-input controls do not satisfy the complete task requirements (Table~\ref{tab:physical-portfolio}).
+For Impact Recovery, an equilibrium-referenced discrete LQR controller with bounded tendon-tension allocation achieves recovery across all three required impact conditions, with a maximum final holding error of 4.131~mm. The two additional frozen-input controls do not satisfy the complete task requirements.
 
-The following three episodes trace how agent-selected physical investigations shape successive structure--control decisions.
-
-\subsection{Research-Directed Physical Co-Design}
+\subsection{Evidence-Guided Physical Design Decisions}
 \label{subsec:process-dissection}
+
+Figure~\ref{fig:agent-directed-research} summarizes three representative research episodes. Each illustrates a different relationship between task observations, physical investigations, and subsequent design decisions.
+
 \input{figures/fig03_agent_directed_research}
 
 \paragraph{Passive Tip Suppression: shaping spatial compliance}
-
-Because Passive Tip Suppression requires substantial deformation near the applied load while suppressing distal motion, the Main Agent first investigated the deformation directions admissible under tendon constraints. Using the point Jacobians and tangent-stiffness response, the local analysis predicted a maximum tip-to-loaded-point displacement ratio of 0.0448 for an intermediate three-segment candidate. The nonlinear loaded response, however, yielded a maximum ratio of 0.5297. This discrepancy led the Main Agent to expand its hypothesis to include the coupled effects of tendon routing, backbone stiffness, and load-induced deformation.
+The initial three-segment candidate exhibited a substantial discrepancy between local predictions and nonlinear loaded behavior: the predicted maximum tip-to-loaded-point displacement ratio was 0.0448, whereas the nonlinear response reached 0.5297. This discrepancy indicated that the local deformation analysis did not adequately capture the finite-load response. The investigation therefore expanded to tendon routing, backbone stiffness, and load-induced deformation.
 
 \begin{figure}[!htbp]
 \centering
@@ -29,41 +29,31 @@ Because Passive Tip Suppression requires substantial deformation near the applie
 
 \input{figures/fig04_mathematical_research}
 
-Guided by this expanded investigation, the Main Agent refined tendon-guide placement and backbone segmentation, forming a nine-segment candidate for material tuning. Before selecting the material setting, the Main Agent evaluated the sensitivity of loaded-point displacement, projected tip displacement, and their ratio to Young's modulus (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus along a common normalized perturbation direction across the nine segments reduces all three responses. The decreasing tip-to-loaded-point ratio indicates stronger distal suppression relative to the motion retained near the load, while the reduction in loaded-point displacement reveals the accompanying loss of local compliance. Central finite differences from re-solved equilibria reproduce the implicit sensitivity trends across six signed-load branches and three observables, with a maximum relative discrepancy of 0.1191\%.
+After refining tendon-guide placement and backbone segmentation, sensitivity analysis revealed the trade-off associated with Young's modulus (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus reduced both tip motion and loaded-point displacement, improving distal suppression while reducing local compliance. The selected material setting balances these competing effects. The final nine-segment morphology retains more than 11~mm of loaded-point displacement while achieving a maximum tip-to-loaded-point ratio of 0.1093 across ten signed-load conditions, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}). Implicit sensitivities agree with re-solved finite differences, with a maximum relative discrepancy of 0.1191\%.
 
-The Main Agent used this sensitivity relationship to select the material setting, balancing stronger tip suppression against the required loaded-point displacement. Together with the revised tendon routing and segmentation, the selected material parameters completed the final nine-segment morphology, comprising four tendons and eight physical guide plates under a common fixed payout. Independent physical evaluation across ten signed-load conditions, including four held-out cases, shows that the design retains more than 11~mm of loaded-point displacement while reducing the maximum tip-to-loaded-point ratio to 0.1093, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}).
+\paragraph{Shared Morphology: separating structural effects from control adaptation}
+Replacing the elliptical root with a circular section and refining the tendon-routing radius changed both the root's bending response and tendon moment arms. The modification shifted the limiting constraint from tendon speed to position holding, motivating control adaptation rather than further structural refinement.
 
-\paragraph{Shared Morphology: resolving the structure--control trade-off}
+The comparison in Fig.~\ref{fig:mathematical-research}(B) shows that the modified morphology worsens the negative-reach response under inherited inputs, increasing the maximum signed normalized task residual from 1.997 to 2.117. After tendon-tension re-optimization, the residual decreases to $-0.010$, restoring feasibility across all four operating conditions. Thus, the structural modification becomes beneficial when evaluated together with its adapted control inputs.
 
-In Shared Morphology, the Main Agent investigated whether root geometry was responsible for the tendon-speed bottleneck across multiple operating conditions. It replaced the elliptical root with a circular section and refined the tendon-routing radius, modifying both the root's bending response and the tendon moment arms. The revised morphology shifted the limiting constraint from tendon speed to position holding. The Main Agent retained the modified morphology and redirected the investigation toward condition-specific control adaptation rather than continuing structural refinement.
+\paragraph{Figure-eight Tracking: from trajectory accuracy to actuation feasibility}
+The initial rollout closely follows the reference trajectory but violates the lower tendon-tension bound, with a normalized measure of 1.0005. Since tracking accuracy is already satisfactory, the investigation shifts toward force feasibility. Equilibrium-based initialization and interpolation produce a feasible feedforward tension schedule, reducing the normalized lower-tension measure to 0.9529. The resulting trajectory completes the full 22-s, two-cycle evaluation with an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm (Fig.~\ref{fig:agent-directed-research}).
 
-Figure~\ref{fig:mathematical-research}(B) compares the original morphology with its original input $(d_0,U_0)$, the modified morphology under the same input $(d_1,U_0)$, and the modified morphology after control re-optimization $(d_1,U_1)$. The structural modification alone worsens the negative-reach response under the inherited input, increasing the maximum signed normalized task residual from 1.997 to 2.117. Re-optimizing tendon tensions reverses this outcome, reducing the residual to $-0.010$ and restoring feasibility. The adapted tension sequences bring the modified morphology into feasibility across all four operating conditions.
-
-\paragraph{Figure-eight Tracking: constructing tension-feasible trajectories}
-
-The initial Figure-eight Tracking rollout reproduced the reference trajectory closely, but its normalized lower-tension measure reached 1.0005. Since trajectory tracking was already satisfactory, the Main Agent redirected the investigation toward force feasibility and selected an interior-tension initialization from the time-zero equilibrium.
-
-Starting from this initialization, the numerical solver generated a bank of equilibrium configurations, each paired with its corresponding tendon-force solution. Interpolating these solutions produced a continuous feedforward tension schedule and reduced the normalized lower-tension measure to 0.9529 (Fig.~\ref{fig:agent-directed-research}). The resulting schedule completed the full 22-s, two-cycle tracking evaluation on the same morphology, achieving an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm.
-
-\subsection{Harness-Supported Research Continuity}
+\subsection{Contributions of Persistent Research Assets}
 \label{subsec:ablation-studies}
 \label{subsec:architecture-ablation}
 
-The harness archive contains 220 evidence-linked research proposals, 160 of which lead to executions with inspectable outputs (Appendix~\ref{app:evidence-action-audit}).
-
-The Knowledge/Skill ablation reveals complementary contributions from accumulated physical knowledge and investigative know-how. Enabling either resource individually raises the completion rate from 45.5\% to 72.7\%, while their combination reaches 100\% (Table~\ref{tab:resource-ablation}). The combined configuration achieves this broader task coverage with 62\% fewer mathematical operations and 40\% fewer physical evaluations than the configuration without either resource, accompanied by reductions in agent requests and token consumption.
+The Knowledge/Skill ablation reveals complementary contributions from accumulated physical understanding and investigative know-how (Table~\ref{tab:resource-ablation}). Enabling either resource individually increases task completion from 45.5\% to 72.7\%, while their combination achieves 100\% completion. The combined configuration also reduces mathematical operations by 62\% and physical evaluations by 40\% relative to the configuration without either resource.
 
 \input{tables/table_resource_ablation}
 
-Across six matched decision replays, Reporter-assisted interpretation of source-linked evidence raises the mean blind-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero (Fig.~\ref{fig:research-continuity}(A)).
-
-Hierarchical context provides a compact entry point to accumulated research, reducing input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). The comparison also reveals a trade-off between context compactness and evidence breadth. At the parameter-tradeoff checkpoint, the final decision under flat access incorporates all five decision-critical evidence groups, whereas the decision under hierarchical access incorporates three. These results point to a layered retrieval strategy: concise summaries support navigation through accumulated research, while access to source records preserves the physical evidence needed for detailed design decisions.
+Reporter-assisted interpretation improves the mean decision-review score from 3.433 to 3.733 and reduces unsupported conclusions from two to zero across six matched checkpoints (Fig.~\ref{fig:research-continuity}(A)). Hierarchical context retrieval reduces input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). At the parameter-tradeoff checkpoint, flat context incorporates all five decision-critical evidence groups, whereas the hierarchical-context decision incorporates three. This comparison illustrates the complementary roles of concise research summaries and access to their underlying evidence.
 
 \input{figures/fig05_research_continuity}
 
-\subsection{Research Efficiency Across Agent Models}
+\subsection{Agent Model Comparison}
 \label{subsec:model-efficiency}
 
-The model comparison shows how stronger agent reasoning can make more efficient use of the same research harness. Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio. Astra reaches the same coverage with 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol, while also using fewer agent requests and tokens (Table~\ref{tab:model-comparison}). This illustrates how stronger reasoning can use accumulated research context to navigate the investigation space with fewer analytical and physical steps.
+Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio (Table~\ref{tab:model-comparison}). Astra reaches the same coverage with 43 mathematical operations and 47 physical evaluations, compared with 73 and 81 for Sol. Agent requests decrease from 305 to 179, while token consumption decreases from 0.29~M to 0.11~M. The comparison shows how the choice of agent model affects the resources required to navigate the same research process.
 
 \input{tables/table_model_comparison}

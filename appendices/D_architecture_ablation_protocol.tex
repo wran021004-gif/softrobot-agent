@@ -1,17 +1,10 @@
-\section{Research-Continuity Protocols}
+\section{Research-Asset Evaluation}
 \label{app:architecture-ablations}
 
-\input{tables/table_context_evidence}
+\subsection{Knowledge and Skill Evaluation}
+Knowledge and Skill are independently enabled or disabled, producing four configurations across eleven tasks. Each task--configuration cell uses ten runs under the common research budgets. This comparison evaluates their individual and combined contributions to task completion and resource use.
 
-\subsection{Evidence-to-Action Audit}
-\label{app:evidence-action-audit}
-An evidence-linked research proposal is counted as executed when its corresponding action has a matched successful execution record and an inspectable output. The audit aggregates unique actions by agents serving the Main Agent research-decision role.
+\subsection{Evidence Interpretation and Context Retrieval}
+Reporter-assisted interpretation is evaluated using six matched Main Agent decision checkpoints, each replayed with and without the saved interpretation. Decisions are independently reviewed for physical interpretation, evidence consistency, limitation recognition, research actionability, and decision quality. Each dimension is scored from 0 to 4 with equal weight.
 
-\subsection{Knowledge/Skill Comparison}
-Knowledge captures accumulated findings about physical mechanisms and design choices. Skill captures transferable investigative know-how for recognizing promising research questions, formulating physical hypotheses, interpreting evidence, and selecting subsequent investigative directions. Independently enabling Knowledge and Skill gives four configurations and 44 task--configuration cells. Each cell uses ten runs under the common budgets. Resource aggregation follows Appendix~\ref{app:abc-protocol}; Table~\ref{tab:resource-ablation} reports the outcomes and summed workload.
-
-\subsection{Reporter Decision Replay}
-Six matched checkpoints are replayed with the saved Reporter interpretation withheld or included, giving twelve sessions. Each pair fixes the task, candidate, and evidence snapshot. An independent model reviews anonymized decisions on five equally weighted dimensions, scored from 0 to 4: physical interpretation, evidence consistency, limitation recognition, research actionability, and decision quality. We report the mean score and the number of conclusions unsupported by the checkpoint evidence.
-
-\subsection{Hierarchical Context Replay}
-Flat delivery supplies the checkpoint corpus; hierarchical delivery supplies a concise brief and access to the same supporting records. We compare decision scores and provider-reported input tokens, using accepted-inference accounting at load diagnosis and cumulative accepted-request accounting at parameter tradeoff. At parameter tradeoff, evidence coverage measures the fraction of the five pre-specified factual groups in Table~\ref{tab:context-evidence-checklist} correctly incorporated into the final research decision.
+Flat and hierarchical context retrieval use the same underlying research records. Their comparison evaluates input-token consumption and the incorporation of five pre-specified decision-critical evidence groups (Table~\ref{tab:context-evidence-checklist}).
