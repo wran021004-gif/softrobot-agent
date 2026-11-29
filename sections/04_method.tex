@@ -3,11 +3,7 @@
 \subsection{From Task Behavior to a Physical Hypothesis}
 \label{subsec:overall-framework}
 
-The Main Agent makes two coupled research decisions from the state $s_k$ in~\eqref{eq:researchstate}. First, it selects the next action: Research, Refine/Control, Evaluate, or Select/Stop (Algorithm~\ref{alg:agent-research}). This determines whether the available evidence calls for further investigation, a design or control intervention, direct physical evaluation, or termination.
-
-If it selects Research, it constructs $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$: the physical mechanism to investigate, the structural or control factors to vary, the physical quantities to observe, and the state and control treatment under which their influence is assessed. The resulting action is $a_k=\operatorname{Research}(R_k)$, with $R_k\in\mathcal R_\Gamma(\tau,x_k)$.
-
-The selected intent is passed to PPRP for mathematical formulation, and the resulting evidence returns to the Main Agent for the next decision.
+From the state $s_k$, the Main Agent first selects among Research, Refine/Control, Evaluate, and Select/Stop (Algorithm~\ref{alg:agent-research}), according to whether the current evidence calls for further investigation, intervention, physical evaluation, or termination. When it selects Research, it constructs $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$, specifying the physical mechanism, factors, observables, and control treatment to be investigated. The selected intent is passed to PPRP for mathematical formulation, and the resulting evidence returns to the Main Agent for the next decision.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed research and structure--control co-design}
@@ -50,7 +46,7 @@ The \emph{parameter-to-model binding} maps the selected structural or control fa
 
 The \emph{semantics-to-problem binding} specifies the mathematical response and the treatment of state and control variables as the design changes. M0--M3 provide the analysis semantics detailed in Section~\ref{subsec:mathematical-research}.
 
-For example, a tendon-constrained tip-suppression intent binds the hypothesized spatial deformation relationship to the indicators $m_h$ and $r_{\mathrm{load}}$ in~\eqref{eq:m0-indicator}, and tendon-routing factors to the current candidate's admissible path geometry. These parameters affect the tendon-length Jacobian and its admissible deformation directions. Selecting M0 then defines the local sensitivity of $m_h(d;\chi)$ to those continuous parameters, with $r_{\mathrm{load}}$ checking retained loaded-point motion freedom under the bound model and operating context.
+For example, a tip-suppression intent binds tendon-routing factors to the candidate's admissible path geometry and maps the selected tip and loaded-point quantities to observables in its physical model.
 
 Together, these bindings compile the Parameterized Physical Research Problem:
 \begin{equation}
@@ -86,7 +82,7 @@ M0 evaluates a hypothesis-specific indicator $m_h(d;\chi)$ and its local sensiti
 S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}.
 \label{eq:m0-sensitivity}
 \end{equation}
-For tendon-constrained tip suppression, this sensitivity identifies routing or geometric directions that reduce tip-motion freedom, with $r_{\mathrm{load}}(d;\chi)\geq r_{\min}$ preserving deformation freedom near the load. Together with reduced tangent stiffness and load coupling, these indicators characterize the resulting spatial compliance.
+For tendon-constrained tip suppression, this sensitivity identifies routing or geometric directions that reduce tip-motion freedom, with $r_{\mathrm{load}}(d;\chi)\geq r_{\min}$ preserving deformation freedom near the load. Together with the reduced tangent stiffness and load coupling, these indicators characterize the spatial compliance of the structure.
 
 \paragraph{M1: Fixed-input task-residual sensitivity}
 Holding $U_0$ fixed, M1 evaluates the task-residual sensitivity
@@ -131,8 +127,8 @@ A deterministic compiler instantiates discrete structural changes, while numeric
 \subsection{Persistent Research Harness for Evidence-Grounded Research}
 \label{subsec:research-continuity-method}
 
-Each research record links the task and candidate to the physical hypothesis, candidate-specific \PPRP{}, mathematical evidence, subsequent design decision, and independent physical evaluation. The persistent research harness maintains these associations across design iterations and tasks, providing a continuous and traceable research context.
+Each research record links the task and candidate to the physical hypothesis, candidate-specific \PPRP{}, mathematical evidence, resulting design decision, and independent physical evaluation, preserving this context across design iterations and tasks.
 
-Knowledge records what prior investigations have established about physical mechanisms and design choices. Skill captures transferable investigative know-how---the experience of recognizing promising questions, framing physical hypotheses, interpreting evidence, and deciding how an investigation should proceed.
+Knowledge records what prior investigations establish about physical mechanisms and design choices. Skill captures transferable investigative know-how: recognizing promising research questions, formulating physical hypotheses, interpreting evidence, and selecting subsequent investigative directions.
 
-Hierarchical context makes accumulated research available at different levels of detail, while the Reporter provides source-linked interpretations of completed investigations. These capabilities allow the Main Agent to draw on prior findings and their evidential context when selecting subsequent research and design actions.
+Hierarchical context makes accumulated research available at different levels of detail, while the Reporter provides source-linked interpretations of completed investigations. Together, they make prior findings and their evidential context available when the Main Agent selects subsequent research and design actions.
