@@ -34,24 +34,21 @@ A subsequent implicit sensitivity analysis of the final nine-segment morphology 
 
 \paragraph{Shared Morphology: resolving the structure--control trade-off}
 
-In Shared Morphology, the Main Agent investigated how root geometry influences the feasibility of a common structure across multiple operating conditions. Its working hypothesis associated the tendon-speed bottleneck with root mass and directional bending stiffness. It therefore replaced the elliptical root with a circular section and refined the tendon-routing radius. These changes modify the root's mechanical response and tendon moment arms, thereby reshaping the relationship between tendon tension, backbone deformation, and tendon excursion.
+In Shared Morphology, the Main Agent investigated whether root geometry was responsible for the tendon-speed bottleneck across multiple operating conditions. It replaced the elliptical root with a circular section and refined the tendon-routing radius, modifying both the root's bending response and the tendon moment arms. The revised morphology shifted the limiting constraint from tendon speed to position holding. Rather than continuing structural refinement, the Main Agent retained the morphology and redirected the investigation toward control adaptation. Re-optimizing the tendon-tension sequences produced a shared design satisfying all four conditions.
 
-The revised candidate shifted the bottleneck from tendon speed to position holding, prompting the Main Agent to retain the morphology and redirect research toward condition-specific control adaptation. Re-optimizing the tendon-tension sequences yielded a shared design satisfying all four conditions.
+Figure~\ref{fig:mathematical-research}(B) quantifies this decision through a three-way negative-reach comparison: the original morphology with its original input $(d_0,U_0)$, the modified morphology under the same input $(d_1,U_0)$, and the modified morphology after control re-optimization $(d_1,U_1)$. The maximum signed normalized task residual rises from 1.997 to 2.117 under fixed input, then falls to $-0.010$ after control adaptation, satisfying the condition. Thus, the fixed-input deterioration does not determine the revised morphology's attainable task capability.
+
+\input{figures/fig04_mathematical_research}
 
 \paragraph{Figure-eight Tracking: constructing tension-feasible trajectories}
 
-The Figure-eight Tracking study focused on constructing tendon-force profiles that follow the prescribed trajectory within actuator tension limits. The initial rollout closely followed the reference trajectory, but its normalized lower-tension measure reached 1.0005, exceeding the unit bound. The Main Agent therefore selected an interior-tension initialization from the time-zero equilibrium.
+The initial Figure-eight Tracking rollout closely followed the reference trajectory, but its normalized lower-tension measure reached 1.0005, exceeding the unit bound. Since geometric tracking was already accurate, the limiting issue was force feasibility rather than trajectory generation. The Main Agent therefore redirected the investigation toward equilibrium-consistent tension allocation, selecting an interior-tension initialization from the time-zero equilibrium.
 
 Starting from this initialization, the numerical solver generated a bank of equilibrium configurations, pairing each configuration with its computed tendon-force solution. Interpolation of these solutions produced a continuous feedforward tension schedule and reduced the normalized lower-tension measure to 0.9529, as shown in Fig.~\ref{fig:agent-directed-research}.
 
 The resulting schedule completed the full 22-s, two-cycle tracking evaluation on the same morphology, achieving an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm. This result connects equilibrium-based force construction to dynamically verified trajectory execution, with the computed tension profiles providing feasible references throughout the complete motion.
 
-\subsection{Mathematical Evidence for Task-Conditioned Reasoning}
-\label{subsec:evidence-validation}
-
-\input{figures/fig04_mathematical_research}
-
-For Shared Morphology, Fig.~\ref{fig:mathematical-research}(B) quantifies the negative-reach response across three candidates: the original morphology with its original tendon-tension sequence $(d_0,U_0)$, the modified morphology under the same input $(d_1,U_0)$, and the modified morphology after control re-optimization $(d_1,U_1)$. Under fixed input, the maximum signed normalized task residual increases from 1.997 to 2.117, while the limiting constraint shifts from tendon speed to position holding. Re-optimizing tendon tensions on the modified morphology reduces the residual to $-0.010$, satisfying the negative-reach condition. This comparison separates the direct structural response represented by M1 from the task capability recovered through control adaptation in M2.
+\paragraph{Impact Recovery: closed-loop response}
 
 Impact Recovery provides a complementary closed-loop response study. On the fixed morphology, equilibrium references and tangent dynamics support discrete LQR feedback with bounded tendon-tension allocation. One common controller passes all three required conditions, with a maximum final holding error of 4.131~mm; both frozen-input controls fail the complete acceptance criteria. This comparison links feedback-dependent actuation to disturbance recovery on the same physical structure.
 
