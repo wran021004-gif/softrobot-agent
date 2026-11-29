@@ -10,6 +10,22 @@ All three interfaces share frozen task contracts, admissible design spaces, stru
 
 Each task--method configuration uses ten runs under the per-run budgets specified in Section~\ref{subsec:setup-comparisons}. The archived GPT-5.6 Sol baseline and full-framework configurations specify medium reasoning.
 
+\subsection{PPRP Binding and Evidence Protocol}
+\label{app:pprp-binding-protocol}
+
+The Research Intent $R=(h,\mathcal I,\mathcal O,\sigma)$ is associated with the task contract and current candidate. The registry $\Gamma$ supplies admissible parameter definitions, model-defined observables, physical models, and supported analysis capabilities. Parameter resolution binds selected factors to their registered units, ranges, and model dependencies; observable resolution binds the quantities associated with the physical hypothesis to the current model and operating context. Legality checks and task-constraint compilation produce the candidate-specific problem
+\begin{equation}
+\begin{aligned}
+\mathcal P
+&=\operatorname{PPRP}(\tau,x,R;\Gamma)\\
+&=(\tilde{\mathcal I},\tilde{\mathcal O},\mathcal F,\chi,\Psi_\sigma).
+\end{aligned}
+\label{eq:pprp}
+\end{equation}
+Here $\tilde{\mathcal I}$ and $\tilde{\mathcal O}$ are the resolved parameters and observables, $\mathcal F$ is the bound physical model, and $\chi$ identifies the reference configuration, loading, environment, and control conditions. The response $\Psi_\sigma$ specifies which states and controls remain fixed or adapt during analysis.
+
+Numerical execution produces records of the evaluated quantities, differentiated parameters, sensitivities, operating conditions, and solver diagnostics. These records retain their association with the task, candidate, and Research Intent. Independent physical-evaluation records retain the corresponding candidate and task-constraint outcomes. The Reporter supplies source-linked interpretations, while the Main Agent uses the records and their interpretations to select subsequent actions.
+
 \subsection{Resource Aggregation}
 Resource statistics are reported for the Knowledge/Skill ablation and full-framework backbone comparison: each task's value is the minimum for that metric among passing runs, or the mean across all ten runs if none passes; portfolio totals sum these values. Mathematical operations count analysis or optimization calls, physical evaluations count independent task evaluations, and agent requests and tokens follow recorded usage.
 

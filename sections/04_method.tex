@@ -1,16 +1,16 @@
 \section{Method: Research-Directed Co-Design}
 \label{sec:method}
 
-PRIME-Soft realizes coupled search over design and investigation spaces through an iterative research-directed process. The Main Agent decides when a physical investigation is needed and how its findings should guide the next design or control action. This capability is available from the initial structural-refinement decision, where a physical hypothesis can guide parameter selection and mathematical optimization, as well as during subsequent iterations when observed task behavior requires further explanation.
+PRIME-Soft realizes coupled search over design and investigation spaces through an agent-directed research loop. Fig.~\ref{fig:research-framework} presents the system architecture, while Algorithm~\ref{alg:agent-research} formalizes the decision process. The Main Agent coordinates two coupled activities: investigating physical relationships and updating the structure--control candidate. Mathematical analysis and independent physical evaluation provide the evidence that connects these activities.
 
-\subsection{Agent-Directed Coupled Search}
+\subsection{Agent-Directed Research Loop}
 \label{subsec:overall-framework}
 
-At each iteration, the Main Agent considers the current task, design candidate, physical hypotheses, accumulated evidence, and research budget. It selects among four actions: Research, Refine/Control, Evaluate, and Select/Stop.
+At each iteration, the Main Agent considers the current candidate, physical hypotheses, accumulated evidence, and available research context. It selects among four actions: Research, Refine/Control, Evaluate, and Select/Stop (Algorithm~\ref{alg:agent-research}).
 
-A Research action specifies a candidate-specific physical investigation. A Refine/Control action modifies the morphology or controller using the available evidence. Evaluate obtains an independent physical response for the current candidate. The resulting evidence and updated candidate form the context for the next decision.
+Research investigates a physical relationship that can influence the next design decision. Refine/Control updates morphology or controller parameters using the available evidence. Evaluate obtains an independent physical response, while Select/Stop determines whether to retain a candidate or conclude the search.
 
-The research decision is driven by the physical meaning of the current evidence. When the expected benefit of a structural change depends on an unresolved mechanism, the agent initiates a mathematical investigation before committing to that change. When the evidence already identifies a promising direction, it proceeds to structural or control refinement. This organization allows physical reasoning and numerical optimization to contribute at different stages of the same design search.
+The choice between investigation and refinement is driven by the physical meaning of the current evidence. When a structural modification depends on an unresolved mechanism, the Main Agent initiates an investigation to identify promising design directions. When the evidence already establishes a suitable direction, it proceeds to structural or control refinement. Thus, physical investigation actively shapes the design search rather than serving only as a response to task failure.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed coupled search over design and investigation spaces.}
@@ -45,38 +45,22 @@ The research decision is driven by the physical meaning of the current evidence.
 \subsection{Parameterized Physical Research Problems}
 \label{subsec:pprp}
 
-The Main Agent expresses an investigation through a Research Intent
-\begin{equation}
-R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k),
-\label{eq:method-research-intent}
-\end{equation}
-where $h_k$ specifies the physical hypothesis, $\mathcal I_k$ selects the design or control parameters, $\mathcal O_k$ specifies the physical observables, and $\sigma_k$ selects the mathematical response and control treatment.
+The Main Agent expresses an investigation through the Research Intent defined in Section~\ref{sec:formulation}. It specifies the physical hypothesis, relevant design or control parameters, observables, and analysis semantics.
 
-A fixed program compiles this intent into a Parameterized Physical Research Problem (PPRP). Its three bindings connect the research decision to the registered physical model:
+PPRP translates this intent into a candidate-specific mathematical problem through three bindings:
 
-The \emph{hypothesis-to-observable binding} resolves the physical quantities associated with the proposed mechanism into model-defined observables.
+\begin{itemize}
+\item \textbf{Hypothesis-to-observable binding} maps the proposed physical mechanism to quantities defined by the candidate's physical model.
+\item \textbf{Parameter-to-model binding} resolves the selected structural or control factors into registered model parameters, including their admissible ranges and dependencies.
+\item \textbf{Semantics-to-problem binding} determines the mathematical response and control treatment associated with the investigation.
 
-The \emph{parameter-to-model binding} maps the selected factors to valid structural or controller parameters, their units, ranges, and model dependencies.
+\end{itemize}
+The resulting problem contains the selected parameters and observables, the bound physical model, the operating context, and the mathematical response. Appendix~\ref{app:pprp-binding-protocol} specifies the binding and evidence records. These bindings connect the Main Agent's physical reasoning to executable analysis while preserving the relationship between the research question and the current candidate.
 
-The \emph{semantics-to-problem binding} constructs the mathematical response according to the selected control treatment and physical problem.
-
-The resulting problem is
-\begin{equation}
-\begin{aligned}
-\mathcal P_k
-&=\operatorname{PPRP}(\tau,x_k,R_k;\Gamma)\\
-&=(\tilde{\mathcal I}_k,\tilde{\mathcal O}_k,\mathcal F_k,\chi_k,\Psi_{\sigma_k}),
-\end{aligned}
-\label{eq:pprp}
-\end{equation}
-where $\mathcal F_k$ is the bound physical model, $\chi_k$ specifies the operating context, and $\Psi_{\sigma_k}$ defines the selected mathematical response. The operating context includes the reference configuration, loading, environment, and control conditions.
-
-This interface separates scientific decisions from numerical execution. The Main Agent specifies what physical relationship to investigate, while deterministic programs resolve the registered parameters, observables, model bindings, task constraints, and mathematical operations.
-
-\subsection{Mathematical Evidence from Complementary Analysis Semantics}
+\subsection{Mathematical Analysis and Physical Evidence}
 \label{subsec:mathematical-research}
 
-The selected PPRP determines which parameter sensitivities and physical responses are relevant. PRIME-Soft organizes these analyses into four complementary semantics (Table~\ref{tab:analysis-semantics}).
+PPRP determines which physical responses and parameter sensitivities are relevant to the selected investigation. PRIME-Soft organizes the available analyses into four complementary semantics, summarized in Table~\ref{tab:analysis-semantics}.
 
 \begin{table}[t]
 \centering
@@ -99,71 +83,52 @@ How do morphology and controller parameters jointly affect closed-loop task perf
 \end{tabularx}
 \end{table}
 
-\paragraph{M0: Mechanism sensitivity}
-M0 evaluates a hypothesis-specific physical indicator:
+\paragraph{M0: Mechanism sensitivity} M0 evaluates the sensitivity of a hypothesis-specific physical indicator:
+
 \begin{equation}
-S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}.
+\boxed{S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}}.
 \label{eq:m0-sensitivity}
 \end{equation}
-It identifies structural directions that favor the hypothesized physical mechanism. For example, tendon-routing changes can modify the deformation directions permitted by tendon-length constraints, changing how internal deformation is transferred to the tip and loaded region. Appendix~\ref{app:mechanism-indicators} defines the corresponding indicators and their loaded responses.
 
-\paragraph{M1: Fixed-input response}
-M1 evaluates the structural influence under an inherited input sequence:
-\begin{equation}
-S_{\tau,ij}^{\mathrm{M1}}=
-\left.\frac{\partial g_{\tau,i}(d,U)}{\partial d_j}\right|_{U=U_0}.
-\label{eq:m1}
-\end{equation}
-This isolates how the structure changes the response to the same actuation.
+It identifies structural directions that favor the hypothesized mechanism. For example, tendon routing changes the deformation directions permitted by tendon constraints, thereby changing how internal deformation is transferred to task-relevant locations.
 
-\paragraph{M2: Re-optimized task capability}
-For active tasks, M2 evaluates the task capability after re-optimizing admissible control inputs:
+\paragraph{M1: Fixed-input response} M1 evaluates the structural influence under inherited actuator inputs. It isolates the effect of morphology while retaining the original control sequence.
+
+\paragraph{M2: Re-optimized task capability} For active tasks, M2 evaluates how structural changes affect the task capability available after admissible control re-optimization:
+
 \begin{equation}
-S_j^{\mathrm{M2}}=\frac{\mathrm d V_\tau(d)}{\mathrm d d_j}.
+\boxed{S_j^{\mathrm{M2}}=\frac{\mathrm d V_\tau(d)}{\mathrm d d_j}}.
 \label{eq:m2-sensitivity}
 \end{equation}
-It quantifies how a structural modification changes the best task response available after control adaptation. This connects structural sensitivity directly to task feasibility.
 
-For passive fixed-payout conditions, the corresponding response is obtained by re-solving the constrained equilibrium under the prescribed loading. Its parameter sensitivity is calculated through the equilibrium/KKT system and reported as passive-equilibrium response sensitivity.
+It connects structural modifications to the best task response attainable after control adaptation. Condition-wise values contribute to the shared-morphology capability in~\eqref{eq:multi-capability}.
 
-\paragraph{M3: Closed-loop performance}
-M3 evaluates the combined influence of morphology and feedback-controller parameters:
-\begin{equation}
-\begin{aligned}
-J_\tau^{\mathrm{cl}}
-&=\mathcal J_\tau\bigl(y_{0:N}(d,\theta;\mathcal M_{\mathrm{hi}})\bigr),\\
-S_j^{\mathrm{M3}}
-&=\frac{\partial J_\tau^{\mathrm{cl}}}{\partial(z_{\mathrm{cl}})_j},
-\qquad z_{\mathrm{cl}}=(d,\theta).
-\end{aligned}
-\label{eq:m3}
-\end{equation}
-This provides a basis for joint refinement of structure and closed-loop control.
+For passive fixed-payout conditions, parameter sensitivity is obtained by differentiating the corresponding constrained equilibrium through its equilibrium/KKT system. This is reported as passive-equilibrium response sensitivity.
 
-The Differentiation Router selects an appropriate mathematical implementation according to the bound problem, including explicit or automatic differentiation, implicit differentiation of equilibrium and optimality systems, optimal-value sensitivity, and numerical perturbation analysis~\cite{bonnans2000perturbation,nocedal2006numerical}. The resulting SensitivityEvidence retains the differentiated parameters, response quantities, operating conditions, and numerical diagnostics. Appendix~\ref{app:mathematical-details} gives the numerical formulations and the aggregation of condition-wise sensitivities.
+\paragraph{M3: Closed-loop performance} M3 evaluates the joint influence of morphology and feedback-controller parameters on closed-loop task performance, providing evidence for coordinated structure--control refinement.
 
-Mechanism and task sensitivities play complementary roles. M0 identifies structural changes that favor a proposed physical relationship, while M2 evaluates whether those changes improve attainable task performance. Their agreement supports a design direction; their disagreement reveals that the mechanism indicator and task-limiting response describe different aspects of the physical system.
+M0 and M2 play complementary roles: M0 identifies structural changes that favor a physical mechanism, whereas M2 evaluates whether those changes improve attainable task capability. M1 and M2 distinguish inherited-input performance from control-adapted capability, while M3 considers their joint effect under closed-loop execution. These semantics address different research questions and are selected according to the current investigation.
 
-\subsection{Evidence-Guided Structure and Control Decisions}
+The Differentiation Router selects the mathematical implementation appropriate to the bound response, including explicit, implicit, and perturbation-based differentiation~\cite{bonnans2000perturbation,nocedal2006numerical}. The resulting Mathematical Evidence records the evaluated quantities, parameter sensitivities, operating conditions, and numerical outcomes. Detailed mathematical formulations and derivative validation are provided in Appendix~\ref{app:mathematical-details}.
+
+\subsection{Evidence-Guided Design and Physical Evaluation}
 \label{subsec:structure-control-refinement}
 
-The Main Agent uses mathematical and physical evidence to decide which part of the design should change next.
+The Main Agent uses mathematical and physical evidence to determine which design factors should change and which should be retained.
 
-When mechanism sensitivity indicates a promising structural direction, the agent can prioritize the corresponding parameters for refinement. When the mechanism indicator improves but task capability does not, the agent revisits the physical hypothesis or investigates additional task constraints.
+M0 can identify promising structural directions, while M2 can assess their effect on attainable task capability. If the mechanism indicator improves without a corresponding improvement in task capability, the Main Agent revisits the physical hypothesis or investigates additional task constraints. This connects mechanism-level reasoning to task-level design decisions.
 
-The distinction between M1 and M2 further determines whether the next intervention should target structure or control. If a structural modification worsens the response under inherited inputs but improves attainable task capability after control re-optimization, the evidence supports retaining the structural change and adapting control. Conversely, when the best attainable task capability remains constrained, further structural investigation becomes relevant.
+The distinction between M1 and M2 further guides the allocation of structural and control modifications. When a structural change produces an unfavorable response under inherited inputs but improves task capability after control re-optimization, the evidence supports retaining the modified structure and adapting its control. When task capability remains constrained after control adaptation, further structural investigation becomes relevant.
 
-Similarly, satisfactory trajectory tracking accompanied by a violated tendon-tension constraint directs the investigation toward actuation feasibility rather than further reducing tracking error. Independent physical evaluation then connects these mathematical findings to the realized task response.
-
-A deterministic evidence extractor collects the numerical quantities, constraint status, sensitivity directions, operating conditions, and computational outcomes. The read-only Reporter provides a concise physical interpretation of these findings, including the relationships among the observed response, proposed mechanism, and possible next investigations. The Main Agent combines these structured facts and interpretations to select the next research or design action.
+Independent physical evaluation then tests the resulting candidate against the task contract and supplies complementary Physical Evidence. The Reporter interprets the numerical records in terms of their physical meaning and relationships to the proposed mechanism. The Main Agent uses this interpretation together with the underlying evidence to select subsequent research and design actions.
 
 \subsection{Persistent Research Harness}
 \label{subsec:research-continuity-method}
 
-The persistent research harness carries accumulated research assets across iterations and tasks.
+The persistent research harness accumulates research assets that inform subsequent searches over both spaces.
 
-\textbf{Knowledge} represents accumulated physical understanding: validated findings about how morphology, materials, tendon routing, actuation, and loading influence physical responses and task capability.
+\textbf{Knowledge} represents accumulated physical understanding: established findings about how morphology, materials, tendon routing, actuation, and loading influence physical responses and task capability.
 
-\textbf{Skill} represents accumulated investigative know-how: reusable experience in formulating physical hypotheses, selecting observables and mathematical analyses, interpreting sensitivities, and choosing subsequent research directions.
+\textbf{Skill} represents accumulated investigative know-how: experience in formulating physical hypotheses, selecting observables and mathematical analyses, interpreting evidence, and choosing subsequent research directions.
 
-These assets improve subsequent decisions by providing both previously established physical relationships and experience in how to investigate them. Hierarchical context makes the relevant research assets accessible at different levels of detail, while the Reporter supplies source-linked interpretations of completed investigations. The Main Agent uses this accumulated research context when organizing subsequent searches over design and investigation spaces.
+The harness preserves the relationships among tasks, candidates, physical hypotheses, mathematical investigations, evidence, design decisions, and physical outcomes. Relevant Knowledge and Skill inform subsequent Main Agent decisions, allowing established physical findings to guide new investigations and accumulated research experience to improve the selection and interpretation of analyses. Hierarchical context provides access to these research assets at different levels of detail, while the Reporter supplies source-linked interpretations of completed investigations.

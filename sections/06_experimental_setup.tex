@@ -1,57 +1,43 @@
 \section{Experimental Setup}
 \label{sec:experimental-setup}
 
-We evaluate PRIME-Soft through three complementary aspects of coupled search: feasibility discovery across diverse robot tasks, evidence-driven design decisions in representative physical investigations, and the accumulation of research assets across tasks.
+We evaluate PRIME-Soft through a primary three-way benchmark comparison, harness component studies, and an agent model comparison. Together, these experiments examine task-level feasibility discovery, the contributions of accumulated research assets, and the efficiency of research under different agent models.
 
-\subsection{Task Portfolio and Physical Evaluation}
+\subsection{Benchmark and Physical Evaluation}
 \label{subsec:setup-portfolio}
 \input{figures/fig02_task_portfolio}
 \input{tables/table1_family_summary}
 
-We instantiate the design space using a base-only serial family of tendon-driven continuum robots. The parameterized design space includes morphology, segment geometry, material distribution, tendon routing, assembly, and control variables. These factors jointly determine the deformation modes, force transmission, and task responses available to each candidate.
+We instantiate the design space using a base-only serial family of tendon-driven continuum robots. The design variables include morphology, segment geometry, material distribution, tendon routing, assembly, and control parameters.
 
-The benchmark contains eleven tasks and thirty required operating conditions, organized into four groups (Table~\ref{tab:family-portfolio}):
-\begin{itemize}
-\item \textbf{Motion Control:} Multi-target Reach, Loaded Hold, Fast Reach, and Figure-eight Tracking.
-\item \textbf{Tool Operation:} Tool Alignment, Pose Scanning, and Button Press.
-\item \textbf{Adaptability:} Shared Morphology and Impact Recovery.
-\item \textbf{Passive Mechanics:} Progressive Stiffness and Passive Tip Suppression.
-\end{itemize}
+The benchmark comprises eleven tasks and thirty required operating conditions across four task groups: Motion Control, Tool Operation, Adaptability, and Passive Mechanics (Table~\ref{tab:family-portfolio}). Each task is governed by a frozen task contract and its associated design space. A shared morphology must satisfy all required conditions within a task, while active conditions may use condition-specific admissible control sequences.
 
-Each task is governed by a frozen task contract and its associated design space. A shared morphology must satisfy all required conditions within a task, while active conditions may use condition-specific admissible control sequences. This portfolio evaluates structural and control decisions across reaching, loading, tracking, tool constraints, disturbance response, and passive deformation.
+The mathematical backends comprise a generalized variable strain (GVS) model with CasADi expressions for active dynamics and a constrained quasi-static equilibrium formulation for passive fixed-payout systems. Candidate designs and controls are independently evaluated in \MuJoCo{} against the corresponding task contracts.
 
-The mathematical backends comprise a generalized variable strain (GVS) model with CasADi expressions for active dynamics and a constrained quasi-static equilibrium formulation for passive fixed-payout systems. Candidate designs and controls are independently evaluated in \MuJoCo{} using the corresponding frozen task contracts.
-
-\subsection{Compared Methods and Research Budgets}
+\subsection{Primary Three-Way Comparison}
 \label{subsec:setup-comparisons}
 
-We compare three approaches under shared task contracts, design spaces, physical models, and independent evaluation procedures:
+We compare three approaches under shared task contracts, admissible design spaces, physical models, and independent evaluation procedures:
 \begin{itemize}
 \item \textbf{LLM-only:} The agent generates and refines robot designs and controls using task descriptions and physical-evaluation feedback.
 \item \textbf{Direct Mathematical Tools:} The agent additionally accesses low-level mathematical operations, including Jacobian analysis, equilibrium/KKT calculations, finite differences, and supported optimization procedures, and constructs the mathematical problems directly.
-\item \textbf{PRIME-Soft:} The agent formulates Research Intents, compiles them through PPRP, selects M0--M3 analysis semantics, and uses structured mathematical evidence and persistent research assets to guide design and control decisions.
+\item \textbf{PRIME-Soft:} The agent formulates Research Intents, compiles them through PPRP, selects M0--M3 analysis semantics, and uses mathematical evidence and persistent research assets to guide design and control decisions.
 \end{itemize}
 
-Each task--method configuration uses ten runs under common per-run ceilings of 30 mathematical operations, 30 physical evaluations, and 60 agent requests. The primary comparisons and research-continuity studies use GPT-5.6 Sol. We additionally evaluate the complete framework with Knowledge and Skill enabled using GPT-6 Astra under the same task budgets. Further interface and resource-accounting details are provided in Appendix~\ref{app:abc-protocol}.
+Each task--method configuration uses ten runs under common per-run ceilings of 30 mathematical operations, 30 physical evaluations, and 60 agent requests. The primary comparison uses GPT-5.6 Sol. Further interface and resource-accounting details are provided in Appendix~\ref{app:abc-protocol}.
 
-\subsection{Representative Physical Research Episodes}
-\label{subsec:setup-mechanisms}
-
-Three episodes are selected to examine complementary relationships between physical investigation and design decisions.
-
-\textbf{Passive Tip Suppression} examines how tendon-constrained deformation, tendon routing, and material properties shape spatial compliance under external loading. It highlights the relationship between mechanism-level sensitivity and the resulting passive task response.
-
-\textbf{Shared Morphology} examines how structural modifications interact with control adaptation across multiple operating conditions. Comparing inherited-input responses with re-optimized task capability reveals how the same structural change can lead to different design conclusions under different control treatments.
-
-\textbf{Figure-eight Tracking} examines the relationship between trajectory accuracy and actuator feasibility. It connects task-level tracking performance to the physical constraints governing tendon tensions and feedforward control.
-
-Together, these episodes illustrate mechanism-directed structural refinement, control-adapted task capability, and task-conditioned actuation analysis.
-
-\subsection{Research Continuity Studies}
+\subsection{Harness Component Studies}
 \label{subsec:setup-continuity}
 
-We evaluate the contribution of accumulated research assets through Knowledge/Skill ablations, matched Reporter-decision replays, and comparisons of flat and hierarchical evidence retrieval.
+We investigate the contributions of persistent research assets through Knowledge/Skill ablations, Reporter decision replays, and hierarchical context retrieval.
 
-Knowledge captures previously established physical findings, while Skill captures reusable investigative procedures. Their individual and combined configurations are compared to evaluate how accumulated physical understanding and research experience affect subsequent design decisions. Reporter replays assess the interpretation of source-linked mathematical and physical evidence, while context comparisons examine how accumulated research is presented to the Main Agent.
+Knowledge and Skill are independently enabled or disabled, producing four configurations: K$-$S$-$, K$+$S$-$, K$-$S$+$, and K$+$S$+$. The comparison covers eleven tasks and 44 task--configuration cells, with ten runs per cell under the common research budgets. This design evaluates the individual and combined contributions of accumulated physical understanding and investigative know-how.
 
-The corresponding protocols and resource-accounting procedures are provided in Appendix~\ref{app:architecture-ablations}.
+Reporter-assisted interpretation is evaluated through six matched decision checkpoints, each replayed with and without the saved Reporter interpretation, yielding twelve sessions. Hierarchical context retrieval is compared with flat evidence delivery using the same underlying research records, evaluating decision quality and context consumption.
+
+\subsection{Agent Model Comparison}
+\label{subsec:setup-agent-models}
+
+We compare GPT-5.6 Sol and GPT-6 Astra under the full K$+$S$+$ configuration, keeping the research harness, task portfolio, and per-run budgets consistent. This comparison evaluates how agent reasoning capability influences task completion and the mathematical, physical, and interaction resources required by the research process.
+
+Detailed protocols and resource-accounting procedures are provided in Appendices~\ref{app:abc-protocol} and~\ref{app:architecture-ablations}.
