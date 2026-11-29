@@ -13,12 +13,16 @@ For Impact Recovery, an equilibrium-referenced discrete LQR controller with boun
 \subsection{Evidence-Guided Physical Design Decisions}
 \label{subsec:process-dissection}
 
-Figure~\ref{fig:agent-directed-research} summarizes three representative research episodes. Each illustrates a different relationship between task observations, physical investigations, and subsequent design decisions.
+Figure~\ref{fig:agent-directed-research} presents three representative research episodes. Together, they illustrate how physical evidence changes the focus of design refinement, from understanding deformation mechanisms to adapting control and satisfying actuator constraints.
 
 \input{figures/fig03_agent_directed_research}
 
 \paragraph{Passive Tip Suppression: shaping spatial compliance}
-The initial three-segment candidate exhibited a substantial discrepancy between local predictions and nonlinear loaded behavior: the predicted maximum tip-to-loaded-point displacement ratio was 0.0448, whereas the nonlinear response reached 0.5297. This discrepancy indicated that the local deformation analysis did not adequately capture the finite-load response. The investigation therefore expanded to tendon routing, backbone stiffness, and load-induced deformation.
+The initial three-segment candidate exhibited a substantial discrepancy between local predictions and nonlinear loaded behavior. The predicted maximum tip-to-loaded-point displacement ratio was 0.0448, whereas the nonlinear response reached 0.5297. This discrepancy motivated an expanded investigation of tendon routing, backbone stiffness, and load-induced deformation.
+
+\input{figures/fig04_mathematical_research}
+
+Following refinement of tendon-guide placement and backbone segmentation, sensitivity analysis revealed the trade-off associated with Young's modulus (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus reduced both tip motion and loaded-point displacement, improving distal suppression while reducing local compliance. The selected material setting balances these effects. The final nine-segment morphology retains more than 11~mm of loaded-point displacement while achieving a maximum tip-to-loaded-point ratio of 0.1093 across ten signed-load conditions, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}). Implicit sensitivities agree with re-solved finite differences, with a maximum relative discrepancy of 0.1191\%.
 
 \begin{figure}[!htbp]
 \centering
@@ -27,14 +31,10 @@ The initial three-segment candidate exhibited a substantial discrepancy between 
 \label{fig:phs2d-mechanism}
 \end{figure}
 
-\input{figures/fig04_mathematical_research}
-
-After refining tendon-guide placement and backbone segmentation, sensitivity analysis revealed the trade-off associated with Young's modulus (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus reduced both tip motion and loaded-point displacement, improving distal suppression while reducing local compliance. The selected material setting balances these competing effects. The final nine-segment morphology retains more than 11~mm of loaded-point displacement while achieving a maximum tip-to-loaded-point ratio of 0.1093 across ten signed-load conditions, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}). Implicit sensitivities agree with re-solved finite differences, with a maximum relative discrepancy of 0.1191\%.
-
 \paragraph{Shared Morphology: separating structural effects from control adaptation}
 Replacing the elliptical root with a circular section and refining the tendon-routing radius changed both the root's bending response and tendon moment arms. The modification shifted the limiting constraint from tendon speed to position holding, motivating control adaptation rather than further structural refinement.
 
-The comparison in Fig.~\ref{fig:mathematical-research}(B) shows that the modified morphology worsens the negative-reach response under inherited inputs, increasing the maximum signed normalized task residual from 1.997 to 2.117. After tendon-tension re-optimization, the residual decreases to $-0.010$, restoring feasibility across all four operating conditions. Thus, the structural modification becomes beneficial when evaluated together with its adapted control inputs.
+Figure~\ref{fig:mathematical-research}(B) compares the original morphology with its original input $(d_0,U_0)$, the modified morphology under the same input $(d_1,U_0)$, and the modified morphology after control re-optimization $(d_1,U_1)$. Under inherited inputs, the structural modification increases the maximum signed normalized task residual from 1.997 to 2.117. After tendon-tension re-optimization, the residual decreases to $-0.010$, restoring feasibility across all four operating conditions.
 
 \paragraph{Figure-eight Tracking: from trajectory accuracy to actuation feasibility}
 The initial rollout closely follows the reference trajectory but violates the lower tendon-tension bound, with a normalized measure of 1.0005. Since tracking accuracy is already satisfactory, the investigation shifts toward force feasibility. Equilibrium-based initialization and interpolation produce a feasible feedforward tension schedule, reducing the normalized lower-tension measure to 0.9529. The resulting trajectory completes the full 22-s, two-cycle evaluation with an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm (Fig.~\ref{fig:agent-directed-research}).
