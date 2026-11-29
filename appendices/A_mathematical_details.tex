@@ -50,20 +50,20 @@ The sensitivity follows a differentiable branch with nonsingular $F_w$; task res
 
 \subsection{Active Task-Capability Sensitivity}
 \label{app:condition-wise-capability}
-The control-adapted task capability in Section~\ref{sec:formulation} can be expressed in epigraph form:
+For an active condition $c\in\mathcal Q_{\mathrm{act}}$, the control-adapted task capability in Section~\ref{sec:formulation} has the epigraph form:
 \begin{equation}
 \begin{aligned}
-V_\tau(d)=\min_{U,\rho}\quad &\rho\\
-\text{s.t.}\quad &g_{\tau,i}(d,U)\leq\rho,\quad\forall i,\\
-&U\in\mathcal U(d).
+V_c(d)=\min_{U,\rho}\quad &\rho\\
+\text{s.t.}\quad &g_{c,i}(d,U)\leq\rho,\quad\forall i,\\
+&U\in\mathcal U_c(d).
 \end{aligned}
 \label{eq:epigraph}
 \end{equation}
-For a differentiable local solution branch, the envelope relation gives
+Here $\mathcal U_c(d)$ is the admissible actuator-input set for condition $c$. For a differentiable local solution branch, the envelope relation gives
 \begin{equation}
 \begin{aligned}
-\frac{\partial V_\tau}{\partial d_j}
-={}&\sum_i\lambda_i^\star\frac{\partial g_{\tau,i}}{\partial d_j}\\
+\frac{\partial V_c}{\partial d_j}
+={}&\sum_i\lambda_i^\star\frac{\partial g_{c,i}}{\partial d_j}\\
 &+\sum_\ell\alpha_\ell^\star\frac{\partial\ell_\ell}{\partial d_j}
 -\sum_\ell\beta_\ell^\star\frac{\partial h_\ell}{\partial d_j},
 \end{aligned}

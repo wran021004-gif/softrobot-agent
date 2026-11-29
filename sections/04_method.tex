@@ -94,14 +94,14 @@ It identifies structural directions that favor the hypothesized mechanism. For e
 
 \paragraph{M1: Fixed-input response} M1 evaluates the structural influence under inherited actuator inputs. It isolates the effect of morphology while retaining the original control sequence.
 
-\paragraph{M2: Re-optimized task capability} For active tasks, M2 evaluates how structural changes affect the task capability available after admissible control re-optimization:
+\paragraph{M2: Re-optimized task capability} For an active operating condition, M2 evaluates how structural changes affect the task capability available after admissible control re-optimization:
 
 \begin{equation}
-S_j^{\mathrm{M2}}=\frac{\partial V_\tau(d)}{\partial d_j}.
+S_j^{\mathrm{M2}}=\frac{\partial V_c(d)}{\partial d_j},\qquad c\in\mathcal Q_{\mathrm{act}}.
 \label{eq:m2-sensitivity}
 \end{equation}
 
-It connects structural modifications to the best task response attainable after control adaptation. Condition-wise values contribute to the shared-morphology capability in~\eqref{eq:multi-capability}.
+It connects structural modifications to the best task response attainable after control adaptation. The shared-morphology sensitivity follows the worst-condition aggregation in Appendix~\ref{app:condition-wise-capability}.
 
 For passive fixed-payout conditions, parameter sensitivity is obtained by differentiating the corresponding constrained equilibrium through its equilibrium/KKT system. This is reported as passive-equilibrium response sensitivity.
 
@@ -109,7 +109,7 @@ For passive fixed-payout conditions, parameter sensitivity is obtained by differ
 
 M0 and M2 play complementary roles: M0 identifies structural changes that favor a physical mechanism, whereas M2 evaluates whether those changes improve attainable task capability. M1 and M2 distinguish inherited-input performance from control-adapted capability, while M3 considers their joint effect under closed-loop execution. These semantics address different research questions and are selected according to the current investigation.
 
-The Differentiation Router selects the mathematical implementation appropriate to the bound response, including explicit, implicit, and perturbation-based differentiation~\cite{bonnans2000perturbation,nocedal2006numerical}. The resulting Mathematical Evidence records the evaluated quantities, parameter sensitivities, operating conditions, and numerical outcomes. Key mathematical relations are provided in Appendix~\ref{app:mathematical-details}.
+The Differentiation Router selects the appropriate mathematical implementation, including explicit differentiation, implicit differentiation, optimal-value sensitivity, and perturbation-based analysis~\cite{bonnans2000perturbation,nocedal2006numerical}. The resulting Mathematical Evidence records the evaluated quantities, parameter sensitivities, operating conditions, and numerical outcomes. Key mathematical relations are provided in Appendix~\ref{app:mathematical-details}.
 
 \subsection{Evidence-Guided Design and Physical Evaluation}
 \label{subsec:structure-control-refinement}
