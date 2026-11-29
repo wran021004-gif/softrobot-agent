@@ -99,4 +99,30 @@ Given the frozen task contract $\tau$ and required condition set $\mathcal Q_\ta
 V_{\mathcal Q_\tau}(d^*)\leq0,
 \label{eq:feasibility-target}
 \end{equation}
-with admissible controls for active conditions and equilibrium responses for passive conditions. This defines the physical feasibility target addressed by the mechanism-guided research framework in the following section.
+with admissible controls for active conditions and equilibrium responses for passive conditions. This defines the physical feasibility target of the research-directed co-design process.
+
+\subsection{Research-Directed Co-Design}
+\label{subsec:research-directed-formulation}
+
+At research step $k$, the state is
+\begin{equation}
+s_k=(\tau,x_k,\mathcal H_k,\mathcal E_k,\mathcal C_k,\mathcal B_k),
+\label{eq:researchstate}
+\end{equation}
+where $\tau$ is the frozen task contract and $x_k=(d_k,U_k,\theta_k)$ is the current structure--control candidate, with actuation and feedback variables included as applicable. The set $\mathcal H_k$ contains working physical hypotheses, $\mathcal E_k$ contains the mathematical and physical evidence accumulated in the current investigation, and $\mathcal C_k$ denotes task-relevant research context supplied by the persistent research harness. The remaining research budget is denoted by $\mathcal B_k$.
+
+Let $\Gamma$ denote the registered definitions of admissible design parameters, research observables, physical models, and analysis capabilities. For task $\tau$ and candidate $x_k$, let $\mathcal R_\Gamma(\tau,x_k)$ be the set of research intents whose selected parameters, observables, and analysis semantics admit compatible bindings to the candidate's registered model and operating context. Each intent is
+\begin{equation}
+R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k),
+\label{eq:research-intent}
+\end{equation}
+where $h_k$ states the physical hypothesis, $\mathcal I_k$ identifies the design factors to investigate, $\mathcal O_k$ specifies the relevant physical quantities, and $\sigma_k$ selects the analysis semantics.
+
+When selecting a research action, the Main Agent chooses
+\begin{equation}
+R_k=\pi_{\mathrm{research}}(s_k)\in\mathcal R_\Gamma(\tau,x_k),
+\label{eq:research-selection}
+\end{equation}
+where $\pi_{\mathrm{research}}$ denotes the Agent's research decision process under the registered capabilities $\Gamma$. The choice depends on the current candidate, working hypotheses, accumulated evidence, and remaining budget. Research intent is thus a decision made during co-design, rather than a mathematical problem fixed before the design search.
+
+The process alternates between decisions in the admissible research-intent space and updates in the structure--control design space. Executing a selected investigation adds evidence to $s_k$; that evidence informs subsequent research choices and structural or control updates toward~\eqref{eq:feasibility-target}. Section~\ref{sec:method} specifies how these intents are compiled and executed within the research loop.

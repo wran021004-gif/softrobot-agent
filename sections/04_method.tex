@@ -5,14 +5,7 @@
 
 Figure~\ref{fig:research-framework} places the Main Agent at the center of PRIME-Soft's research decisions. Given the task contract, current candidate, and accumulated evidence, it identifies task-limiting physical mechanisms and formulates working hypotheses using the system's registered capabilities $\Gamma$.
 
-Its research state is
-\begin{equation}
-s_k=(\tau,x_k,\mathcal H_k,\mathcal E_k,\mathcal C_k,\mathcal B_k),
-\label{eq:researchstate}
-\end{equation}
-where $\tau$ is the frozen task contract and $x_k=(d_k,U_k,\theta_k)$ is the current structure--control candidate, with actuation and feedback variables included as applicable. The set $\mathcal H_k$ contains working physical hypotheses, $\mathcal E_k$ contains the mathematical and physical evidence accumulated in the current investigation, and $\mathcal C_k$ denotes task-relevant research context supplied by the persistent research harness. The remaining research budget is denoted by $\mathcal B_k$.
-
-Based on $s_k$, the Main Agent selects among four actions: Research, Refine/Control, Evaluate, and Select/Stop. Algorithm~\ref{alg:agent-research} details the resulting research loop.
+Based on the research state $s_k$ defined in~\eqref{eq:researchstate}, the Main Agent selects among four actions: Research, Refine/Control, Evaluate, and Select/Stop. Algorithm~\ref{alg:agent-research} details the resulting research loop.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed research and structure--control co-design}
@@ -47,12 +40,7 @@ Based on $s_k$, the Main Agent selects among four actions: Research, Refine/Cont
 \subsection{Projecting Research Intent into a Task-Specific Mathematical Problem}
 \label{subsec:pprp}
 
-The Main Agent expresses the physical relationship to investigate as a research intent:
-\begin{equation}
-\mathcal R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k),
-\label{eq:research-intent}
-\end{equation}
-where $h_k$ states the physical hypothesis, $\mathcal I_k$ identifies the design factors to investigate, $\mathcal O_k$ specifies the relevant physical quantities, and $\sigma_k$ selects the analysis semantics.
+The Main Agent selects the research intent $R_k$ defined in~\eqref{eq:research-intent} to investigate a physical relationship in the current candidate.
 
 \PPRP{} makes the research intent executable by grounding its physical hypothesis, design factors, and analysis semantics in the current candidate and registered model.
 
@@ -68,12 +56,12 @@ Together, these bindings compile the Parameterized Physical Research Problem:
 \begin{equation}
 \begin{aligned}
 \mathcal P_k
-&=\operatorname{PPRP}(\tau,x_k,\mathcal R_k,\Gamma)\\
-&=(\tau,d_k,\tilde{\mathcal I}_k,\tilde{\mathcal O}_k,\mathcal F_k,\chi_k,\Psi_{\sigma_k}),
+&=\operatorname{PPRP}(\tau,x_k,R_k,\Gamma)\\
+&=(\tau,d_k,h_k,\tilde{\mathcal I}_k,\tilde{\mathcal O}_k,\mathcal F_k,\chi_k,\Psi_{\sigma_k}),
 \end{aligned}
 \label{eq:pprp}
 \end{equation}
-where $\Gamma$ denotes the registered parameter, observable, physical-model, and analysis-capability definitions. The resolved sets $\tilde{\mathcal I}_k$ and $\tilde{\mathcal O}_k$ bind the selected design factors and observables to the current candidate; $\mathcal F_k$ is the corresponding physical model, $\chi_k$ specifies the operating context, and $\Psi_{\sigma_k}$ defines the mathematical problem induced by the selected semantics.
+where $h_k$ retains the physical hypothesis associated with the investigation and its returned evidence. The resolved sets $\tilde{\mathcal I}_k$ and $\tilde{\mathcal O}_k$ bind the selected design factors and observables to the current candidate; $\mathcal F_k$ is the corresponding physical model, $\chi_k$ specifies the operating context, and $\Psi_{\sigma_k}$ defines the mathematical problem induced by the selected semantics.
 
 The harness validates the candidate--model--semantics compatibility, dispatches the PPRP to a compatible deterministic backend, and returns the resulting mathematical evidence to the Main Agent.
 
