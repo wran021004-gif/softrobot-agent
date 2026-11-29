@@ -1,7 +1,7 @@
 \section{Problem Formulation}
 \label{sec:formulation}
 
-We formulate autonomous structure--control co-design for tendon-driven continuum robots as a task-conditioned feasibility problem: identifying a robot morphology and admissible control strategy that jointly satisfy specified physical requirements. The problem couples morphology-dependent deformation and actuation mechanisms with task-conditioned physical evaluation.
+Task-conditioned structure--control co-design is difficult because the physical response to a task depends jointly on morphology, admissible actuator inputs, and operating conditions. A task violation alone does not reveal which of these factors is limiting. We therefore distinguish the physical mechanism being investigated from the task response under a specified control treatment, and formulate feasibility in terms of the best response attainable by each morphology under its admissible input set.
 
 \subsection{Morphology, Deformation, and Actuation}
 
@@ -56,7 +56,7 @@ A nonpositive residual indicates satisfaction of the corresponding task constrai
 V_\tau(d)=\inf_{U\in\mathcal U(d)}\max_i g_{\tau,i}(d,U),
 \label{eq:capability}
 \end{equation}
-where $\mathcal U(d)$ is the admissible input set determined by the design-dependent actuator limits. At a fixed morphology, $V_\tau$ quantifies the best attainable task violation after control adaptation. For nonempty compact admissible input sets and continuous task residuals, the infimum is attained, and $V_\tau(d)\leq0$ is equivalent to the existence of a satisfying input sequence.
+where $\mathcal U(d)$ is the admissible input set determined by the design-dependent actuator limits. Accordingly, $V_\tau(d)$ characterizes the task capability of a morphology after admissible control adaptation, rather than the performance of a particular controller or inherited input sequence. It provides a basis for evaluating whether a structural modification changes the task capability available to the robot independently of a specific control implementation. For nonempty compact admissible input sets and continuous task residuals, the infimum is attained, and $V_\tau(d)\leq0$ is equivalent to the existence of a satisfying input sequence.
 
 Passive fixed-payout robots exhibit a different task response: their configurations are determined by morphology, unilateral tendon constraints, and applied loads. For a passive condition $c$, let $q_c^\star(d,f_c)$ denote the selected stable equilibrium branch under load $f_c$, with the local stability condition specified in Appendix~\ref{app:passive-stability}. The corresponding task requirements are expressed as
 \begin{equation}

@@ -7,8 +7,10 @@ We evaluate PRIME-Soft through cross-task feasibility discovery, targeted physic
 \input{figures/fig02_task_portfolio}
 \input{tables/table1_family_summary}
 
+We use tendon-driven continuum robots as a physically rich testbed for studying autonomous structure--control co-design. Their geometric configuration, material distribution, tendon routing, and assembly jointly determine the available deformation modes, force transmission, stiffness distribution, and responses to external loading. In particular, tension-only actuation and tendon constraints couple the structural design directly to the admissible control inputs. Consequently, task performance emerges from interacting structural and control effects, providing a demanding setting for investigating physical bottlenecks and evaluating research-directed design decisions.
+
 The task portfolio is instantiated on a base-only serial family of tendon-driven continuum robots, with morphology, tendon routing, material distribution, and control variables defining the shared design space.
-The portfolio contains eleven tasks with thirty required operating conditions (Table~\ref{tab:family-portfolio}). Each task uses a frozen contract and admissible design space, with one morphology shared across its required conditions.
+The portfolio contains eleven tasks with thirty required operating conditions (Table~\ref{tab:family-portfolio}). Each task uses a frozen contract and admissible design space. Within each task, one morphology must satisfy all required operating conditions, while different active conditions may use different admissible control sequences. This evaluates the cross-condition capability of a shared structure.
 
 The mathematical backends include a generalized variable strain (GVS) model with CasADi expressions for active dynamics and a constrained quasi-static equilibrium formulation for passive fixed-payout systems. Candidate structures and controls are independently evaluated in \MuJoCo{} against the frozen task contracts.
 
