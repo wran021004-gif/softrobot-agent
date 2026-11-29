@@ -42,9 +42,7 @@ The initial Figure-eight Tracking rollout closely followed the reference traject
 
 Starting from this initialization, the numerical solver generated a bank of equilibrium configurations, each paired with its corresponding tendon-force solution. Interpolating these solutions produced a continuous feedforward tension schedule and reduced the normalized lower-tension measure to 0.9529 (Fig.~\ref{fig:agent-directed-research}). The resulting schedule completed the full 22-s, two-cycle tracking evaluation on the same morphology, achieving an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm.
 
-\paragraph{Impact Recovery: closed-loop response}
-
-Impact Recovery provides a complementary closed-loop response study. On the fixed morphology, equilibrium references and tangent dynamics support discrete LQR feedback with bounded tendon-tension allocation. One common controller passes all three required conditions, with a maximum final holding error of 4.131~mm; both frozen-input controls fail the complete acceptance criteria. This comparison links feedback-dependent actuation to disturbance recovery on the same physical structure.
+Impact Recovery further extends the evaluation to closed-loop disturbance rejection. Using equilibrium references and tangent dynamics, a discrete LQR controller with bounded tendon-tension allocation achieves recovery across all three required impact conditions, with a maximum final holding error of 4.131~mm. The two frozen-input controls do not satisfy the complete task requirements.
 
 \subsection{Harness-Supported Research Continuity}
 \label{subsec:ablation-studies}
