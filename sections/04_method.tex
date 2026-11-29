@@ -3,11 +3,11 @@
 \subsection{From Task Behavior to a Physical Hypothesis}
 \label{subsec:overall-framework}
 
-The Main Agent makes two coupled research decisions from the state $s_k$ in~\eqref{eq:researchstate}. First, it selects the next action: Research, Refine/Control, Evaluate, or Select/Stop. This determines whether the available evidence calls for further investigation, a design or control intervention, direct physical evaluation, or termination.
+The Main Agent makes two coupled research decisions from the state $s_k$ in~\eqref{eq:researchstate}. First, it selects the next action: Research, Refine/Control, Evaluate, or Select/Stop (Algorithm~\ref{alg:agent-research}). This determines whether the available evidence calls for further investigation, a design or control intervention, direct physical evaluation, or termination.
 
-If it selects Research, it constructs $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$: the physical mechanism to investigate, the structural or control factors to vary, the physical quantities to observe, and the state and control treatment under which their influence is assessed. The resulting action is $a_k=\operatorname{Research}(R_k)$, with $R_k\in\mathcal R_\Gamma(\tau,x_k)$. Thus, the Agent selects a candidate-specific physical question as part of its action, rather than invoking an unspecified analysis.
+If it selects Research, it constructs $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$: the physical mechanism to investigate, the structural or control factors to vary, the physical quantities to observe, and the state and control treatment under which their influence is assessed. The resulting action is $a_k=\operatorname{Research}(R_k)$, with $R_k\in\mathcal R_\Gamma(\tau,x_k)$.
 
-PPRP resolves that question into explicit mathematical semantics and checks compatibility with the registered model. The Differentiation Router then selects an applicable numerical implementation, which executes deterministically and returns evidence for the next Agent decision. Algorithm~\ref{alg:agent-research} expresses this separation between research decisions, problem formulation, and mathematical execution.
+PPRP projects the selected intent into an executable mathematical problem, after which the Differentiation Router selects the corresponding numerical implementation. The resulting evidence is returned to the Main Agent to inform the next research or design decision.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed research and structure--control co-design}
@@ -63,8 +63,6 @@ Together, these bindings compile the Parameterized Physical Research Problem:
 \end{equation}
 where $h_k$ retains the physical hypothesis associated with the investigation and its returned evidence. The resolved sets $\tilde{\mathcal I}_k$ and $\tilde{\mathcal O}_k$ bind the selected design factors and observables to the current candidate; $\mathcal F_k$ is the corresponding physical model, $\chi_k$ specifies the operating context, and $\Psi_{\sigma_k}$ defines the mathematical problem induced by the selected semantics.
 
-The harness validates the candidate--model--semantics compatibility, dispatches the PPRP to a compatible deterministic backend, and returns the resulting mathematical evidence to the Main Agent.
-
 \subsection{Connecting Mechanism Sensitivity to Task Capability}
 \label{subsec:mathematical-research}
 The $\operatorname{Analyze}$ step answers the research question selected by the Main Agent under an explicit state and control treatment:
@@ -89,7 +87,7 @@ M0 evaluates a hypothesis-specific indicator $m_h(d;\chi)$ and its local sensiti
 S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}.
 \label{eq:m0-sensitivity}
 \end{equation}
-For tendon-constrained tip suppression, this sensitivity identifies routing or geometric directions that reduce tip-motion freedom, with $r_{\mathrm{load}}(d;\chi)\geq r_{\min}$ preserving deformation freedom near the load. These local kinematic indicators characterize admissible motion directions. The actual loaded response also depends on reduced tangent stiffness and the coupling of the applied load to those directions. Appendix~\ref{app:mathematical-details} relates the mechanism indicators to the loaded response through reduced compliance.
+For tendon-constrained tip suppression, this sensitivity identifies routing or geometric directions that reduce tip-motion freedom, with $r_{\mathrm{load}}(d;\chi)\geq r_{\min}$ preserving deformation freedom near the load. Together with reduced tangent stiffness and load coupling, these indicators characterize the resulting spatial compliance.
 
 \paragraph{M1: Fixed-input task-residual sensitivity}
 Holding $U_0$ fixed, M1 evaluates the task-residual sensitivity
@@ -97,7 +95,6 @@ Holding $U_0$ fixed, M1 evaluates the task-residual sensitivity
 S^{\mathrm{M1}}_{\tau,ij}=\left.\frac{\partial g_{\tau,i}(d,U)}{\partial d_j}\right|_{U=U_0}.
 \label{eq:m1}
 \end{equation}
-This sensitivity isolates the direct structural effect and provides a reference for comparison with the task-capability sensitivity with control adaptation or equilibrium re-solution in M2.
 
 \paragraph{M2: Task-capability sensitivity with control adaptation or equilibrium re-solution}
 M2 evaluates $V_{\mathcal Q_\tau}$ in~\eqref{eq:multi-capability}, with admissible control adapted for each active condition and equilibrium re-solved for each passive condition. The corresponding local sensitivity is
@@ -105,14 +102,14 @@ M2 evaluates $V_{\mathcal Q_\tau}$ in~\eqref{eq:multi-capability}, with admissib
 S_j^{\mathrm{M2}}=\frac{\dd V_{\mathcal Q_\tau}(d)}{\dd d_j}.
 \label{eq:m2-sensitivity}
 \end{equation}
-The maximum condition-wise violation identifies the task-limiting conditions on the shared structure, and its sensitivity guides structural changes toward feasibility across the required conditions. Active-condition sensitivities account for task constraints and design-dependent actuator limits; passive-condition sensitivities follow the equilibrium response. Appendix~\ref{app:mathematical-details} gives the condition-wise derivatives and their aggregation.
+The maximum condition-wise violation identifies the task-limiting conditions on the shared structure, and its sensitivity guides structural changes toward feasibility across the required conditions.
 
 % Queue the upcoming portfolio floats one page ahead in two-column layout.
 \input{figures/fig02_task_portfolio}
 \input{tables/table1_family_summary}
 
 \paragraph{M3: Closed-loop performance sensitivity}
-M3 provides the supported semantics for closed-loop investigation. With joint variables $z_{\mathrm{cl}}=(d,\theta)$, it evaluates
+M3 evaluates the joint influence of morphology and feedback parameters on closed-loop task performance. With joint variables $z_{\mathrm{cl}}=(d,\theta)$, it evaluates
 \begin{equation}
 \begin{aligned}
 J_\tau^{\mathrm{cl}}(d,\theta;\mathcal M_{\mathrm{hi}})
@@ -123,18 +120,16 @@ S_j^{\mathrm{M3}}&=\frac{\partial J_\tau^{\mathrm{cl}}(d,\theta;\mathcal M_{\mat
 \end{equation}
 Here $y_{0:N}$ is the closed-loop trajectory under the high-fidelity physical execution model $\mathcal M_{\mathrm{hi}}$ selected by the investigation, and $\mathcal J_\tau$ is the task performance functional. Changes in morphology or controller parameters alter both the state trajectory and the feedback-generated inputs, so the sensitivity follows the full closed-loop execution model. It guides joint structural and controller refinement for tracking and disturbance recovery.
 
-The Differentiation Router in Fig.~\ref{fig:research-framework} selects a compatible mathematical implementation for the response defined by the \PPRP{} and its bound model. It uses explicit differentiation for differentiable response maps, implicit differentiation for regular equilibrium or optimality systems, optimal-value sensitivity for parameterized optimization values, and perturbation analysis for model responses to parameter changes~\cite{bonnans2000perturbation,nocedal2006numerical}. These implementations provide the sensitivities needed to investigate structural influence under the selected analysis semantics. Appendix~\ref{app:mathematical-details} gives the numerical formulations and applicability conditions.
+The Differentiation Router in Fig.~\ref{fig:research-framework} selects a compatible mathematical implementation for the response defined by the \PPRP{} and its bound model. It uses explicit differentiation for differentiable response maps, implicit differentiation for regular equilibrium or optimality systems, optimal-value sensitivity for parameterized optimization values, and perturbation analysis for model responses to parameter changes~\cite{bonnans2000perturbation,nocedal2006numerical}. Appendix~\ref{app:mathematical-details} gives the numerical formulations and applicability conditions.
 
 \subsection{Updating Structure and Control}
 \label{subsec:structure-control-refinement}
 
 The Main Agent uses the research evidence to choose which structural variables to modify, which to retain, and whether the next intervention should instead adapt control. It can revise a discrete structure or its parameterization when the current design space does not expose the relevant physical change, or continue investigating before committing to an update. These decisions determine the variables, constraints, and control treatment of the ensuing refinement.
 
-A deterministic compiler instantiates the selected discrete morphology changes, and numerical optimizers update the chosen continuous parameters and control variables within their admissible domains. Independent physical evaluation then checks the revised candidate against the frozen task contract. The Main Agent uses the returned evidence to retain the candidate, revise its hypothesis, or select further research.
+A deterministic compiler instantiates discrete structural changes, while numerical optimizers update the selected continuous design and control variables. Independent physical evaluation then provides the evidence for retaining the candidate or initiating the next research iteration.
 
-\subsection{Persistent Research Harness}
+\subsection{Research Continuity Across Design Iterations}
 \label{subsec:research-continuity-method}
 
-Each research record links the physical hypothesis and candidate-specific PPRP to its mathematical evidence, subsequent design decision, and independent physical evaluation. These links preserve the provenance and applicability conditions of the investigation.
-
-Knowledge retains reusable physical relationships and design rationales; Skill retains reusable research and validation methods. Source-linked interpretation and retrieval make the supporting records available to subsequent investigations, with their evaluation protocols given in Appendix~\ref{app:architecture-ablations}.
+Each research record links a physical hypothesis and its candidate-specific mathematical formulation to the resulting evidence, subsequent design decision, and independent physical evaluation. Knowledge retains reusable physical relationships and design rationales, while Skill retains reusable research and validation procedures. These records allow subsequent investigations to build on both prior findings and the procedures that produced them.
