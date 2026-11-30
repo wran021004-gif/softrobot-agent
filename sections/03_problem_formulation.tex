@@ -1,7 +1,7 @@
 \section{Problem Formulation: Coupled Search over Design and Investigation Spaces}
 \label{sec:formulation}
 
-Autonomous structure--control co-design involves two coupled spaces. The \textbf{design space} specifies what can change in the robot, including morphology, materials, actuation layout, assembly, and controller parameters. The \textbf{investigation space} specifies what physical relationships should be examined, including mechanism hypotheses, parameter groups, observables, and the mathematical responses under different control treatments. Mathematical and physical evidence connects these spaces: investigations explain how a candidate behaves, and their findings guide subsequent design decisions.
+Autonomous structure--control co-design involves two coupled spaces. The \textbf{design space} contains candidate structures and control configurations, including morphology, materials, actuation layout, assembly, and controller parameters. The \textbf{investigation space} contains candidate-specific physical questions and executable investigations, specified through mechanism hypotheses, parameter groups, observables, and control treatments. Task-performance evidence establishes whether a candidate meets its requirements, while mechanism-level evidence connects design factors to physical responses and guides subsequent design decisions.
 
 \subsection{Design Space and Task Capability}
 \label{subsec:design-capability}
@@ -44,10 +44,10 @@ V_{\mathcal Q_\tau}(d)=\max_{c\in\mathcal Q_\tau}v_c(d).
 \end{equation}
 This formulation captures the trade-off between structural properties and condition-dependent control or equilibrium responses. Feasibility discovery seeks a shared morphology with $V_{\mathcal Q_\tau}(d)\leq0$.
 
-\subsection{Investigation Space and Physical Evidence}
+\subsection{Investigation Space and Mechanism-Level Evidence}
 \label{subsec:investigation-space}
 
-For a current candidate $x=(d,\theta)$, the investigation space contains the physical questions that can be formulated using the registered model and observable definitions:
+For a current candidate $x=(d,\theta)$, the investigation space contains candidate-specific physical questions that can be compiled into executable investigations using the registered model and observable definitions:
 \begin{equation}
 \begin{aligned}
 \mathcal R_\Gamma(\tau,x)=\Bigl\{&(h,\mathcal I,\mathcal O,\sigma)\;\Bigm|\\
@@ -62,12 +62,12 @@ An investigation produces mathematical evidence
 e^{\mathrm{math}}=\operatorname{Analyze}\bigl(\operatorname{PPRP}(\tau,x,R;\Gamma)\bigr),
 \label{eq:mathematical-evidence}
 \end{equation}
-which may include physical sensitivities, equilibrium responses, optimal task capability, and solver diagnostics. Independent physical evaluation produces complementary evidence
+which may include physical sensitivities, equilibrium responses, optimal task capability, and solver diagnostics. Independent physical evaluation produces evaluation records
 \begin{equation}
 e^{\mathrm{phys}}=\operatorname{Evaluate}(\tau,x).
 \label{eq:physical-evidence}
 \end{equation}
-Together, the accumulated evidence $\mathcal E$ connects the investigated physical relationships to the observed task behavior.
+The superscripts identify the sources of these records. Task-performance evidence comprises task metrics and constraint status; mechanism-level evidence relates design factors and control treatments to physical responses, such as deformation transfer, force transmission, and control-adapted capability. Either source can contribute to these roles through the quantities evaluated and the relationships investigated. Together, the accumulated evidence $\mathcal E$ connects task observations to design decisions.
 
 For a selected mathematical response $\Psi_\sigma$, its local sensitivity to a continuous parameter $z_j$ is
 \begin{equation}
@@ -86,4 +86,4 @@ s_k=(\tau,x_k,\mathcal H_k,\mathcal E_k,\mathcal C_k,\mathcal B_k),
 \end{equation}
 where $x_k$ is the current design candidate, $\mathcal H_k$ contains physical hypotheses, $\mathcal E_k$ stores accumulated evidence, $\mathcal C_k$ provides persistent research context, and $\mathcal B_k$ denotes the remaining research budget.
 
-The current candidate determines which physical investigations are relevant, while the resulting evidence guides subsequent changes to the structure, control, or physical hypotheses. This bidirectional relationship establishes the coupling between design and investigation search.
+The current candidate determines which physical investigations are relevant, while the resulting mechanism-level evidence guides subsequent changes to the structure, control, or physical hypotheses. This bidirectional relationship establishes the coupling between design and investigation search.

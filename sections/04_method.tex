@@ -1,16 +1,16 @@
 \section{Method: Research-Directed Co-Design}
 \label{sec:method}
 
-PRIME-Soft realizes coupled search over design and investigation spaces through an agent-directed research loop. Fig.~\ref{fig:research-framework} presents the system architecture, while Algorithm~\ref{alg:agent-research} formalizes the decision process. The Main Agent coordinates two coupled activities: investigating physical relationships and updating the structure--control candidate. Mathematical analysis and independent physical evaluation provide the evidence that connects these activities.
+PRIME-Soft realizes coupled search over design and investigation spaces through an agent-directed research loop. Fig.~\ref{fig:research-framework} presents the system architecture, while Algorithm~\ref{alg:agent-research} formalizes the decision process. The Main Agent coordinates two coupled activities: investigating physical relationships and updating the structure--control candidate. Task-performance evidence identifies unmet requirements, while mechanism-level evidence guides the structural or control changes considered in response.
 
 \subsection{Agent-Directed Research Loop}
 \label{subsec:overall-framework}
 
 At each iteration, the Main Agent considers the current candidate, physical hypotheses, accumulated evidence, and available research context. It selects among four actions: Research, Refine/Control, Evaluate, and Select/Stop (Algorithm~\ref{alg:agent-research}).
 
-Research investigates a physical relationship that can influence the next design decision. Refine/Control updates morphology or controller parameters using the available evidence. Evaluate obtains an independent physical response, while Select/Stop determines whether to retain a candidate or conclude the search.
+Research investigates a physical relationship that can influence the next design decision. Refine/Control updates morphology or controller parameters using the available evidence. Evaluate obtains task-performance evidence through independent physical evaluation, while Select/Stop determines whether to retain a candidate or conclude the search.
 
-At each iteration, the Main Agent selects an action according to the current candidate, accumulated evidence, and unresolved research questions. Research invokes PPRP to obtain candidate-specific mathematical evidence; Refine/Control updates the candidate; Evaluate tests its physical response; and Select/Stop retains a verified solution. Section~\ref{subsec:structure-control-refinement} explains how the resulting evidence guides subsequent design decisions.
+At each iteration, the Main Agent selects an action according to the current candidate, accumulated evidence, and unresolved research questions. Research invokes PPRP to investigate candidate-specific physical relationships and obtain mechanism-level evidence; Refine/Control updates the candidate; Evaluate tests its physical response; and Select/Stop retains a verified solution. Section~\ref{subsec:structure-control-refinement} explains how the resulting evidence guides subsequent design decisions.
 
 \begin{algorithm}[!t]
 \caption{Main-Agent-directed coupled search over design and investigation spaces.}
@@ -35,7 +35,7 @@ At each iteration, the Main Agent selects an action according to the current can
   \State $s_{k+1}\gets\operatorname{Update}(s_k,a_k,x_{k+1},e_k^{\mathrm{math}},e_k^{\mathrm{phys}})$; $k\gets k+1$
 \EndWhile
 \State $x^\star\gets\operatorname{Selected}(s_k)$ (or $\varnothing$); $o^\star\gets\texttt{not\_completed}$
-\If{$x^\star\neq\varnothing$ and physical evidence in $\mathcal E_k$ verifies all required conditions for $x^\star$}
+\If{$x^\star\neq\varnothing$ and task-performance evidence from independent evaluation in $\mathcal E_k$ verifies all required conditions for $x^\star$}
   \State $o^\star\gets\texttt{accepted}$
 \EndIf
 \State \Return $x^\star,\quad\mathcal E^\star=\mathcal E_k,\quad o^\star$
@@ -57,7 +57,7 @@ PPRP translates this intent into a candidate-specific mathematical problem throu
 \end{itemize}
 The resulting problem contains the selected parameters and observables, the bound physical model, the operating context, and the mathematical response. These bindings connect the Main Agent's physical reasoning to executable analysis while preserving the relationship between the research question and the current candidate.
 
-\subsection{Mathematical Analysis and Physical Evidence}
+\subsection{Mathematical Analysis and Mechanism-Level Evidence}
 \label{subsec:mathematical-research}
 
 PPRP determines which physical responses and parameter sensitivities are relevant to the selected investigation. PRIME-Soft organizes the available analyses into four complementary semantics, summarized in Table~\ref{tab:analysis-semantics}.
@@ -109,16 +109,16 @@ For passive fixed-payout conditions, parameter sensitivity is obtained by differ
 
 M0 identifies structural directions that favor a hypothesized mechanism, while M2 evaluates their effect on attainable task capability. M1 and M3 provide complementary fixed-input and closed-loop perspectives.
 
-The Differentiation Router selects the appropriate mathematical implementation, including explicit differentiation, implicit differentiation, optimal-value sensitivity, and perturbation-based analysis~\cite{bonnans2000perturbation,nocedal2006numerical}. The resulting Mathematical Evidence records the evaluated quantities, parameter sensitivities, operating conditions, and numerical outcomes. Key mathematical relations are provided in Appendix~\ref{app:mathematical-details}.
+The Differentiation Router selects the appropriate mathematical implementation, including explicit differentiation, implicit differentiation, optimal-value sensitivity, and perturbation-based analysis~\cite{bonnans2000perturbation,nocedal2006numerical}. The resulting mathematical records retain evaluated quantities, parameter sensitivities, operating conditions, and numerical outcomes, supporting mechanism-level evidence about the investigated relationships. Key mathematical relations are provided in Appendix~\ref{app:mathematical-details}.
 
 \subsection{Evidence-Guided Design and Physical Evaluation}
 \label{subsec:structure-control-refinement}
 
-Mathematical evidence guides the next design decision by revealing which physical relationships improve, which task constraints remain limiting, and whether a structural change should be retained or accompanied by control adaptation.
+Mechanism-level evidence guides the next design decision by revealing which physical relationships improve, which task constraints remain limiting, and whether a structural change should be retained or accompanied by control adaptation.
 
 If a mechanism indicator improves without a corresponding improvement in task capability, the Main Agent revisits the physical hypothesis or investigates the remaining task constraints. A structural change that improves attainable capability despite an unfavorable response under inherited inputs can be retained with adapted control. If task constraints remain limiting after control adaptation, the agent investigates additional structural factors.
 
-Independent physical evaluation then tests the resulting candidate against the task contract and supplies complementary Physical Evidence. The Reporter interprets the numerical records in terms of their physical meaning and relationships to the proposed mechanism. The Main Agent uses this interpretation together with the underlying evidence to select subsequent research and design actions.
+Independent physical evaluation then tests the resulting candidate against the task contract and supplies task-performance evidence. The Reporter interprets task-performance evidence alongside the mechanism-level evidence from the selected investigations. The Main Agent uses this interpretation together with the underlying evidence to select subsequent research and design actions.
 
 \subsection{Persistent Research Harness}
 \label{subsec:research-continuity-method}
@@ -129,4 +129,4 @@ The persistent research harness accumulates research assets that inform subseque
 
 \textbf{Skill} represents accumulated investigative know-how: experience in formulating physical hypotheses, selecting observables and mathematical analyses, interpreting evidence, and choosing subsequent research directions.
 
-The harness preserves the relationships among tasks, candidates, physical hypotheses, mathematical investigations, evidence, design decisions, and physical outcomes. Relevant Knowledge and Skill inform subsequent Main Agent decisions, allowing established physical findings to guide new investigations and accumulated research experience to improve the selection and interpretation of analyses. Hierarchical context provides access to these research assets at different levels of detail, while the Reporter supplies source-linked interpretations of completed investigations.
+The harness preserves the relationships among tasks, candidates, physical hypotheses, mathematical investigations, mechanism-level evidence, design decisions, and task-performance evidence from physical evaluation. Relevant Knowledge and Skill inform subsequent Main Agent decisions, allowing established physical findings to guide new investigations and accumulated research experience to improve the selection and interpretation of analyses. Hierarchical context provides access to these research assets at different levels of detail, while the Reporter supplies source-linked interpretations of completed investigations.

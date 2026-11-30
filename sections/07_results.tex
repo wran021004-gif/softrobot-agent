@@ -13,7 +13,7 @@ For Impact Recovery, an equilibrium-referenced discrete LQR controller with boun
 \subsection{Evidence-Guided Physical Design Decisions}
 \label{subsec:process-dissection}
 
-Figure~\ref{fig:agent-directed-research} presents three representative research episodes in which the Main Agent redirects its investigation according to the physical meaning of the current evidence: revisiting a deformation mechanism, adapting control to a modified morphology, and shifting from motion accuracy to actuator feasibility.
+Figure~\ref{fig:agent-directed-research} presents three representative research episodes in which the Main Agent connects task-performance evidence to mechanism-level evidence that redirects its investigation: revisiting a deformation mechanism, adapting control to a modified morphology, and shifting from motion accuracy to actuator feasibility.
 
 \input{figures/fig03_agent_directed_research}
 
@@ -22,7 +22,7 @@ For the initial three-segment candidate, the local kinematic prediction gave a t
 
 \input{figures/fig04_mathematical_research}
 
-The tendon-length Jacobian relates routing geometry to admissible deformation directions, while the loaded-equilibrium response captures how backbone compliance redistributes deformation under finite loading. Together, these analyses directed structural refinement toward guide placement and tendon-span length, which shape the load-transfer path, before tuning material stiffness. Following these geometric changes, sensitivity analysis of Young's modulus revealed the trade-off between distal suppression and retained local compliance (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus reduced both tip motion and loaded-point displacement. The selected material setting balances these effects. The final nine-segment morphology retains more than 11~mm of loaded-point displacement while achieving a maximum tip-to-loaded-point ratio of 0.1093 across ten signed-load conditions, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}). Implicit sensitivities agree with re-solved finite differences, with a maximum relative discrepancy of 0.1191\%, supporting their use in material refinement.
+Mechanism-level evidence from the tendon-length Jacobian relates routing geometry to admissible deformation directions, while the loaded-equilibrium response captures how backbone compliance redistributes deformation under finite loading. Together, these analyses directed structural refinement toward guide placement and tendon-span length, which shape the load-transfer path, before tuning material stiffness. Following these geometric changes, sensitivity analysis of Young's modulus revealed the trade-off between distal suppression and retained local compliance (Fig.~\ref{fig:mathematical-research}(A)). Increasing the modulus reduced both tip motion and loaded-point displacement. The selected material setting balances these effects. The final nine-segment morphology retains more than 11~mm of loaded-point displacement while achieving a maximum tip-to-loaded-point ratio of 0.1093 across ten signed-load conditions, below the 0.30 acceptance threshold (Fig.~\ref{fig:phs2d-mechanism}). Implicit sensitivities agree with re-solved finite differences, with a maximum relative discrepancy of 0.1191\%, supporting their use in material refinement.
 
 \begin{figure}[!htbp]
 \centering
