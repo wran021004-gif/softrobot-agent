@@ -13,7 +13,7 @@ For Impact Recovery, an equilibrium-referenced discrete LQR controller with boun
 \subsection{Evidence-Guided Physical Design Decisions}
 \label{subsec:process-dissection}
 
-Figure~\ref{fig:agent-directed-research} presents three representative research episodes in which the Main Agent connects task-performance evidence to mechanism-level evidence that redirects its investigation: revisiting a deformation mechanism, adapting control to a modified morphology, and shifting from motion accuracy to actuator feasibility.
+Figure~\ref{fig:agent-directed-research} illustrates three research episodes in which mechanism-level investigations redirect design refinement: diagnosing load-dependent deformation, adapting control to a modified morphology, and addressing actuator feasibility during trajectory tracking.
 
 \input{figures/fig03_agent_directed_research}
 
@@ -39,7 +39,7 @@ Figure~\ref{fig:mathematical-research}(B) compares the original morphology with 
 \paragraph{Figure-eight Tracking: from trajectory accuracy to actuation feasibility}
 The initial rollout satisfies the trajectory-tracking requirement but violates the lower tendon-tension bound, with a normalized measure of 1.0005. With motion accuracy already within tolerance, the remaining task bottleneck lies in actuator feasibility. The Main Agent therefore redirects its investigation from trajectory tracking to tendon-force feasibility, examining equilibrium continuation, antagonistic preload, and admissible tension bounds. The resulting analysis leads to an equilibrium-consistent feedforward tension schedule, reducing the normalized lower-tension measure to 0.9529. The resulting trajectory completes the full 22-s, two-cycle evaluation with an RMSE of 0.688~mm and a maximum tracking error of 1.021~mm (Fig.~\ref{fig:agent-directed-research}).
 
-\subsection{Research Continuity and Efficiency}
+\subsection{Research-Asset Contributions}
 \label{subsec:ablation-studies}
 \label{subsec:architecture-ablation}
 
@@ -52,6 +52,9 @@ Reporter-assisted interpretation improves the mean decision-review score from 3.
 Hierarchical context retrieval reduces input-token consumption by 88.34\% during load diagnosis and 80.13\% during parameter tradeoff (Fig.~\ref{fig:research-continuity}(B)). At the parameter-tradeoff checkpoint, hierarchical context surfaces three of the five decision-critical evidence groups, compared with all five under flat context, illustrating the efficiency of selective evidence retrieval.
 
 \input{figures/fig05_research_continuity}
+
+\subsection{Agent Model Comparison}
+\label{subsec:agent-model-comparison}
 
 Under the full Knowledge--Skill configuration, both GPT-5.6 Sol and GPT-6 Astra achieve complete task coverage across the eleven-task portfolio (Table~\ref{tab:model-comparison}). GPT-6 Astra reaches the same coverage with fewer mathematical operations (43 vs.\ 73), physical evaluations (47 vs.\ 81), agent requests (179 vs.\ 305), and input tokens (0.11~M vs.\ 0.29~M). This comparison suggests that agent reasoning capability influences how efficiently accumulated research assets are converted into new investigations and design actions. Knowledge and Skill provide reusable research foundations, while stronger reasoning supports more efficient selection and execution of subsequent research actions.
 
