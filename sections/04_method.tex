@@ -1,7 +1,7 @@
 \section{Method: Research-Directed Co-Design}
 \label{sec:method}
 
-PRIME-Soft realizes coupled search over design and investigation spaces through an agent-directed research loop. Fig.~\ref{fig:research-framework} presents the system architecture, while Algorithm~\ref{alg:agent-research} formalizes the decision process. The Main Agent coordinates two coupled activities: investigating physical relationships and updating the structure--control candidate. Task-performance evidence identifies unmet requirements, while mechanism-level evidence guides the structural or control changes considered in response.
+PRIME-Soft realizes coupled search over design and investigation spaces through an agent-directed research loop. Fig.~\ref{fig:research-framework} presents the system architecture, while Algorithm~\ref{alg:agent-research} formalizes the decision process. The Main Agent coordinates two coupled activities: investigating physical relationships and updating the candidate design. Task-performance evidence identifies unmet requirements, while mechanism-level evidence guides the structural or control changes considered in response.
 
 \subsection{Agent-Directed Research Loop}
 \label{subsec:overall-framework}
@@ -42,7 +42,7 @@ At each iteration, the Main Agent selects an action according to the current can
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Parameterized Physical Research Problems}
+\subsection{Parameterized Physical Research Problem}
 \label{subsec:pprp}
 
 The Main Agent expresses an investigation through the Research Intent defined in Section~\ref{sec:formulation}. It specifies the physical hypothesis, relevant design or control parameters, observables, and analysis semantics.
@@ -125,8 +125,8 @@ Independent physical evaluation then tests the resulting candidate against the t
 
 The persistent research harness accumulates research assets that inform subsequent searches over both spaces.
 
-\textbf{Knowledge} represents accumulated physical understanding: established findings about how morphology, materials, tendon routing, actuation, and loading influence physical responses and task capability.
+\textbf{Accumulated physical Knowledge} comprises established findings about how morphology, materials, tendon routing, actuation, and loading influence physical responses and task capability.
 
-\textbf{Skill} represents accumulated investigative know-how: experience in formulating physical hypotheses, selecting observables and mathematical analyses, interpreting evidence, and choosing subsequent research directions.
+\textbf{Reusable investigative Skill} comprises procedures for formulating physical hypotheses, selecting observables and mathematical analyses, interpreting evidence, and choosing subsequent research directions.
 
 The harness preserves the relationships among tasks, candidates, physical hypotheses, mathematical investigations, mechanism-level evidence, design decisions, and task-performance evidence from physical evaluation. Relevant Knowledge and Skill inform subsequent Main Agent decisions, allowing established physical findings to guide new investigations and accumulated research experience to improve the selection and interpretation of analyses. Hierarchical context provides access to these research assets at different levels of detail, while the Reporter supplies source-linked interpretations of completed investigations.

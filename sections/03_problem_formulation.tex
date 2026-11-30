@@ -1,7 +1,7 @@
 \section{Problem Formulation: Coupled Search over Design and Investigation Spaces}
 \label{sec:formulation}
 
-Autonomous structure--control co-design involves two coupled spaces. The \textbf{design space} contains candidate structures and control configurations, including morphology, materials, actuation layout, assembly, and controller parameters. The \textbf{investigation space} contains candidate-specific physical questions and executable investigations, specified through mechanism hypotheses, parameter groups, observables, and control treatments. Task-performance evidence establishes whether a candidate meets its requirements, while mechanism-level evidence connects design factors to physical responses and guides subsequent design decisions.
+Autonomous structure--control co-design involves two coupled spaces. The \textbf{design space} contains candidate structures and control configurations, including morphology, materials, actuation layout, assembly, and controller parameters. The \textbf{investigation space} contains candidate-specific physical questions and executable investigations, specified through physical hypotheses, parameter groups, observables, and control treatments. Task-performance evidence establishes whether a candidate meets its requirements, while mechanism-level evidence connects design factors to physical responses and guides subsequent design decisions.
 
 \subsection{Design Space and Task Capability}
 \label{subsec:design-capability}
@@ -55,7 +55,7 @@ For a current candidate $x=(d,\theta)$, the investigation space contains candida
 \end{aligned}
 \label{eq:research-intent}
 \end{equation}
-Here, $h$ denotes a physical mechanism hypothesis, $\mathcal I$ selects the design or control parameters to investigate, $\mathcal O$ specifies the physical observables, and $\sigma$ selects the mathematical response and control treatment. The registry $\Gamma$ provides the corresponding parameter definitions, observable implementations, physical models, and supported analysis capabilities.
+Here, $h$ denotes a physical hypothesis, $\mathcal I$ selects the design or control parameters to investigate, $\mathcal O$ specifies the physical observables, and $\sigma$ selects the mathematical response and control treatment. The registry $\Gamma$ provides the corresponding parameter definitions, observable implementations, physical models, and supported analysis capabilities.
 
 An investigation produces mathematical evidence
 \begin{equation}
@@ -84,6 +84,6 @@ At research step $k$, the system maintains the state
 s_k=(\tau,x_k,\mathcal H_k,\mathcal E_k,\mathcal C_k,\mathcal B_k),
 \label{eq:researchstate}
 \end{equation}
-where $x_k$ is the current design candidate, $\mathcal H_k$ contains physical hypotheses, $\mathcal E_k$ stores accumulated evidence, $\mathcal C_k$ provides persistent research context, and $\mathcal B_k$ denotes the remaining research budget.
+where $x_k$ is the current candidate design, $\mathcal H_k$ contains physical hypotheses, $\mathcal E_k$ stores accumulated evidence, $\mathcal C_k$ provides persistent research context, and $\mathcal B_k$ denotes the remaining research budget.
 
 The current candidate determines which physical investigations are relevant, while the resulting mechanism-level evidence guides subsequent changes to the structure, control, or physical hypotheses. This bidirectional relationship establishes the coupling between design and investigation search.
