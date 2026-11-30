@@ -8,7 +8,6 @@ Our experiments are organized to test three questions central to coupled design-
 
 We study autonomous co-design on a parameterized family of base-actuated serial tendon-driven continuum robots, defining a hybrid discrete--continuous design space $\mathcal X=\mathcal D\times\Theta$ over segment count and lengths, cross-sectional geometry, segment-wise Young's modulus, guide-and-anchor tendon routing, assembly parameters, and open- or closed-loop controllers (parameter domains in Appendix~\ref{app:additional-task-outcomes}).
 
-\input{figures/fig02_task_portfolio}
 \input{tables/table1_family_summary}
 
 To probe structure--control coupling across progressively richer physical interactions, the benchmark comprises eleven tasks spanning thirty required test conditions across four groups (Fig.~\ref{fig:task-portfolio} and Table~\ref{tab:family-portfolio}): \emph{Motion Control} (3D reaching, external-load holding, rapid settling, and continuous trajectory tracking), \emph{Tool Operation} (5-DoF tool-axis alignment, payload-bearing timed pose scanning, and spring-button contact regulation), \emph{Adaptability} (cross-task shared morphology and closed-loop impulse recovery), and \emph{Passive Mechanics} (bilateral progressive stiffening and spatial tip-motion suppression in locked-tendon passive structures with zero active motors). Each task enforces a fixed specification $\tau$: one shared morphology must pass all required test conditions of the task, while active conditions admit condition-specific control inputs. Mathematical analyses use a geometric variable-strain (GVS) model with CasADi derivatives for active tasks and a constrained potential-energy equilibrium formulation for passive tasks, whereas independent physical acceptance is evaluated in \MuJoCo{} (task objectives and acceptance criteria in Appendix~\ref{app:additional-task-outcomes}).
@@ -16,7 +15,7 @@ To probe structure--control coupling across progressively richer physical intera
 \subsection{Primary Three-Way Paradigm Comparison}
 \label{subsec:setup-comparisons}
 
-To test whether PRIME-Soft's gains stem from coupled physical inquiry rather than simulation feedback or solver availability alone, we compare three methods under identical task specifications, design spaces, physical models, and \MuJoCo{} evaluators:
+To evaluate the role of structured physical inquiry relative to simulation feedback and direct solver access, we compare three methods under identical task specifications, design spaces, physical models, and \MuJoCo{} evaluators:
 \begin{itemize}
 \item \textbf{LLM-only:} Searches the design space using task specifications and task-performance feedback from \MuJoCo{} rollouts alone.
 \item \textbf{Direct Mathematical Tools:} Grants the agent direct access to the same supported classes of mathematical operations---Jacobian analysis, equilibrium/KKT solving, finite differences, and numerical optimization---without Research Intent formulation or PPRP projection.

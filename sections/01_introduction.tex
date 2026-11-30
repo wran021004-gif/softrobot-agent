@@ -11,26 +11,26 @@ Our key insight is that \textbf{the evidence required to evaluate a robot design
 
 \input{figures/fig01_framework_float}
 
-Motivated by this insight, we formulate autonomous structure--control co-design as a coupled search over design and investigation spaces and introduce PRIME-Soft (PRIME: Projection of Research Intent into Mathematical Execution) to realize research-directed co-design (Fig.~\ref{fig:research-framework}). Rather than searching over designs from task scores alone, PRIME-Soft decides at each stage what physical relationship to investigate: its large language model (LLM)-based Main Agent formulates candidate-specific Research Intents, projects them through Parameterized Physical Research Problems (PPRPs) into executable mathematical analyses, and uses the resulting mechanism-level evidence to guide structural refinement and control adaptation prior to independent physical evaluation. To keep multi-step physical inquiry reliable within each study and cumulative across tasks, a gated persistent research harness verifies step-wise actions, organizes research traces into structured feedback, and accumulates physical Knowledge and reusable investigative Skill.
+Motivated by this insight, we introduce PRIME-Soft (PRIME: Projection of Research Intent into Mathematical Execution), a research-directed framework that formulates autonomous structure--control co-design as a coupled search over design and investigation spaces (Fig.~\ref{fig:research-framework}). Rather than updating candidates from task scores alone, PRIME-Soft alternates between formulating candidate-specific physical investigations to obtain mechanism-level evidence and applying that evidence to refine morphology and control prior to independent physical evaluation, supported by a persistent research harness across iterations and tasks.
 
-We instantiate PRIME-Soft on base-actuated serial tendon-driven continuum robots and evaluate it across eleven tasks spanning thirty required test conditions. PRIME-Soft discovers feasible structure--control solutions for all eleven tasks, compared with two for Direct Mathematical Tools and none for LLM-only design, supporting the value of structured physical inquiry alongside simulation feedback and mathematical tools.
+We instantiate PRIME-Soft on base-actuated serial tendon-driven continuum robots across eleven tasks spanning thirty required test conditions. PRIME-Soft identifies feasible structure--control solutions for all eleven tasks, compared with two for Direct Mathematical Tools and none for LLM-only design, while ablation studies quantify how research assets and structured feedback improve task coverage and investigative efficiency.
 
 The contributions of this work are threefold:\par\nopagebreak[4]
 
 \par\smallskip\noindent
 \begin{samepage}
 \textbf{C1: Coupled search over design and investigation spaces.}\enspace
-We establish a research-directed co-design paradigm that couples candidate search in the design space with hypothesis-driven inquiry in the investigation space, compiling candidate-specific Research Intents via PPRPs into mathematical analyses whose mechanism-level evidence directs structural refinement and control adaptation.
+We formulate autonomous co-design as a coupled search over candidate designs and physical investigations, projecting candidate-specific Research Intents through Parameterized Physical Research Problems (PPRPs) into mathematical analyses whose mechanism-level evidence guides structural refinement and control adaptation.
 \par\end{samepage}
 
 \par\smallskip\noindent
 \begin{samepage}
-\textbf{C2: Gated persistent research harness for sustained inquiry.}\enspace
-We develop a persistent research harness that sustains long-horizon physical research within and across tasks by gating action and acceptance validity, organizing source-linked research traces into multi-resolution feedback, and distilling accumulated physical Knowledge and reusable investigative Skill.
+\textbf{C2: Persistent research harness for sustained inquiry.}\enspace
+We develop a gated research harness that validates step-wise actions, organizes linked research traces into structured feedback, and accumulates physical Knowledge and reusable investigative Skill across tasks.
 \par\end{samepage}
 
 \par\smallskip\noindent
 \begin{samepage}
-\textbf{C3: Autonomous co-design across continuum-robot regimes.}\enspace
-We validate PRIME-Soft across eleven continuum-robot tasks spanning motion control, tool operation, cross-condition adaptability, and passive mechanics, showing how mechanism-level evidence and accumulated research assets unlock feasible co-design across strongly coupled physical regimes.
+\textbf{C3: Autonomous co-design of tendon-driven continuum robots.}\enspace
+We validate PRIME-Soft across eleven continuum-robot tasks spanning motion control, tool operation, adaptability, and passive mechanics, demonstrating how mechanism-level evidence and accumulated research assets resolve strongly coupled co-design problems.
 \par\end{samepage}

@@ -35,7 +35,7 @@ where nonpositive values indicate constraint satisfaction and positive values me
 V_\tau(d)=\inf_{U\in\mathcal U(d)}\max_i g_{\tau,i}(d,U),
 \label{eq:capability}
 \end{equation}
-where $\mathcal U(d)$ is the admissible input set. Physically, $V_\tau(d)$ quantifies the tightest constraint margin attainable once actuation inputs are optimally adapted to morphology $d$ ($V_\tau(d)<0$ guarantees strict feasibility; $V_\tau(d)=0$ requires attainment).
+where $\mathcal U(d)$ is the admissible input set. Physically, $V_\tau(d)$ quantifies the best constraint margin attainable once actuation inputs are adapted to morphology $d$.
 
 When a task spans multiple required test conditions $\mathcal Q_\tau=\mathcal Q_{\mathrm{act}}\cup\mathcal Q_{\mathrm{pass}}$, one shared morphology must satisfy the entire set. Each active condition $c\in\mathcal Q_{\mathrm{act}}$ admits condition-specific inputs with $v_c(d)=V_c(d)$; each locked-tendon passive condition $c\in\mathcal Q_{\mathrm{pass}}$ (with fixed tendon lengths and no active motor input) evaluates the largest residual at the loaded constrained equilibrium $q_c^\star(d,f_c)$ under external load $f_c$ (Appendix~\ref{app:condition-wise-capability}). The shared-morphology capability is
 \begin{equation}
@@ -67,12 +67,12 @@ including parameter sensitivities, loaded equilibria, control-adapted capability
 e^{\mathrm{phys}}=\operatorname{Evaluate}(\tau,x).
 \label{eq:physical-evidence}
 \end{equation}
-The superscripts distinguish evidence sources, whereas task-performance and mechanism-level describe evidence roles. Task-performance evidence reports task metrics and constraint status; mechanism-level evidence relates design factors and control treatments to physical responses. Both mathematical analyses and independent physical evaluations can contribute to either role, depending on the quantities evaluated and relationships examined. For a selected response $\Psi_\sigma$, its local sensitivity to a continuous parameter $z_j$ within a fixed discrete topology is
+Independent evaluation supplies task-performance evidence on whether and under which conditions $x$ satisfies $\tau$, whereas mathematical analyses interpreted alongside physical rollouts supply mechanism-level evidence linking design parameters and control treatments to physical responses. For a selected response $\Psi_\sigma$, its local sensitivity to a continuous parameter $z_j$ within a fixed discrete topology is
 \begin{equation}
-\mathsf S_j^{(\sigma)}=\frac{\partial\Psi_\sigma}{\partial z_j},
+S_j^{(\sigma)}=\frac{\partial\Psi_\sigma}{\partial z_j},
 \label{eq:conditioned-sensitivity}
 \end{equation}
-differentiating with respect to structural parameters in mechanism and capability analyses or joint parameters $(d,\theta)$ in closed-loop co-design.
+with $z_j$ ranging over structural parameters in mechanism and capability analyses or joint parameters $(d,\theta)$ in closed-loop co-design.
 
 \subsection{Coupled Search Formulation}
 \label{subsec:research-directed-formulation}

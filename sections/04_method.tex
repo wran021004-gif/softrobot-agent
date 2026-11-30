@@ -1,25 +1,25 @@
 \section{Method: Research-Directed Co-Design}
 \label{sec:method}
 
-PRIME-Soft realizes coupled search over design and investigation spaces through research-directed co-design (Fig.~\ref{fig:research-framework}; Algorithm~\ref{alg:agent-research}), alternating between targeted physical inquiry and evidence-guided design updates.
+PRIME-Soft realizes coupled search over design and investigation spaces through an iterative research loop (Fig.~\ref{fig:research-framework}; Algorithm~\ref{alg:agent-research}) that alternates between candidate-specific physical inquiry and evidence-guided design updates.
 
 \subsection{Agent-Directed Research Loop}
 \label{subsec:overall-framework}
 
-At iteration $k$, given state $s_k$, the Main Agent selects among four actions (Algorithm~\ref{alg:agent-research}): \texttt{Research}$(R_k)$ (top pathway in Fig.~\ref{fig:research-framework}), \texttt{Refine/Control} and \texttt{Evaluate} (forming the bottom Design \& Physical Validation pathway), and \texttt{Select/Stop}. Action selection follows causal resolution: \texttt{Research} is invoked when task-performance failures leave the governing physical mechanism or parameter trade-off ambiguous; \texttt{Refine/Control} converts established mechanism-level evidence into topological edits, continuous parameter tuning, or controller adaptation; \texttt{Evaluate} tests the updated candidate in independent physics simulation across all required test conditions; and \texttt{Select/Stop} concludes the search once independent evaluation verifies full task satisfaction (or budgets $\mathcal B_k$ expire).
+At step $k$, conditioned on state $s_k$, the Main Agent chooses among four actions (Algorithm~\ref{alg:agent-research}): \texttt{Research}$(R_k)$ when task failures leave the limiting physical mechanism or parameter trade-off unresolved; \texttt{Refine/Control} when mechanism-level evidence supports a topological edit, parameter update, or controller adaptation; \texttt{Evaluate} to test the updated candidate in independent \MuJoCo{} simulation across $\mathcal Q_\tau$; and \texttt{Select/Stop} once all required test conditions are verified or budgets $\mathcal B_k$ expire.
 
 \begin{algorithm}[!t]
-\caption{Main-Agent-directed coupled search over design and investigation spaces.}
+\caption{Coupled search over design and investigation spaces.}
 \label{alg:agent-research}
 \fontsize{9}{11}\selectfont
 \begin{algorithmic}[1]
-\Require $\tau,\ x_0$ (possibly empty), $\Gamma,\ \mathcal B_0$
-\Ensure $x^\star$ (possibly empty), $\mathcal E^\star$, outcome $o^\star$
-\State $k\gets0;\ s_0\gets(\tau,x_0,\varnothing,\varnothing,\operatorname{Retrieve}(\tau,\mathcal K,\mathcal S),\mathcal B_0)$
-\While{budget remains and study is active}
+\Require $\tau,\ x_0,\ \Gamma,\ \mathcal B_0,\ (\mathcal K,\mathcal S)$
+\Ensure Selected design $x^\star$, evidence $\mathcal E^\star$, status $o^\star$
+\State $k\gets0;\ s_0\gets\operatorname{Initialize}(\tau,x_0,\Gamma,\mathcal B_0,\mathcal K,\mathcal S)$
+\While{budget $\mathcal B_k$ remains}
   \State $a_k\gets\operatorname{MainAgent}(s_k)$
   \State \textbf{if} $a_k$ is Select/Stop \textbf{then} record decision; \textbf{break}
-  \State $x_{k+1}\gets x_k,\quad e_k^{\mathrm{math}},e_k^{\mathrm{phys}}\gets\varnothing$
+  \State $x_{k+1}\gets x_k;\quad e_k^{\mathrm{math}},e_k^{\mathrm{phys}}\gets\varnothing$
   \If{$a_k=\operatorname{Research}(R_k)$}
     \State $\mathcal P_k\gets\operatorname{PPRP}(\tau,x_k,R_k;\Gamma)$
     \State $e_k^{\mathrm{math}}\gets\operatorname{Analyze}(\mathcal P_k;\mathcal B_k)$
@@ -28,31 +28,31 @@ At iteration $k$, given state $s_k$, the Main Agent selects among four actions (
   \ElsIf{$a_k$ is Evaluate}
     \State $e_k^{\mathrm{phys}}\gets\operatorname{Evaluate}(\tau,x_k)$
   \EndIf
-  \State $s_{k+1}\gets\operatorname{Update}(s_k,a_k,x_{k+1},e_k^{\mathrm{math}},e_k^{\mathrm{phys}})$; $k\gets k+1$
+  \State $s_{k+1}\gets\operatorname{Update}(s_k,a_k,x_{k+1},e_k^{\mathrm{math}},e_k^{\mathrm{phys}})$
+  \State $k\gets k+1$
 \EndWhile
-\State $x^\star\gets\operatorname{Selected}(s_k)$ (or $\varnothing$); $o^\star\gets\texttt{not\_completed}$
-\If{$x^\star\neq\varnothing$ and task-performance evidence from independent evaluation in $\mathcal E_k$ verifies all required conditions for $x^\star$}
-  \State $o^\star\gets\texttt{accepted}$
-\EndIf
-\State \Return $x^\star,\quad\mathcal E^\star=\mathcal E_k,\quad o^\star$
+\State $x^\star\gets\operatorname{Selected}(s_k);\quad\mathcal E^\star\gets\mathcal E_k$
+\State $o^\star\gets\operatorname{Pass}_\tau(x^\star,\mathcal E_k)\ ?\ \texttt{accepted}:\texttt{stopped}$
+\State \Return $x^\star,\ \mathcal E^\star,\ o^\star$
 \end{algorithmic}
 \end{algorithm}
+
+Initialization retrieves relevant Knowledge and Skill into $\mathcal C_0$; $\operatorname{Pass}_\tau$ requires a selected candidate with independent evaluation verifying every required condition.
 
 \subsection{Parameterized Physical Research Problem}
 \label{subsec:pprp}
 
-Constructing raw solver calls directly from language reasoning is fragile when robot morphology evolves, as segment counts, admissible parameter ranges, tendon constraints, and operating points change from candidate to candidate. PPRP bridges the investigation and design spaces by projecting a Research Intent $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$ onto the current candidate $x_k$ under registry $\Gamma$ through three bindings:
+As morphology evolves, segment counts, parameter bounds, and active tendon constraints change across candidates, making ad hoc solver calls prone to model mismatch. PPRP compiles a Research Intent $R_k=(h_k,\mathcal I_k,\mathcal O_k,\sigma_k)$ onto candidate $x_k$ under registry $\Gamma$ via three bindings:
 \begin{itemize}
-\item \textbf{Hypothesis-to-observable binding} maps the hypothesized physical mechanism $h_k$ to model-consistent observables $\tilde{\mathcal O}_k$ evaluated under condition context $\chi_k$ (loading, target pose, or trajectory).
-\item \textbf{Parameter-to-model binding} resolves $\mathcal I_k$ into admissible structural or controller parameters $\tilde{\mathcal I}_k$ of $x_k$, preserving current segment topology, geometric bounds, and routing dependencies in the bound physical model.
-\item \textbf{Semantics-to-problem binding} maps $\sigma_k\in\{\text{M0, M1, M2, M3}\}$ to the corresponding governing equations, control treatment, and mathematical response $\Psi_{\sigma_k}$.
+\item \textbf{Hypothesis-to-observable ($h_k\mapsto\tilde{\mathcal O}_k$):} maps the hypothesized mechanism to model observables under operating context $\chi_k$.
+\item \textbf{Parameter-to-model ($\mathcal I_k\mapsto\tilde{\mathcal I}_k,\mathcal F_k$):} resolves investigated factors into admissible parameters of $x_k$'s bound physical model $\mathcal F_k$.
+\item \textbf{Semantics-to-problem ($\sigma_k\mapsto\Psi_{\sigma_k}$):} specifies the governing equations, control treatment, and response functional.
 \end{itemize}
-Together, these bindings ensure that each mathematical analysis addresses the registered mechanics and constraint set of candidate $x_k$.
 
 \subsection{Mathematical Analysis and Mechanism-Level Evidence}
 \label{subsec:mathematical-research}
 
-PPRP determines which physical responses and parameter sensitivities are relevant to the selected investigation. PRIME-Soft organizes the available analyses into four complementary semantics, summarized in Table~\ref{tab:analysis-semantics}.
+PRIME-Soft organizes mathematical investigations into four semantics (Table~\ref{tab:analysis-semantics}):
 
 \begin{table}[t]
 \centering
@@ -75,42 +75,29 @@ How do morphology and controller parameters jointly affect closed-loop task perf
 \end{tabularx}
 \end{table}
 
-\paragraph{M0: Mechanism sensitivity} M0 evaluates whether continuous structural parameters $d_j$ physically favor a hypothesized deformation or force-transmission mechanism under context $\chi$:
-\begin{equation}
-S_j^{\mathrm{M0}}=\frac{\partial m_h(d;\chi)}{\partial d_j}.
-\label{eq:m0-sensitivity}
-\end{equation}
-Physically, $m_h$ characterizes intrinsic structural behavior before full trajectory optimization---for example, quantifying how guide placement and tendon routing shape the tendon-constrained deformation null space $Z_{\mathcal A}$ so proximal load deflection is decoupled from distal tip motion (Appendix~\ref{app:mechanism-indicators}).
+\paragraph{M0: Mechanism sensitivity} Evaluates $S_j^{\mathrm{M0}}=\partial m_h(d;\chi)/\partial d_j$ for a hypothesis-specific physical indicator $m_h$---for instance, quantifying how guide placement and routing shape the tendon-constrained deformation null space $Z_{\mathcal A}$ to decouple distal tip motion from proximal load deflection (Appendix~\ref{app:mechanism-indicators}).
 
-\paragraph{M1: Fixed-input response} M1 evaluates $\partial g_{\tau,i}(d,U_0)/\partial d_j$ while holding unadapted prior control inputs $U_0$ fixed. Physically, M1 isolates pure structural perturbation effects and reveals actuation mismatch: if altering cross-section or routing radius worsens task residuals under $U_0$, the result motivates checking whether changed stiffness or tendon moment arms have made the prior inputs unsuitable before rejecting the morphology.
+\paragraph{M1: Fixed-input response} Evaluates $\partial g_{\tau,i}(d,U_0)/\partial d_j$ under unadapted prior inputs $U_0$, isolating direct structural effects and motivating checks of whether altered stiffness or tendon moment arms $J_\ell^\top$ have rendered prior inputs unsuitable.
 
-\paragraph{M2: Control-adapted capability} For active test conditions $c\in\mathcal Q_{\mathrm{act}}$, M2 differentiates attainable capability after admissible control re-optimization:
-\begin{equation}
-S_j^{\mathrm{M2}}=\frac{\partial V_c(d)}{\partial d_j},\qquad c\in\mathcal Q_{\mathrm{act}}.
-\label{eq:m2-sensitivity}
-\end{equation}
-Via the envelope relation (Appendix~\ref{app:condition-wise-capability}), $S_j^{\mathrm{M2}}$ weights structural derivatives by the multipliers of limiting task constraints and saturated tension bounds, identifying local structural directions that can improve capability once control is adapted. For locked-tendon passive conditions $c\in\mathcal Q_{\mathrm{pass}}$, a separate equilibrium-response sensitivity is obtained by implicitly differentiating the constrained loaded equilibrium to quantify how geometry, routing, and stiffness redistribute finite-load deformation.
+\paragraph{M2: Control-adapted capability} For active conditions $c\in\mathcal Q_{\mathrm{act}}$, evaluates $S_j^{\mathrm{M2}}=\partial V_c(d)/\partial d_j$ after control re-optimization; via the envelope relation (Appendix~\ref{app:condition-wise-capability}), constraint and tension-bound multipliers identify structural directions that relieve bottlenecks once control is adapted. Separately, for locked-tendon passive conditions $c\in\mathcal Q_{\mathrm{pass}}$, implicit equilibrium differentiation quantifies how geometry, routing, and stiffness redistribute finite-load deformation.
 
-\paragraph{M3: Closed-loop co-design sensitivity} M3 evaluates $\partial J_\tau^{\mathrm{cl}}/\partial(d,\theta)_j$ over joint morphology and feedback-controller parameters, capturing dynamic interactions between structural compliance, damping, and feedback gains during disturbance recovery.
+\paragraph{M3: Closed-loop sensitivity} Evaluates $\partial J_\tau^{\mathrm{cl}}/\partial(d,\theta)_j$ over joint morphology and controller parameters during closed-loop disturbance rejection.
 
-The Differentiation Router dispatches the compiled PPRP to explicit differentiation, implicit equilibrium/KKT differentiation, optimal-value sensitivity, or perturbation analysis~\cite{bonnans2000perturbation,nocedal2006numerical} with numerical conditioning checks (Appendix~\ref{app:mathematical-details}), returning mathematical records $e_k^{\mathrm{math}}$ that support mechanism-level interpretation.
+A Differentiation Router dispatches $\mathcal P_k$ to explicit, implicit equilibrium/KKT, optimal-value, or perturbation differentiation~\cite{bonnans2000perturbation,nocedal2006numerical} with conditioning checks (Appendix~\ref{app:mathematical-details}) to produce $e_k^{\mathrm{math}}$.
 
-\subsection{Evidence-Guided Design and Physical Evaluation}
+\subsection{Evidence-Guided Design Updates}
 \label{subsec:structure-control-refinement}
 
-Mechanism-level evidence guides the next design decision by revealing which physical relationships improve, which task constraints remain limiting, and whether a structural change should be retained or accompanied by control adaptation.
+Mechanism-level evidence determines whether to revise the hypothesis, adapt control, or modify structure. If a mechanism indicator improves without improving task capability, the Main Agent revisits the physical hypothesis or probes remaining active constraints. Conversely, if a structural modification worsens fixed-input response (M1) yet improves control-adapted capability (M2), the morphology is retained with re-optimized control; if capability remains infeasible ($V_{\mathcal Q_\tau}>0$), additional structural or topological changes are pursued before independent physical evaluation.
 
-If a mechanism indicator improves without a corresponding improvement in task capability, the Main Agent revisits the physical hypothesis or investigates the remaining task constraints. A structural change that improves attainable capability despite an unfavorable response under prior inputs can be retained with adapted control. If task constraints remain limiting after control adaptation, the agent investigates additional structural factors.
-
-Independent physical evaluation then tests the resulting candidate against the task specification and supplies task-performance evidence. The Reporter interprets task-performance evidence alongside the mechanism-level evidence from the selected investigations. The Main Agent uses this interpretation together with the underlying evidence to select subsequent research and design actions.
-
-\subsection{Persistent Research Harness for Sustained Inquiry}
+\subsection{Persistent Research Harness}
 \label{subsec:research-continuity-method}
 
-Coupled search over design and investigation spaces spans multi-step physical reasoning that can stall if invalid actions execute, numerical logs overwhelm context, or prior physical insights are lost between tasks. PRIME-Soft sustains coupled inquiry within and across tasks through three coordinated harness capabilities (Fig.~\ref{fig:research-framework}):
+To sustain reliable multi-step inquiry within and across tasks, the research harness coordinates three capabilities (Fig.~\ref{fig:research-framework}):
+\begin{itemize}
+\item \textbf{Deterministic action gates:} validate PPRP bindings, geometric admissibility, and budgets before execution, keep mathematical diagnostics distinct from physical acceptance, and allow \texttt{accepted} status only when independent \MuJoCo{} evaluation satisfies all required conditions of $\tau$.
+\item \textbf{Research trace and structured feedback:} record linked provenance $(h_k \leftrightarrow x_k \leftrightarrow \mathcal P_k \leftrightarrow e_k^{\mathrm{math}}, e_k^{\mathrm{phys}})$, synthesize completed analyses into source-linked physical summaries via the \textbf{Reporter}, and expose multi-resolution \textbf{hierarchical context} (L0 decision briefs to L3 raw records) on demand.
+\item \textbf{Cross-task Knowledge and Skill:} distill validated episodes into \textbf{physical Knowledge ($\mathcal K$)} on morphology--routing--stiffness couplings and \textbf{investigative Skill ($\mathcal S$)} for staging hypotheses, matching M1/M2 comparisons, and diagnosing actuator-bound bottlenecks.
+\end{itemize}
 
-\paragraph{Deterministic action gates} Deterministic validity checks govern proposed actions and their incorporation into the research state. They check candidate-specific bindings, admissible design parameters, available budgets, and returned numerical diagnostics, keep mathematical diagnostics distinct from physical acceptance, and permit \texttt{Select/Stop} to accept a design only when independent \MuJoCo{} evaluation passes all required test conditions of $\tau$ (Algorithm~\ref{alg:agent-research}).
-
-\paragraph{Research trace and structured feedback} A linked evidence store records the complete research trace connecting each candidate, physical hypothesis, compiled PPRP, mathematical analysis, and physical evaluation. Rather than feeding raw trajectory logs directly into prompts, the \textbf{Reporter} synthesizes completed investigations into source-linked physical interpretations, while \textbf{hierarchical context} organizes the trace from concise decision briefs (L0) and method summaries (L1) down to numerical evidence (L2) and original records (L3) for on-demand retrieval.
-
-\paragraph{Accumulated Knowledge and reusable Skill} Across tasks, validated investigations are distilled into generalizable research assets: \textbf{accumulated physical Knowledge ($\mathcal K$)} captures established relationships among continuum morphology, material stiffness, tendon routing, loading, and task capability, while \textbf{reusable investigative Skill ($\mathcal S$)} captures methodological know-how---such as diagnosing finite-load departures from local kinematics, contrasting M1 against M2 before discarding a morphology, and redirecting inquiry toward saturated actuator bounds.
+\input{figures/fig02_task_portfolio}
