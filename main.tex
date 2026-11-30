@@ -58,9 +58,13 @@
 \begin{document}
 \raggedbottom
 \setcounter{dbltopnumber}{1}
-\setcounter{topnumber}{2}
-\renewcommand{\dbltopfraction}{0.90}
-\renewcommand{\textfraction}{0.15}
+\setcounter{topnumber}{1}
+\setcounter{bottomnumber}{1}
+\setcounter{totalnumber}{1}
+\renewcommand{\topfraction}{0.75}
+\renewcommand{\bottomfraction}{0.70}
+\renewcommand{\dbltopfraction}{0.85}
+\renewcommand{\textfraction}{0.25}
 \renewcommand{\dblfloatpagefraction}{0.85}
 \renewcommand{\floatpagefraction}{0.85}
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
@@ -70,7 +74,7 @@
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \maketitle
 \begin{abstract}
-Automated robot design systems can generate candidate morphologies and evaluate them in physics simulation, yet task-performance feedback does not necessarily reveal how an underperforming robot should be improved. Our insight is that the evidence required to evaluate a robot design is not necessarily the evidence required to improve it, whereas mechanism-level evidence better explains how structure, actuation, and control shape physical responses and task performances. Based on this, we formulate autonomous structure--control co-design as a coupled search over design and investigation spaces, and present PRIME-Soft (Projection of Research Intent into Mathematical Execution) to realize research-directed co-design for tendon-driven continuum robots. PRIME-Soft formulates candidate-specific research intents, compiles them through Parameterized Physical Research Problems (PPRPs) into executable mathematical analyses, and uses the resulting mechanism-level evidence to guide structural refinement and control adaptation. To keep long-horizon inquiry reliable and cumulative, a persistent research harness gates step-wise actions, organizes research traces into structured feedback, and accumulates physical Knowledge and reusable investigative Skill across tasks. Across eleven simulated continuum-robot tasks spanning thirty required test conditions, PRIME-Soft discovers feasible solutions for all eleven tasks, compared with two for Direct Mathematical Tools and none for LLM-only design, while its research harness improves decision quality and substantially reduces mathematical and physical evaluations. %TODO:真机实验
+Automated robot design systems can generate candidate morphologies and evaluate them in physics simulation, yet task-performance feedback does not necessarily reveal how an underperforming robot should be improved. Our insight is that the evidence required to evaluate a robot design is not necessarily the evidence required to improve it, whereas mechanism-level evidence better explains how structure, actuation, and control shape physical responses and task performances. Based on this, we formulate autonomous structure--control co-design as a coupled search over design and investigation spaces, and present PRIME-Soft (Projection of Research Intent into Mathematical Execution) to realize research-directed co-design for tendon-driven continuum robots. PRIME-Soft formulates candidate-specific research intents, projects them through Parameterized Physical Research Problems (PPRPs) into executable mathematical analyses, and uses the resulting mechanism-level evidence to guide structural refinement and control adaptation. To keep long-horizon inquiry reliable and cumulative, a persistent research harness gates step-wise actions, organizes research traces into structured feedback, and accumulates physical Knowledge and reusable investigative Skill across tasks. Across eleven simulated continuum-robot tasks spanning thirty required test conditions, PRIME-Soft discovers feasible solutions for all eleven tasks, compared with two for Direct Mathematical Tools and none for LLM-only design, while its research harness improves decision quality and substantially reduces mathematical and physical evaluations. %TODO:真机实验
 \end{abstract}
 
 \begin{IEEEkeywords}

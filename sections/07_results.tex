@@ -20,22 +20,24 @@ Figure~\ref{fig:agent-directed-research} examines three representative episodes 
 \paragraph{Passive Tip Suppression: revising hypotheses under finite-load deformation transfer}
 This task requires absorbing lateral loads along the body while keeping the tip-to-loaded-point displacement ratio below $0.30$. On the initial three-segment candidate, an unloaded local kinematic indicator predicted a ratio of $0.0448$, yet finite-load simulation produced $0.5297$. Because this approximately $12\times$ discrepancy showed that the local prediction did not capture finite-load behavior, the Main Agent revised its physical hypothesis toward finite-load deformation transfer, selecting tendon-length and tip Jacobians alongside loaded equilibria as the next investigation targets.
 
-\input{figures/fig04_mathematical_research}
 
 The tendon-constrained deformation space $Z_{\mathcal A}$ connects routing geometry to admissible deformation directions, while loaded-equilibrium analysis captures how backbone compliance redistributes deformation under finite loading. Together, these analyses focused refinement on the load-transfer path. Guided by these findings, the agent prioritized discrete topological and routing changes---refining the body from three to nine segments with intermediate guide plates and shorter tendon spans to localize deformation paths---before tuning continuous stiffness. Subsequent implicit equilibrium sensitivity analysis of Young's modulus $E$ (Fig.~\ref{fig:mathematical-research}(A), agreeing with re-solved finite differences within $0.1191\%$) quantified a key physical trade-off: increasing $E$ reduces both displacements, improving distal suppression while reducing local compliance. Balancing both sensitivities yielded a nine-segment morphology retaining over $11$~mm of loaded-point displacement while achieving a maximum tip-to-load displacement ratio of $0.1093$ across all ten signed-load test conditions (Fig.~\ref{fig:phs2d-mechanism}).
 
-\begin{figure}[!htbp]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig03_phs2d_mechanism.pdf}
-\caption{Physical response of the final nine-segment \emph{Passive Tip Suppression} morphology across all ten signed-load test conditions ($s\in\{0.3,0.4,0.5,0.6,0.7\}$ under $\pm0.1$~N). (a) Simulated deformed centerlines; (b) loaded-point displacement; (c) projected distal-tip displacement; (d) tip-to-load displacement ratio relative to the $0.30$ threshold (dashed line).}
-\label{fig:phs2d-mechanism}
-\end{figure}
 
 \paragraph{Shared Morphology: separating structural capability from prior-control mismatch}
 Here, one four-tendon morphology must satisfy three 3D reaching conditions and one 5-DoF tool-alignment condition within tendon-speed limits (initially violated at $1.11\times$ the limit; Fig.~\ref{fig:agent-directed-research}, middle). Replacing the elliptical root (semi-axes $9.5\times7.6$~mm) with an isotropic circular section ($r=8$~mm) and refining the tendon-routing radius altered both root bending stiffness and tendon moment arms $J_\ell(q,d)^\top$. Under unadapted prior inputs $U_0$ (M1), this structural change worsened the negative-reach normalized residual from $1.997$ to $2.117$ (Fig.~\ref{fig:mathematical-research}(B)). To determine whether the changed actuation mapping made the prior inputs unsuitable, the Main Agent investigated M2 control-adapted capability $V_c(d_1)$. Re-optimizing condition-specific tensions reduced the residual to $-0.010$ (Fig.~\ref{fig:mathematical-research}(B)) and satisfied all four conditions within $0.99$ of the tendon-speed limit (Fig.~\ref{fig:agent-directed-research}, middle), demonstrating why structural changes must be judged under adapted control.
 
 \paragraph{Figure-eight Tracking: shifting focus from motion accuracy to tension admissibility}
 On \emph{Figure-eight Tracking}, the initial rollout tracked the workspace reference accurately but violated the lower tendon-tension bound at a normalized measure of $1.0005$ (Fig.~\ref{fig:agent-directed-research}, bottom). With tracking error already within tolerance, further tuning motion-tracking weights could not resolve the failure. The Main Agent therefore redirected its Research Intent from workspace tracking error to actuator feasibility---examining equilibrium continuation, antagonistic preload, and tension-bound margins along the path. Equilibrium continuation and preload analysis yielded an equilibrium-consistent feedforward tension schedule that reduced the lower-tension measure to $0.9529$ ($0.4414$ upper) while completing the $22$-s, two-cycle trajectory with $0.688$~mm RMSE and $1.021$~mm maximum error.
+
+\input{figures/fig04_mathematical_research}
+
+\begin{figure}[b]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig03_phs2d_mechanism.pdf}
+\caption{Physical response of the final nine-segment \emph{Passive Tip Suppression} morphology across all ten signed-load test conditions ($s\in\{0.3,0.4,0.5,0.6,0.7\}$ under $\pm0.1$~N). (a) Simulated deformed centerlines; (b) loaded-point displacement; (c) projected distal-tip displacement; (d) tip-to-load displacement ratio relative to the $0.30$ threshold (dashed line).}
+\label{fig:phs2d-mechanism}
+\end{figure}
 
 \subsection{Sustaining Inquiry via the Persistent Research Harness}
 \label{subsec:ablation-studies}

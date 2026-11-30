@@ -44,20 +44,22 @@ V_{\mathcal Q_\tau}(d)=\max_{c\in\mathcal Q_\tau}v_c(d),
 \end{equation}
 and feasibility discovery seeks a shared morphology satisfying $V_{\mathcal Q_\tau}(d)\leq0$.
 
+\input{figures/fig01_framework_float}
+
 \subsection{Investigation Space and Mechanism-Level Evidence}
 \label{subsec:investigation-space}
 
-For a current candidate $x=(d,\theta)$, the investigation space comprises all candidate-specific \textbf{Research Intents} $R=(h,\mathcal I,\mathcal O,\sigma)$ admitting valid model bindings under registry $\Gamma$:
+For a current candidate $x=(d,\theta)$, the investigation space comprises all candidate-specific \textbf{Research Intents} $R=(h,\mathcal I,\mathcal O,\sigma)$ supported for $(\tau,x)$ under the physical model library $\Gamma$:
 \begin{equation}
 \begin{aligned}
 \mathcal R_\Gamma(\tau,x)=\Bigl\{&R=(h,\mathcal I,\mathcal O,\sigma)\;\Bigm|\\
-&\text{valid bindings under }\Gamma\text{ for }(\tau,x)\Bigr\}.
+&\text{admissible under }\Gamma\text{ for }(\tau,x)\Bigr\}.
 \end{aligned}
 \label{eq:research-intent}
 \end{equation}
 Here, $h$ formulates a physical hypothesis, $\mathcal I$ selects the structural or control parameters to examine, $\mathcal O$ specifies the physical observables, and $\sigma$ prescribes the mathematical response and control-treatment semantics supported by $\Gamma$.
 
-Executing an investigation on candidate $x$ compiles $R$ into a mathematical analysis producing
+Executing an investigation on candidate $x$ projects $R$ into a mathematical analysis producing
 \begin{equation}
 e^{\mathrm{math}}=\operatorname{Analyze}\bigl(\operatorname{PPRP}(\tau,x,R;\Gamma)\bigr),
 \label{eq:mathematical-evidence}

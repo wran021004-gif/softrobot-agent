@@ -19,7 +19,7 @@ To evaluate the role of structured physical inquiry relative to simulation feedb
 \begin{itemize}
 \item \textbf{LLM-only:} Searches the design space using task specifications and task-performance feedback from \MuJoCo{} rollouts alone.
 \item \textbf{Direct Mathematical Tools:} Grants the agent direct access to the same supported classes of mathematical operations---Jacobian analysis, equilibrium/KKT solving, finite differences, and numerical optimization---without Research Intent formulation or PPRP projection.
-\item \textbf{PRIME-Soft:} Performs coupled search over design and investigation spaces by formulating candidate-specific Research Intents, compiling them via PPRPs into M0--M3 analyses, and operating within the gated persistent research harness.
+\item \textbf{PRIME-Soft:} Performs coupled search over design and investigation spaces by formulating candidate-specific Research Intents, projecting them via PPRPs into M0--M3 analyses, and operating within the gated persistent research harness.
 \end{itemize}
 Each task--method pair is evaluated over ten runs under common per-run ceilings of $30$ mathematical operations, $30$ physical evaluations, and $60$ agent requests using GPT-5.6 Sol.
 
