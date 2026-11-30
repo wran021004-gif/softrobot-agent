@@ -70,10 +70,11 @@
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \maketitle
 \begin{abstract}
-Automated robot design systems can generate and evaluate candidate designs against task requirements, but task-level failure does not indicate how an underperforming design should be improved. The evidence required to evaluate a robot design is not necessarily the evidence required to improve it: improvement calls for mechanism-level evidence explaining how structure, actuation, and control shape physical responses and attainable task capability. We present PRIME-Soft (PRIME: Projection of Research Intent into Mathematical Execution), a research-directed framework that couples search over candidate designs with search over physical investigations. An LLM-based agent formulates candidate-specific Research Intents, which are compiled into executable mathematical analyses; the resulting mechanism-level evidence guides structural refinement and control adaptation, while a persistent research harness accumulates physical Knowledge and reusable investigative Skill. Across eleven simulated tendon-driven continuum-robot tasks and thirty required operating conditions, PRIME-Soft identifies feasible structure--control solutions for all eleven tasks, compared with two for Direct Mathematical Tools and none for LLM-only design. Ablation studies show that accumulated Knowledge and Skill improve task coverage while reducing mathematical operations and physical evaluations.
+Automated robot design systems can generate candidate morphologies and evaluate them in physics simulation, yet task-performance feedback does not necessarily reveal how an underperforming robot should be improved. Our central insight is that the evidence required to evaluate a robot design is not necessarily the evidence required to improve it: whereas evaluation determines whether task requirements are met, improvement calls for mechanism-level evidence explaining how structure, actuation, and control shape physical responses and attainable task capability. Based on this insight, we formulate autonomous structure--control co-design as a coupled search over design and investigation spaces, and present PRIME-Soft (PRIME: Projection of Research Intent into Mathematical Execution) to realize research-directed co-design for tendon-driven continuum robots. Given a candidate design, PRIME-Soft formulates candidate-specific Research Intents, compiles them through Parameterized Physical Research Problems (PPRPs) into executable mathematical analyses, and uses the resulting mechanism-level evidence to guide structural refinement and control adaptation. To keep long-horizon inquiry reliable and cumulative, a persistent research harness gates step-wise actions, organizes research traces into structured feedback, and accumulates physical Knowledge and reusable investigative Skill across tasks. Across eleven simulated continuum-robot tasks spanning thirty required test conditions, PRIME-Soft discovers feasible structure--control solutions for all eleven tasks, compared with two for Direct Mathematical Tools and none for LLM-only design, while its research harness improves decision quality and substantially reduces mathematical and physical evaluations.
 \end{abstract}
+
 \begin{IEEEkeywords}
-Soft robotics, structure--control co-design, autonomous robot design, physical mechanism reasoning, persistent research harness.
+Soft robotics, tendon-driven continuum robots, structure--control co-design, coupled design--investigation search, mechanism-level evidence, persistent research harness.
 \end{IEEEkeywords}
 \input{sections/01_introduction}
 \input{sections/02_related_work}
@@ -106,8 +107,6 @@ Soft robotics, structure--control co-design, autonomous robot design, physical m
 \setcounter{table}{0}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\theHtable}{S\arabic{table}}
-\input{tables/table_appendix_protocols}
-\input{tables/table_context_evidence}
 \input{appendices/A_mathematical_details}
 \input{appendices/B_architecture_protocol}
 \input{appendices/C_research_asset_evaluation}

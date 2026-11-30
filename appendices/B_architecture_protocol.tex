@@ -1,5 +1,46 @@
-\section{Additional Task Outcomes}
+\section{Benchmark Design Space, Task Specifications, and Evaluation Protocol}
 \label{app:additional-task-outcomes}
 \label{app:task-portfolio}
 
-Table~\ref{tab:physical-portfolio} summarizes the primary evaluation quantities and final physical outcomes for the eleven-task portfolio. The PRIME-Soft solutions satisfy all thirty required operating conditions. Impact Recovery includes two additional frozen-input controls, reported separately from the three required impact conditions. Passive Tip Suppression is evaluated across ten prescribed signed-loading conditions.
+\input{tables/table_appendix_protocols}
+\input{tables/table_context_evidence}
+
+\subsection{Parameterized Continuum-Robot Design Space}
+The baseline design registry parameterizes a family of base-actuated serial tendon-driven continuum robots spanning discrete topology ($1$--$9$ compliant segments and $1$--$7$ base-routed tendons), segment geometry (lengths $60$--$240$~mm; circular, tubular, elliptical, or rectangular cross-sections; circular radii and elliptical semi-axes $3$--$12$~mm, tube outer/inner radii $5$--$12$/$1$--$4$~mm, and rectangular widths/heights $6$--$18$~mm), segment-wise Young's modulus ($2$--$15$~MPa), tendon routing (radial offset $14$--$23$~mm, intermediate guide stations $s\in[0.15,0.75]$, distal anchors $s\in[0.80,1.00]$, and angular offsets), tendon force limits ($1$--$8$~N), and open-loop tension schedules, pretensions ($0$--$1$~N), or closed-loop feedback gains. Task-specific admissible parameterizations govern each search; Passive Tip Suppression also permits backbone subdivision, with the final nine-segment candidate using 31.1-mm segments. Unless otherwise noted below, active tasks carry a $10$-g distal payload and enforce common actuator admissibility bounds: unilateral tensions $T\in[0,8]$~N, tendon stroke within $\pm 15$~mm of the initial pose, tendon speed $\leq 0.025$~m/s, and zero numerical solver errors.
+
+\subsection{Task Objectives and Acceptance Criteria by Physical Group}
+The eleven tasks (Table~\ref{tab:physical-portfolio}) are organized into four groups that progressively escalate structure--control coupling:
+
+\paragraph{Group I: Motion Control (8 test conditions)}
+This group progresses from spatial workspace coverage to external wrench compensation, rapid settling, and continuous trajectory tracking:
+\begin{enumerate}[leftmargin=*,label=\arabic*)]
+\item \textbf{Multi-target Reach ($3$ conditions):} One $6$-tendon morphology must reach and hold ($0.54$--$0.60$~s) three spatial targets (\texttt{central\_high}, \texttt{negative\_low}, \texttt{positive\_high}) over $0.60$~s. \emph{Acceptance:} terminal and hold position error $\leq 10$~mm and hold tip speed $\leq 0.03$~m/s across all three targets.
+\item \textbf{Loaded Hold ($3$ conditions):} Extends reaching by applying sustained external payload forces ($[0,\pm0.02,-0.03]$~N during $0.10$--$0.35$~s, plus an unloaded baseline) while holding a target pose. \emph{Acceptance:} terminal and hold position error $\leq 10$~mm with a tighter hold speed bound $\leq 0.02$~m/s under all three load states.
+\item \textbf{Fast Reach ($1$ condition):} Tightens transient dynamics by requiring rapid arrival and settling ($0.45$--$0.50$~s) within $0.50$~s under the $0.025$-m/s tendon-speed ceiling. \emph{Acceptance:} terminal and hold position error $\leq 10$~mm and hold speed $\leq 0.02$~m/s.
+\item \textbf{Figure-eight Tracking ($1$ condition):} Moves from point-to-point motion to continuous periodic tracking: carrying a $2$-g pointer from a qualified static equilibrium, a $4$-tendon robot traces two full cycles of a 3D figure-eight path ($20\times 8$~mm $Y$--$Z$ amplitudes) over $22$~s. \emph{Acceptance:} tracking RMSE $\leq 3$~mm, maximum error $\leq 6$~mm, inter-cycle drift $\leq 2$~mm, positive lobe clearance, zero contact, stroke $\leq 30$~mm, tendon speed $\leq 0.03$~m/s, and strictly interior tensions $T\in(0,8)$~N.
+\end{enumerate}
+
+\paragraph{Group II: Tool Operation (3 test conditions)}
+This group couples tip translation with distal orientation, doubled payload inertia, and compliant environment contact:
+\begin{enumerate}[leftmargin=*,label=\arabic*),resume]
+\item \textbf{Tool Alignment ($1$ condition):} Simultaneously aligns 3D tip position and the world-frame pointing axis of a distal tool within $0.60$~s. \emph{Acceptance:} position error $\leq 8$~mm and directed tool-axis angle error $\leq 3^\circ$ ($0.0524$~rad).
+\item \textbf{Pose Scanning ($1$ condition):} Extends static alignment to timed multi-waypoint scanning while carrying a doubled $20$-g rigid tool through three position--orientation waypoints at $t\in\{0.0,0.3,0.6\}$~s without environment collision. \emph{Acceptance:} maximum position error $\leq 12$~mm, maximum tool-axis error $\leq 10^\circ$ ($0.1745$~rad), and zero contact.
+\item \textbf{Button Press ($1$ condition):} Introduces physical contact regulation over a $2.0$-s cycle: approach a spring-loaded sliding button, establish probe-cap contact ($0.35$--$0.60$~s), sustain regulated pressing within $0.90$--$1.40$~s, and cleanly release by $1.8$--$2.0$~s. \emph{Acceptance:} continuous hold $\geq 0.40$~s simultaneously maintaining button travel within $[1.75,2.25]$~mm ($2.00\pm0.25$~mm) and normal contact force within $[0.08,0.12]$~N ($0.10\pm0.02$~N), clean release (residual depth $\leq 0.1$~mm, force $\leq 0.01$~N), tensions $T\in[0.2,8.0]$~N, and zero unintended collision.
+\end{enumerate}
+
+\paragraph{Group III: Adaptability (7 test conditions)}
+This group tests cross-task morphological generality and closed-loop dynamic disturbance rejection:
+\begin{enumerate}[leftmargin=*,label=\arabic*),resume]
+\item \textbf{Shared Morphology ($4$ conditions):} Bridges Groups I and II under reduced actuation by requiring a single $4$-tendon morphology to pass all three spatial targets of \emph{Multi-target Reach} and the $5$-DoF \emph{Tool Alignment} condition using condition-specific controls. \emph{Acceptance:} satisfies the full position, speed, axis-angle, and actuator bounds of both constituent tasks on one shared body.
+\item \textbf{Impact Recovery ($3$ required conditions):} Extends static load holding to dynamic impulse rejection: while holding a target over $1.0$~s, the payload experiences a $0.04$-N half-sine lateral impulse along $+Y$ or $-Y$ during $0.50$--$0.55$~s (plus an unperturbed condition) under one shared feedback controller; two open-loop frozen-tension baseline rollouts are logged separately for comparison. \emph{Acceptance:} pre- and post-impulse hold error $\leq 10$~mm and speed $\leq 0.02$~m/s, with post-impulse recovery within $0.35$~s followed by $\geq 0.10$~s of continuous settled hold.
+\end{enumerate}
+
+\paragraph{Group IV: Passive Mechanics (12 test conditions)}
+Removing active motors entirely ($0$ actuators, locked tendon lengths), this group requires programming nonlinear mechanical behavior purely into structure, material stiffness, and tendon routing:
+\begin{enumerate}[leftmargin=*,label=\arabic*),resume]
+\item \textbf{Progressive Stiffness ($2$ conditions):} Under bilateral stepped lateral loading ($\pm X$ ramped through $0.05$, $0.10$, and $0.20$~N at normalized arc-length $s=0.7$ and unloaded over $20$~s), the locked-length tendons must remain slack for compliant yielding at low load and engage tautly to stiffen the body at high load. \emph{Acceptance:} low-load deflection $\geq 6$~mm, high-load deflection $\leq 25$~mm, unload residual $\leq 2$~mm, high-to-low stiffness ratio $\geq 1.50$, verified slack-to-taut transition, and static-balance qualification at every load stage.
+\item \textbf{Passive Tip Suppression ($10$ conditions):} Applies $\pm 0.10$-N lateral loads across five stations $s\in\{0.3,0.4,0.5,0.6,0.7\}$ ($8$~s per condition) on a four-tendon passive body, requiring local compliance at the loaded point while suppressing distal tip motion. \emph{Acceptance:} loaded-point displacement $\geq 10$~mm, projected distal-tip displacement $\leq 5$~mm, tip-to-load displacement ratio $\leq 0.30$, out-of-plane drift $\leq 2$~mm, and equilibrium qualification across all ten conditions.
+\end{enumerate}
+
+\subsection{Completion and Cost Aggregation}
+Across the ten runs per task--configuration cell, a task is counted as completed if at least one run selects an independently verified candidate satisfying all required test conditions of its specification. In Tables~\ref{tab:resource-ablation} and~\ref{tab:model-comparison}, each task's value for each investigative-cost metric is the minimum of that metric among passing runs (or its ten-run mean when uncompleted); portfolio totals sum these task-wise values.

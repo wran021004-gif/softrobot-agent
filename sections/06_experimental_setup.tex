@@ -1,40 +1,30 @@
 \section{Experimental Setup}
 \label{sec:experimental-setup}
 
-We evaluate PRIME-Soft through a primary three-way benchmark comparison and supplementary studies of research continuity and agent efficiency. Together, these experiments examine task-level feasibility discovery, the contributions of persistent research assets, and how agent reasoning influences the efficiency of autonomous physical investigation.
+Our experiments are organized to test three questions central to coupled design--investigation search: (i) whether structured physical inquiry unlocks feasible structure--control co-design under common budgets alongside simulation-feedback and direct-tool baselines; (ii) how mechanism-level evidence redirects structural and control decisions across distinct failure modes; and (iii) how the persistent research harness and agent reasoning capability govern task coverage, decision fidelity, and investigative cost.
 
-\subsection{Benchmark and Physical Evaluation}
+\subsection{Continuum-Robot Design Space and Task Benchmark}
 \label{subsec:setup-portfolio}
+
+We study autonomous co-design on a parameterized family of base-actuated serial tendon-driven continuum robots, defining a hybrid discrete--continuous design space $\mathcal X=\mathcal D\times\Theta$ over segment count and lengths, cross-sectional geometry, segment-wise Young's modulus, guide-and-anchor tendon routing, assembly parameters, and open- or closed-loop controllers (parameter domains in Appendix~\ref{app:additional-task-outcomes}).
+
 \input{figures/fig02_task_portfolio}
 \input{tables/table1_family_summary}
 
-We instantiate the design space using a base-only serial family of tendon-driven continuum robots. The design space contains candidate structures and control configurations parameterized by morphology, segment geometry, material distribution, tendon routing, assembly, and control parameters.
+To probe structure--control coupling across progressively richer physical interactions, the benchmark comprises eleven tasks spanning thirty required test conditions across four groups (Fig.~\ref{fig:task-portfolio} and Table~\ref{tab:family-portfolio}): \emph{Motion Control} (3D reaching, external-load holding, rapid settling, and continuous trajectory tracking), \emph{Tool Operation} (5-DoF tool-axis alignment, payload-bearing timed pose scanning, and spring-button contact regulation), \emph{Adaptability} (cross-task shared morphology and closed-loop impulse recovery), and \emph{Passive Mechanics} (bilateral progressive stiffening and spatial tip-motion suppression in locked-tendon passive structures with zero active motors). Each task enforces a fixed specification $\tau$: one shared morphology must pass all required test conditions of the task, while active conditions admit condition-specific control inputs. Mathematical analyses use a geometric variable-strain (GVS) model with CasADi derivatives for active tasks and a constrained potential-energy equilibrium formulation for passive tasks, whereas independent physical acceptance is evaluated in \MuJoCo{} (task objectives and acceptance criteria in Appendix~\ref{app:additional-task-outcomes}).
 
-The benchmark comprises eleven tasks and thirty required operating conditions across four task groups: Motion Control, Tool Operation, Adaptability, and Passive Mechanics (Table~\ref{tab:family-portfolio}). Each task is governed by a frozen task contract and its associated design space. A shared morphology must satisfy all required conditions within a task, while active conditions may use condition-specific admissible control sequences.
-
-The mathematical backends comprise a generalized variable strain (GVS) model with CasADi expressions for active dynamics and a constrained quasi-static equilibrium formulation for passive fixed-payout systems. Candidate designs and controls are independently evaluated in \MuJoCo{} against the corresponding task contracts.
-
-\subsection{Primary Three-Way Comparison}
+\subsection{Primary Three-Way Paradigm Comparison}
 \label{subsec:setup-comparisons}
 
-We compare three approaches under shared task contracts, admissible design spaces, physical models, and independent evaluation procedures:
+To test whether PRIME-Soft's gains stem from coupled physical inquiry rather than simulation feedback or solver availability alone, we compare three methods under identical task specifications, design spaces, physical models, and \MuJoCo{} evaluators:
 \begin{itemize}
-\item \textbf{LLM-only:} The agent generates and refines robot designs and controls using task descriptions and physical-evaluation feedback.
-\item \textbf{Direct Mathematical Tools:} The agent additionally accesses low-level mathematical operations, including Jacobian analysis, equilibrium/KKT calculations, finite differences, and supported optimization procedures, and constructs the mathematical problems directly.
-\item \textbf{PRIME-Soft:} The agent formulates Research Intents, compiles them through PPRP, selects M0--M3 analysis semantics, and uses mechanism-level evidence and persistent research assets to guide design and control decisions.
+\item \textbf{LLM-only:} Searches the design space using task specifications and task-performance feedback from \MuJoCo{} rollouts alone.
+\item \textbf{Direct Mathematical Tools:} Grants the agent direct access to the same supported classes of mathematical operations---Jacobian analysis, equilibrium/KKT solving, finite differences, and numerical optimization---without Research Intent formulation or PPRP projection.
+\item \textbf{PRIME-Soft:} Performs coupled search over design and investigation spaces by formulating candidate-specific Research Intents, compiling them via PPRPs into M0--M3 analyses, and operating within the gated persistent research harness.
 \end{itemize}
+Each task--method pair is evaluated over ten runs under common per-run ceilings of $30$ mathematical operations, $30$ physical evaluations, and $60$ agent requests using GPT-5.6 Sol.
 
-Each task--method configuration uses ten runs under common per-run ceilings of 30 mathematical operations, 30 physical evaluations, and 60 agent requests. The primary comparison uses GPT-5.6 Sol.
-
-\subsection{Research-Asset and Agent-Efficiency Studies}
+\subsection{Research-Harness and Reasoning-Efficiency Studies}
 \label{subsec:setup-continuity}
 
-We investigate the contributions of persistent research assets through Knowledge/Skill ablations, Reporter decision replays, and hierarchical context retrieval.
-
-Knowledge and Skill are independently enabled or disabled, producing four configurations: K$-$S$-$, K$+$S$-$, K$-$S$+$, and K$+$S$+$. The comparison covers eleven tasks and 44 task--configuration cells, with ten runs per cell under the common research budgets. This design evaluates the individual and combined contributions of accumulated physical Knowledge and reusable investigative Skill.
-
-Reporter-assisted interpretation is evaluated through six matched decision checkpoints, each replayed with and without the saved Reporter interpretation, yielding twelve sessions. Hierarchical context retrieval is compared with flat evidence delivery using the same underlying research records, evaluating decision quality and context consumption.
-
-We additionally compare GPT-5.6 Sol and GPT-6 Astra under the full K$+$S$+$ configuration, keeping the research harness, task portfolio, and per-run budgets consistent. This comparison examines how agent reasoning capability influences the resources required to achieve the same task coverage.
-
-Additional task outcomes and research-asset evaluation details are provided in Appendices~\ref{app:additional-task-outcomes} and~\ref{app:research-asset-evaluation}.
+We evaluate both cross-task and within-task mechanisms of the persistent research harness. First, accumulated physical Knowledge ($\mathcal K$) and reusable investigative Skill ($\mathcal S$) are independently toggled across four configurations (K$-$S$-$, K$+$S$-$, K$-$S$+$, and K$+$S$+$) over all eleven tasks ($44$ cells $\times$ $10$ runs) under identical budgets. Second, within-task feedback synthesis and trace organization are evaluated through six matched decision checkpoints replayed with and without Reporter synthesis ($12$ sessions, blind-scored across five physical-reasoning criteria) and by comparing hierarchical context (L0--L3) against flat full-trace delivery at load-diagnosis and parameter-trade-off checkpoints. Finally, we compare GPT-5.6 Sol and GPT-6 Astra under the full K$+$S$+$ harness across all eleven tasks to examine how agent reasoning affects the use of research assets and investigative cost (protocols in Appendix~\ref{app:research-asset-evaluation}).

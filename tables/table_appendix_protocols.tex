@@ -1,24 +1,33 @@
 \begin{table*}[!t]
 \centering
-\caption{Key evaluation quantities and final physical outcomes across the eleven-task portfolio.}
+\caption{Summary of test conditions, primary evaluation metrics, acceptance thresholds, and final PRIME-Soft outcomes across the eleven-task benchmark, ordered by task group as in Fig.~\ref{fig:task-portfolio}.}
 \label{tab:physical-portfolio}
 \label{tab:task-metrics-appendix}
 \papertablestyle
-\begin{tabularx}{\textwidth}{@{}>{\itshape}p{0.26\textwidth}Y l@{}}
+\begin{tabularx}{\textwidth}{@{}>{\itshape}p{0.15\textwidth}p{0.21\textwidth}cp{0.34\textwidth}l@{}}
 \toprule
-\normalfont\textbf{Task} & \textbf{Key evaluation quantities} & \textbf{Result} \\
+\normalfont\textbf{Task group} & \textbf{Task} & \textbf{Conditions} & \textbf{Primary metric \& acceptance bound} & \textbf{PRIME-Soft outcome} \\
 \midrule
-Multi-target Reach & Holding error & 9.906 mm \\
-Loaded Hold & Holding error & 9.897 mm \\
-Fast Reach & Terminal / holding error & 2.110 / 2.663 mm \\
-Figure-eight Tracking & RMSE / maximum error & 0.688 / 1.021 mm \\
-Tool Alignment & Position / axis error & 7.458 mm / 0.0518 rad \\
-Pose Scanning & Position / axis error & 11.820 mm / 0.1104 rad \\
-Shared Morphology & Position / axis error & 7.920 mm / 0.0518 rad \\
-Impact Recovery & Final holding error & 4.131 mm \\
-Progressive Stiffness & Bilateral stiffness ratio & 1.631 \\
-Button Press & Depth / force error & 0.0528 mm / 0.00247 N \\
-Passive Tip Suppression & Maximum tip/point ratio & 0.1093 \\
+\multirow{4}{*}{Motion Control}
+ & Multi-target Reach & 3/3 & Hold position error ($\leq 10$~mm); hold speed ($\leq 0.03$~m/s) & $9.906$~mm \\
+ & Loaded Hold & 3/3 & Hold position error under $\pm$load ($\leq 10$~mm; $\leq 0.02$~m/s) & $9.897$~mm \\
+ & Fast Reach & 1/1 & $0.5$-s terminal / hold error ($\leq 10$~mm; $\leq 0.02$~m/s) & $2.110$ / $2.663$~mm \\
+ & Figure-eight Tracking & 1/1 & $22$-s two-cycle RMSE ($\leq 3$~mm) / max error ($\leq 6$~mm) & $0.688$ / $1.021$~mm \\
+\midrule
+\multirow{3}{*}{Tool Operation}
+ & Tool Alignment & 1/1 & Tip position ($\leq 8$~mm) / tool-axis error ($\leq 0.0524$~rad) & $7.458$~mm / $0.0518$~rad \\
+ & Pose Scanning & 1/1 & $20$-g timed scan position ($\leq 12$~mm) / axis ($\leq 0.1745$~rad) & $11.820$~mm / $0.1104$~rad \\
+ & Button Press & 1/1 & Sustained press depth ($\pm 0.25$~mm) / contact force ($\pm 0.02$~N) & $0.0528$~mm / $0.00247$~N \\
+\midrule
+\multirow{2}{*}{Adaptability}
+ & Shared Morphology & 4/4 & Worst reach/align position \& axis error on one $4$-tendon body & $7.920$~mm / $0.0518$~rad \\
+ & Impact Recovery & 3/3 & Post-impulse settled hold error ($\leq 10$~mm; $\leq 0.02$~m/s) & $4.131$~mm \\
+\midrule
+\multirow{2}{*}{Passive Mechanics}
+ & Progressive Stiffness & 2/2 & Bilateral high-to-low load stiffness ratio ($\geq 1.50$) & $1.631$ \\
+ & Passive Tip Suppression & 10/10 & Max.\ tip-to-load displacement ratio ($\leq 0.30$; load $\geq 10$~mm) & $0.1093$ \\
+\midrule
+\normalfont\textbf{Total} & \textbf{11 tasks} & \textbf{30/30} & \textbf{All required test conditions satisfied} & \textbf{100.0\% pass} \\
 \bottomrule
 \end{tabularx}
 \end{table*}

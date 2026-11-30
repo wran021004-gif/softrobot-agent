@@ -3,7 +3,7 @@
 
 \subsection{Passive Mechanism and Equilibrium Analysis}
 \label{app:mechanism-indicators}
-For a locally fixed active set $\mathcal A$ of taut, fixed-payout tendons, admissible infinitesimal deformations satisfy
+For a locally fixed active set $\mathcal A$ of taut, locked-length tendons, admissible infinitesimal deformations satisfy
 \begin{equation}
 J_{\ell,\mathcal A}\delta q=0,\qquad \delta q=Z_{\mathcal A}\eta,
 \label{eq:deformation-space}
@@ -38,6 +38,7 @@ where $\Pi(q;d,f)$ is the potential energy and $c$ contains unilateral tendon an
 Z_{\mathcal A}^{\top}J_{\mathrm{load}}^{\top}\delta f.
 \label{eq:reduced-compliance}
 \end{equation}
+Physically, \eqref{eq:reduced-compliance} shows that distal tip motion under proximal loading is jointly governed by the tendon-constrained deformation subspace $Z_{\mathcal A}$ (shaped by guide placement and routing), the reduced tangent stiffness $K_r$ along those modes (shaped by geometry and Young's modulus), and the load-to-tip kinematic projections.
 For $w=(q,\mu_{\mathcal A})$ and the active-set equilibrium system $F=(\nabla_q\mathcal L,c_{\mathcal A})=0$, implicit differentiation gives
 \begin{equation}
 \begin{aligned}
@@ -71,6 +72,8 @@ Here $\mathcal U_c(d)$ is the admissible actuator-input set for condition $c$. F
 \end{equation}
 where $\lambda^\star$, $\alpha^\star$, and $\beta^\star$ are the multipliers for task constraints and actuator bounds $\ell_\ell(d)\leq U_\ell\leq h_\ell(d)$.
 
+Physically, nonzero multipliers $\lambda_i^\star$ identify active task-limiting constraints. For tension inputs, $\alpha_\ell^\star$ and $\beta_\ell^\star$ indicate the sensitivity associated with active lower and upper tendon-tension bounds, respectively.
+
 For shared morphology, the condition-wise values are
 \begin{equation}
 v_c(d)=\begin{cases}
@@ -89,7 +92,7 @@ Active conditions contribute control-adapted task sensitivities, while passive c
 
 \subsection{Fixed-Input and Closed-Loop Responses}
 \label{app:fixed-closed-sensitivities}
-M1 holds the inherited input sequence $U_0$ fixed:
+M1 holds the prior input sequence $U_0$ fixed:
 \begin{equation}
 S_{\tau,ij}^{\mathrm{M1}}=\left.\frac{\partial g_{\tau,i}(d,U)}{\partial d_j}\right|_{U=U_0}.
 \label{eq:m1}

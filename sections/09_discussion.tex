@@ -1,18 +1,14 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\subsection{Interpretation}
+\subsection{Why Evaluation Evidence Diverges from Improvement Evidence}
 
-Across the evaluated design tasks, task-level outcomes did not uniquely determine the physical cause or the appropriate intervention. Similar performance deficiencies could arise from load-dependent deformation, changes in the actuator-to-motion mapping, or actuation constraints. The common implication is that task-performance evidence identifies where a candidate falls short, while mechanism-level evidence distinguishes why it falls short and which intervention is physically relevant.
+Across passive and active continuum-robot regimes, our studies show that task-level performance residuals act as a many-to-one projection of distinct physical bottlenecks. An unsuccessful rollout may stem from finite-deformation load transfer that invalidates small-deflection intuition, morphology-induced changes in the tendon moment-arm mapping $-J_\ell(q,d)^\top$, or saturation of unilateral tension bounds along an otherwise accurate path. Evaluating a modified morphology under unadapted prior inputs therefore conflates intrinsic structural capability with actuation mismatch. Because geometry, material stiffness, and tendon routing jointly determine both elastic equilibrium and available control authority, morphological quality can be evaluated through control-adapted capability across required test conditions---explaining why design improvement requires mechanism-level evidence rather than scalar evaluation scores alone.
 
-\subsection{Scientific Implications}
+\subsection{The Candidate--Investigation Pair as the Unit of Co-Design}
 
-This distinction changes how morphology should be evaluated. Mechanical properties or responses under inherited inputs alone do not determine design quality; what matters is the task capability attainable under admissible control adaptation and required operating conditions. Because geometry and actuation layout shape both physical response and available control actions, morphology and controller jointly determine task capability.
+The observed gap between direct mathematical tools and PRIME-Soft supports treating the selection and formulation of physical investigations as part of autonomous co-design. Derivatives, equilibria, and optimizers become informative for design evolution when connected to a testable physical hypothesis, candidate-consistent parameters and observables, and an explicit control-treatment semantic. Methodologically, the fundamental unit of autonomous co-design shifts from an isolated candidate $x_k\in\mathcal X$ to a coupled candidate--investigation pair $(x_k, R_k)\in\mathcal X\times\mathcal R_\Gamma(\tau,x_k)$: the candidate defines which physical questions are relevant, while mechanism-level evidence determines whether to revise the hypothesis, adapt control, or modify structure.
 
-\subsection{Methodological Implications}
+\subsection{Sustained and Cumulative Design Science}
 
-Methodologically, autonomous co-design should decide both what to change and what to investigate. The unit of autonomous design should be a candidate--investigation pair: the candidate defines relevant physical questions, the investigation produces mechanism-level evidence, and that evidence guides the next structural or control update. The persistent research harness retains two complementary outcomes of this process---physical Knowledge and investigative Skill---for subsequent tasks.
-
-\subsection{Scope and Outlook}
-
-Tendon-driven continuum robots provide a setting in which geometry, material distribution, tendon routing, and tension-only actuation interact strongly. The same coupled-search principle can be extended to other compliant morphologies and actuation architectures, as well as tasks involving richer dynamics, contact, and environmental interaction. Hardware measurements and cross-task transfer offer natural directions for grounding and broadening accumulated Knowledge and Skill.
+Finally, our harness studies highlight that turning coupled search into a reliable, cumulative process requires both within-task execution governance---action gates, linked traces, and structured feedback---and cross-task distillation of physical Knowledge and investigative Skill. Instantiated here on base-actuated serial tendon-driven continuum robots, where distributed compliance, routing geometry, and unilateral actuation strongly interact, the principle of coupled search over design and investigation spaces extends naturally to hybrid soft--rigid morphologies, variable-stiffness mechanisms, and contact-rich manipulation, with physical hardware experiments providing a direct pathway to ground and enrich accumulated Knowledge and Skill under real-world material and frictional dynamics.

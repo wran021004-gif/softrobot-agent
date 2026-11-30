@@ -1,10 +1,9 @@
-\section{Research-Asset Evaluation}
+\section{Research-Harness Evaluation Protocols}
 \label{app:research-asset-evaluation}
 
-\subsection{Knowledge and Skill Evaluation}
-Knowledge and Skill are independently enabled or disabled, producing four configurations across eleven tasks. Each task--configuration cell uses ten runs under the common research budgets. This comparison evaluates their individual and combined contributions to task completion and resource use.
 
-\subsection{Evidence Interpretation and Context Retrieval}
-Reporter-assisted interpretation is evaluated using six matched Main Agent decision checkpoints, each replayed with and without the saved interpretation. Decisions are independently reviewed for physical interpretation, evidence consistency, limitation recognition, research actionability, and decision quality.
+\subsection{Reporter Blind-Review Protocol}
+Six matched Main Agent decision checkpoints are replayed from identical candidate states and saved numerical records with Reporter synthesis toggled OFF or ON ($12$ sessions). An independent evaluator blind-scores anonymized decisions from $0$ to $4$ across five equally weighted dimensions---physical mechanism interpretation, numerical evidence consistency, assumption/scope recognition, investigative actionability, and overall decision quality---and counts claims unsupported by the checkpoint records (Fig.~\ref{fig:research-continuity}(A)).
 
-Flat and hierarchical context retrieval use the same underlying research records. Their comparison evaluates input-token consumption and the incorporation of five pre-specified decision-critical evidence groups (Table~\ref{tab:context-evidence-checklist}).
+\subsection{Hierarchical vs.\ Flat Context Replay}
+At the load-diagnosis and parameter-trade-off checkpoints, flat context injects the full accumulated research corpus in-prompt, whereas hierarchical context provides the L0 decision brief with on-demand L1--L3 retrieval over the same underlying store. Evidence coverage at parameter trade-off (Table~\ref{tab:context-evidence-checklist}) measures the fraction of five pre-specified factual groups (G1--G5) accurately incorporated into the final physical justification: flat delivery incorporates all five ($5/5$), whereas hierarchical retrieval incorporates G2, G4, and G5 ($3/5$) while reducing input tokens by $80.13\%$ (Fig.~\ref{fig:research-continuity}(B)).
